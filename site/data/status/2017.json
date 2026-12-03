@@ -381,6 +381,44 @@
       ],
       "startedAt": "2026-12-03T09:26:05Z",
       "verifiedAt": "2026-12-03T09:28:34Z"
+    },
+    {
+      "year": 2017,
+      "day": 11,
+      "part": 1,
+      "title": "Hex Ed",
+      "puzzleUrl": "https://adventofcode.com/2017/day/11",
+      "status": "solved",
+      "summary": "Follow a sequence of six-way flat-top hexagonal grid moves from the origin and compute the fewest steps needed to reach the ending tile.",
+      "algorithmSummary": "Axial coordinate (q, r) accumulation with cube-norm hex distance max(|q|, |r|, |q + r|) paired with polymorphic HexMetricPolicy (FINAL_DISTANCE_POLICY / pre-built FURTHEST_DISTANCE_POLICY) in 2017/day11/shared/ (1.80 ms -> 650): HiDPI Canvas 2D HexTrailCanvas reusing shared/viz/canvasTokens + HexGridVisualizer playback, differentially verified against a radius-4 hex BFS oracle.",
+      "complexity": "O(N) time for N hex steps, O(N) parsed input / O(1) walk state",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.8,
+      "attemptsCount": 1,
+      "learnings": [
+        "Storing axial (q, r) as the single source of truth and deriving the third cube coordinate s = -q - r dynamically yields O(1) exact hex distances while tracking both final (650) and peak (1,465) distance in one pass."
+      ],
+      "startedAt": "2026-12-03T09:30:08Z",
+      "verifiedAt": "2026-12-03T09:36:51Z"
+    },
+    {
+      "year": 2017,
+      "day": 11,
+      "part": 2,
+      "title": "Hex Ed",
+      "puzzleUrl": "https://adventofcode.com/2017/day/11#part2",
+      "status": "solved",
+      "summary": "Track the maximum hexagonal grid distance from the origin reached at any step along the child process path.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day11/shared/ binding FURTHEST_DISTANCE_POLICY into HexEdSolver and HexGridVisualizer (1.73 ms -> 1,465): zero edits to shared/ or part1/.",
+      "complexity": "O(N) time for N hex steps, O(1) walk state",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.73,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building FURTHEST_DISTANCE_POLICY in 2017/day11/shared/ completed Part 2 directly on main in 1.73 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T09:36:51Z",
+      "verifiedAt": "2026-12-03T09:39:18Z"
     }
   ]
 }
