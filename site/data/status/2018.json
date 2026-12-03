@@ -726,6 +726,44 @@
       ],
       "startedAt": "2026-12-03T06:08:41Z",
       "verifiedAt": "2026-12-03T06:10:24Z"
+    },
+    {
+      "year": 2018,
+      "day": 20,
+      "part": 1,
+      "title": "A Regular Map",
+      "puzzleUrl": "https://adventofcode.com/2018/day/20",
+      "status": "solved",
+      "summary": "Reconstruct the North Pole facility's room-and-door graph from a branching route regex and find the largest shortest-path door count from the starting room.",
+      "algorithmSummary": "General set-of-positions regex walker (supporting both empty detours and arbitrary post-branch suffixes) building a packed-coordinate 4-bit door graph compressed to a dense Uint8Array + exact FIFO BFS, paired with polymorphic FacilityPolicy (FURTHEST_ROOM_POLICY / pre-built DISTANT_ROOMS_1000_POLICY) in 2018/day20/shared/ (11.20 ms -> 3,806): HiDPI Canvas 2D FacilityCanvas reusing shared/viz/canvasTokens + BFS wave heatmap in FacilityVisualizer, verified across all 5 official examples (3, 10, 18, 23, 31) and non-detour branch-with-suffix cases.",
+      "complexity": "O(|R| + W * H) time and O(W * H) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 11.2,
+      "attemptsCount": 1,
+      "learnings": [
+        "Tracking a Set of active positions per parenthesized branch group handles general post-branch suffixes like ^N(E|W)N$ as well as empty detours like (NEWS|) without exponential path explosion."
+      ],
+      "startedAt": "2026-12-03T06:12:16Z",
+      "verifiedAt": "2026-12-03T06:18:09Z"
+    },
+    {
+      "year": 2018,
+      "day": 20,
+      "part": 2,
+      "title": "A Regular Map",
+      "puzzleUrl": "https://adventofcode.com/2018/day/20#part2",
+      "status": "solved",
+      "summary": "Count how many rooms in the facility have a shortest path from the starting room passing through at least 1,000 doors.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day20/shared/ binding DISTANT_ROOMS_1000_POLICY into RegularMapSolver and FacilityVisualizer (10.61 ms -> 8,354): zero edits to shared/ or part1/, counts rooms with BFS distance >= 1,000 and highlights the distant contour on FacilityCanvas.",
+      "complexity": "O(|R| + W * H) time and O(W * H) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 10.61,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building DISTANT_ROOMS_1000_POLICY and threshold contour rendering in 2018/day20/shared/ completed Part 2 directly on main in 10.61 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T06:18:09Z",
+      "verifiedAt": "2026-12-03T06:20:01Z"
     }
   ]
 }
