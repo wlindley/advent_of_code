@@ -878,6 +878,44 @@
       ],
       "startedAt": "2026-12-03T07:00:34Z",
       "verifiedAt": "2026-12-03T07:02:48Z"
+    },
+    {
+      "year": 2018,
+      "day": 24,
+      "part": 1,
+      "title": "Immune System Simulator 20XX",
+      "puzzleUrl": "https://adventofcode.com/2018/day/24",
+      "status": "solved",
+      "summary": "Simulate turn-based target selection and initiative-ordered combat between Immune System and Infection groups until one army wins and count its surviving units.",
+      "algorithmSummary": "Encapsulated two-phase round simulation (effectivePower/initiative target selection, initiative-ordered attacks recomputing live unit counts, zero-kill stalemate detection) paired with exact saturation-bounded linear boost search and polymorphic CombatPolicy (UNBOOSTED_BATTLE_POLICY / pre-built MINIMUM_BOOST_POLICY) in 2018/day24/shared/ (7.49 ms -> 35,947): light-mode CombatArenaView + ImmuneSystemVisualizer playback, differentially verified across official examples (5216 / 51), non-monotonicity and stalemate fixtures, and 30 seeded PRNG battles against an independent reference simulator.",
+      "complexity": "O(R * G^2) Part 1 / O(B* * R * G^2) Part 2 time, O(G) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 7.49,
+      "attemptsCount": 1,
+      "learnings": [
+        "Linear boost sweeping up to the exact saturation bound max(maxInfTotalHp, maxAllBasePower) + 1 is immune to Day 24's non-monotonic target-selection shifts and stalemates while guaranteeing clean termination on unwinnable inputs."
+      ],
+      "startedAt": "2026-12-03T07:04:33Z",
+      "verifiedAt": "2026-12-03T07:21:10Z"
+    },
+    {
+      "year": 2018,
+      "day": 24,
+      "part": 2,
+      "title": "Immune System Simulator 20XX",
+      "puzzleUrl": "https://adventofcode.com/2018/day/24#part2",
+      "status": "solved",
+      "summary": "Find the smallest positive integer attack boost enabling the Immune System to defeat the Infection without stalemate, and count surviving Immune System units.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day24/shared/ binding MINIMUM_BOOST_POLICY into ImmuneSystemSolver and ImmuneSystemVisualizer (193.91 ms -> 1,105 units at minimum boost 59 after catching 1 stalemate): zero edits to shared/ or part1/.",
+      "complexity": "O(B* * R * G^2) linear boost sweep with stalemate detection",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 193.91,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building MINIMUM_BOOST_POLICY and the boost-sweep outcome ribbon in 2018/day24/shared/ completed Part 2 directly on main with zero subagent spend, catching the real stalemate along the 59-boost sweep."
+      ],
+      "startedAt": "2026-12-03T07:21:10Z",
+      "verifiedAt": "2026-12-03T07:23:23Z"
     }
   ]
 }
