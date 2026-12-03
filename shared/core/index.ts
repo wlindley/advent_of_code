@@ -19,6 +19,7 @@ export {
   extGcdBigInt,
   modInverseBigInt,
   modPositiveBigInt,
+  modPowBigInt,
   solveCongruences,
   type Congruence,
   type ExtGcdResult,

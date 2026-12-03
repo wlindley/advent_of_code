@@ -1,4 +1,4 @@
-import { modInverseBigInt, sampleTraceIndices, validateMaxSteps } from '../../../shared/core';
+import { modInverseBigInt, modPowBigInt, sampleTraceIndices, validateMaxSteps } from '../../../shared/core';
 import {
   DEFAULT_MAX_TRACE_STEPS,
   HANDSHAKE_MODULUS,
@@ -11,7 +11,7 @@ import {
 
 type RawFrame = Omit<HandshakeTraceFrame, 'stepIndex' | 'totalSteps'>;
 
-/** Exact modular exponentiation `(base^exponent) mod modulus` via binary squaring in BigInt. */
+/** Exact modular exponentiation `(base^exponent) mod modulus` delegating to `modPowBigInt`. */
 export function modPow(base: number, exponent: number, modulus: number): number {
   if (!Number.isSafeInteger(exponent) || exponent < 0) {
     throw new RangeError(`exponent must be a non-negative safe integer, got ${exponent}`);
@@ -19,16 +19,7 @@ export function modPow(base: number, exponent: number, modulus: number): number 
   if (!Number.isSafeInteger(modulus) || modulus <= 1) {
     throw new RangeError(`modulus must be a safe integer > 1, got ${modulus}`);
   }
-  const mod = BigInt(modulus);
-  let acc = 1n;
-  let factor = ((BigInt(base) % mod) + mod) % mod;
-  let exp = BigInt(exponent);
-  while (exp > 0n) {
-    if ((exp & 1n) === 1n) acc = (acc * factor) % mod;
-    factor = (factor * factor) % mod;
-    exp >>= 1n;
-  }
-  return Number(acc);
+  return Number(modPowBigInt(BigInt(base), BigInt(exponent), BigInt(modulus)));
 }
 
 function buildBabyStepTable(base: number, stride: number, modulus: number): ReadonlyMap<number, number> {

@@ -53,6 +53,25 @@ export function modInverseBigInt(value: bigint, modulus: bigint): bigint {
   return modPositiveBigInt(x, modulus);
 }
 
+/** Computes `(base ^ exponent) mod modulus` in `[0, modulus - 1]` via binary exponentiation. */
+export function modPowBigInt(base: bigint, exponent: bigint, modulus: bigint): bigint {
+  if (exponent < 0n) {
+    throw new RangeError(`Exponent must be non-negative, got ${exponent}`);
+  }
+  if (modulus <= 0n) {
+    throw new RangeError(`Modulus must be positive, got ${modulus}`);
+  }
+  let acc = 1n % modulus;
+  let factor = modPositiveBigInt(base, modulus);
+  let exp = exponent;
+  while (exp > 0n) {
+    if ((exp & 1n) === 1n) acc = (acc * factor) % modulus;
+    factor = (factor * factor) % modulus;
+    exp >>= 1n;
+  }
+  return acc;
+}
+
 function mergePair(a: Congruence, b: Congruence): Congruence {
   const { gcd, x } = extGcdBigInt(a.modulus, b.modulus);
   const diff = b.remainder - a.remainder;
