@@ -686,6 +686,44 @@
       ],
       "startedAt": "2026-12-03T11:04:34Z",
       "verifiedAt": "2026-12-03T11:06:22Z"
+    },
+    {
+      "year": 2017,
+      "day": 19,
+      "part": 1,
+      "title": "A Series of Tubes",
+      "puzzleUrl": "https://adventofcode.com/2017/day/19",
+      "status": "solved",
+      "summary": "Trace a routing packet from the unique top entry pipe through turns, crossings, and letter waypoints and record the letters seen in order.",
+      "algorithmSummary": "Whitespace-preserving ASCII routing diagram parser and deterministic path follower paired with polymorphic TubeMetricPolicy (LETTERS_POLICY / pre-built STEP_COUNT_POLICY) in 2017/day19/shared/ (2.94 ms -> RYLONKEWB): HiDPI Canvas 2D TubeMapCanvas reusing shared/viz/canvasTokens + TubeVisualizer playback.",
+      "complexity": "O(R * C) time and space for an R x C routing diagram",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.94,
+      "attemptsCount": 1,
+      "learnings": [
+        "Preserving leading horizontal whitespace while stripping only blank outer lines is essential when the top entry pipe sits at a non-zero column (column 1 on personal input)."
+      ],
+      "startedAt": "2026-12-03T11:08:00Z",
+      "verifiedAt": "2026-12-03T11:14:57Z"
+    },
+    {
+      "year": 2017,
+      "day": 19,
+      "part": 2,
+      "title": "A Series of Tubes",
+      "puzzleUrl": "https://adventofcode.com/2017/day/19#part2",
+      "status": "solved",
+      "summary": "Count the total number of steps the routing packet takes from entering the top pipe until stopping at the end of the diagram.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day19/shared/ binding STEP_COUNT_POLICY into TubesSolver and TubeVisualizer (2.85 ms -> 16,016): zero edits to shared/ or part1/.",
+      "complexity": "O(R * C) time and space for an R x C routing diagram",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.85,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building STEP_COUNT_POLICY in 2017/day19/shared/ completed Part 2 directly on main in 2.85 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T11:14:57Z",
+      "verifiedAt": "2026-12-03T11:16:46Z"
     }
   ]
 }
