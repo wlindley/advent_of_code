@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-03T05:42:29Z",
-  "subagentsScanned": 958,
+  "generatedAt": "2026-12-03T05:53:11Z",
+  "subagentsScanned": 959,
   "budgetTargetTokens": null,
   "tiers": [
     {
       "tier": "Gemini 4 Neon",
-      "turns": 7732,
-      "inputTokens": 47096887,
-      "cacheReadTokens": 964998893,
-      "outputTokens": 13962387
+      "turns": 7746,
+      "inputTokens": 47141842,
+      "cacheReadTokens": 969743360,
+      "outputTokens": 13974646
     },
     {
       "tier": "Gemini Flash",
-      "turns": 11071,
-      "inputTokens": 40312983,
-      "cacheReadTokens": 527472127,
-      "outputTokens": 10576704
+      "turns": 11097,
+      "inputTokens": 40431235,
+      "cacheReadTokens": 528738258,
+      "outputTokens": 10617825
     }
   ],
   "timeline": [
@@ -3506,19 +3506,19 @@
       "bucketStart": "2026-12-03T05:30:00Z",
       "scope": "2018",
       "tier": "Gemini Flash",
-      "turns": 39,
-      "inputTokens": 143397,
-      "cacheReadTokens": 2274511,
-      "outputTokens": 47477
+      "turns": 65,
+      "inputTokens": 261649,
+      "cacheReadTokens": 3540642,
+      "outputTokens": 88598
     },
     {
       "bucketStart": "2026-12-03T05:30:00Z",
       "scope": "shared",
       "tier": "Gemini 4 Neon",
-      "turns": 13,
-      "inputTokens": 47207,
-      "cacheReadTokens": 3957920,
-      "outputTokens": 12440
+      "turns": 27,
+      "inputTokens": 92162,
+      "cacheReadTokens": 8702387,
+      "outputTokens": 24699
     }
   ]
 }
