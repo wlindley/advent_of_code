@@ -268,6 +268,44 @@
       ],
       "startedAt": "2026-12-03T13:44:32Z",
       "verifiedAt": "2026-12-03T13:47:00Z"
+    },
+    {
+      "year": 2016,
+      "day": 8,
+      "part": 1,
+      "title": "Two-Factor Authentication",
+      "puzzleUrl": "https://adventofcode.com/2016/day/8",
+      "status": "solved",
+      "summary": "Simulate a 50x6 tiny LCD screen through rect, rotate row, and rotate column instructions and count the total lit pixels.",
+      "algorithmSummary": "Uint8Array(300) LCD simulator paired with polymorphic DisplayReadoutPolicy (LIT_PIXEL_COUNT_POLICY / pre-built DECODED_CODE_POLICY reusing shared/core bitmapFont.ts) in 2016/day08/shared/ (0.60 ms -> 128): LcdScreenView + TinyLcdVisualizer playback.",
+      "complexity": "O(N * max(W, H)) time across N instructions on a WxH screen; O(W * H) pixel buffer",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.6,
+      "attemptsCount": 1,
+      "learnings": [
+        "Directly reusing shared/core/bitmapFont.ts (extractGlyphMask + decodeCanonicalGlyph) decoded all 10 5x6 LCD glyphs on the first try with zero new glyph definitions needed."
+      ],
+      "startedAt": "2026-12-03T13:49:24Z",
+      "verifiedAt": "2026-12-03T13:56:15Z"
+    },
+    {
+      "year": 2016,
+      "day": 8,
+      "part": 2,
+      "title": "Two-Factor Authentication",
+      "puzzleUrl": "https://adventofcode.com/2016/day/8#part2",
+      "status": "solved",
+      "summary": "Execute the 50x6 tiny LCD instructions and decode the capital 5x6 bitmap letters displayed across the screen.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day08/shared/ binding DECODED_CODE_POLICY (powered by shared/core bitmapFont.ts) into TwoFactorDisplaySolver and TinyLcdVisualizer (0.72 ms -> EOARGPHYAO): zero edits to shared/ or part1/.",
+      "complexity": "O(N * max(W, H)) time across N instructions on a WxH screen; O(W * H) pixel buffer",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.72,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building DECODED_CODE_POLICY and live 5-column glyph cell OCR previews in 2016/day08/shared/ completed Part 2 directly on main in 0.72 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T13:56:15Z",
+      "verifiedAt": "2026-12-03T13:59:29Z"
     }
   ]
 }
