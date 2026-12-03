@@ -1,45 +1,30 @@
 import { useEffect, useRef } from 'react';
+import {
+  parseCssRgb,
+  prepareHiDpiCanvas,
+  resolveCanvasTheme,
+  type CanvasTheme,
+  type RgbTuple,
+} from '../../../../shared/viz';
 import { CELL_EAST, CELL_SOUTH, type SeafloorMap } from '../../shared';
 
 export const CANVAS_WIDTH = 640;
 export const CANVAS_HEIGHT = 440;
 const PADDING = 14;
 
-type Rgb = readonly [number, number, number];
-
-interface Palette {
-  readonly surface: string; readonly bg: string; readonly border: string;
-  readonly accent: string; readonly ok: string; readonly gold: string;
-  readonly bgRgb: Rgb; readonly accentRgb: Rgb; readonly okRgb: Rgb;
-}
-
-function parseRgb(css: string, fallback: Rgb): Rgb {
-  const hex = /^#([0-9a-f]{6})$/i.exec(css.trim());
-  if (hex !== null) {
-    const n = Number.parseInt(hex[1]!, 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  }
-  const rgb = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(css.trim());
-  return rgb !== null ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : fallback;
-}
-
-function tok(s: CSSStyleDeclaration, name: string, fb: string): string {
-  return s.getPropertyValue(name).trim() || fb;
+interface Palette extends CanvasTheme {
+  readonly bgRgb: RgbTuple;
+  readonly accentRgb: RgbTuple;
+  readonly okRgb: RgbTuple;
 }
 
 function resolvePalette(canvas: HTMLCanvasElement): Palette {
-  const s = getComputedStyle(canvas);
-  const surface = tok(s, '--surface', '#ffffff');
-  const bg = tok(s, '--bg', '#f6f8fa');
-  const border = tok(s, '--border', '#d0d7de');
-  const accent = tok(s, '--accent', '#0969da');
-  const ok = tok(s, '--ok', '#1a7f37');
-  const gold = tok(s, '--gold', '#9a6700');
+  const theme = resolveCanvasTheme(canvas);
   return {
-    surface, bg, border, accent, ok, gold,
-    bgRgb: parseRgb(bg, [246, 248, 250]),
-    accentRgb: parseRgb(accent, [9, 105, 218]),
-    okRgb: parseRgb(ok, [26, 127, 55]),
+    ...theme,
+    bgRgb: parseCssRgb(theme.bg, [246, 248, 250]),
+    accentRgb: parseCssRgb(theme.accent, [9, 105, 218]),
+    okRgb: parseCssRgb(theme.ok, [26, 127, 55]),
   };
 }
 
@@ -107,12 +92,8 @@ function drawDenseImageData(
 }
 
 function renderSeafloor(canvas: HTMLCanvasElement, map: SeafloorMap, isDeadlock: boolean): void {
-  const ctx = canvas.getContext('2d');
+  const ctx = prepareHiDpiCanvas(canvas, CANVAS_WIDTH, CANVAS_HEIGHT);
   if (ctx === null) return;
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = CANVAS_WIDTH * dpr;
-  canvas.height = CANVAS_HEIGHT * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const p = resolvePalette(canvas);
   ctx.fillStyle = p.surface;
   ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);

@@ -1,32 +1,13 @@
 import { useEffect, useRef } from 'react';
+import { prepareHiDpiCanvas, resolveCanvasTheme, type CanvasTheme } from '../../../../shared/viz';
 import type { HexBounds, HexCoord, HexFloorSnapshot, LobbyTraceFrame, TileVisualState } from '../index';
 
 const SQRT3 = Math.sqrt(3);
 const HEX_ANGLES = [0, 1, 2, 3, 4, 5].map((k) => (Math.PI / 180) * (60 * k - 30));
 
-interface Palette {
-  readonly bg: string; readonly surface: string; readonly border: string; readonly text: string;
-  readonly ok: string; readonly err: string; readonly gold: string; readonly accent: string;
-}
-
 interface HexGeom {
   readonly radius: number; readonly width: number; readonly height: number;
   readonly originX: number; readonly originY: number;
-}
-
-function readToken(styles: CSSStyleDeclaration, token: string, fallback: string): string {
-  const val = styles.getPropertyValue(token).trim();
-  return val.length > 0 ? val : fallback;
-}
-
-function resolvePalette(canvas: HTMLCanvasElement): Palette {
-  const s = getComputedStyle(canvas);
-  return {
-    bg: readToken(s, '--bg', '#f6f8fa'), surface: readToken(s, '--surface', '#ffffff'),
-    border: readToken(s, '--border', '#d0d7de'), text: readToken(s, '--text', '#1f2328'),
-    ok: readToken(s, '--ok', '#1a7f37'), err: readToken(s, '--err', '#cf222e'),
-    gold: readToken(s, '--gold', '#9a6700'), accent: readToken(s, '--accent', '#0969da'),
-  };
 }
 
 function computeGeom(bounds: HexBounds): HexGeom {
@@ -58,7 +39,7 @@ function traceHexPath(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: 
 }
 
 function drawTile(
-  ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, state: TileVisualState, palette: Palette,
+  ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number, state: TileVisualState, palette: CanvasTheme,
 ): void {
   if (state === 0 && r < 4) return;
   traceHexPath(ctx, cx, cy, Math.max(1.2, r - (r >= 6 ? 1 : 0.35)));
@@ -90,14 +71,10 @@ function drawRing(ctx: CanvasRenderingContext2D, geom: HexGeom, coord: HexCoord,
 }
 
 function renderFloor(canvas: HTMLCanvasElement, snapshot: HexFloorSnapshot, focusTile: HexCoord | null): void {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const palette = resolvePalette(canvas);
   const geom = computeGeom(snapshot.bounds);
-  const dpr = Math.max(1, window.devicePixelRatio || 1);
-  canvas.width = Math.round(geom.width * dpr);
-  canvas.height = Math.round(geom.height * dpr);
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const ctx = prepareHiDpiCanvas(canvas, geom.width, geom.height);
+  if (!ctx) return;
+  const palette = resolveCanvasTheme(canvas);
   ctx.fillStyle = palette.bg;
   ctx.fillRect(0, 0, geom.width, geom.height);
 

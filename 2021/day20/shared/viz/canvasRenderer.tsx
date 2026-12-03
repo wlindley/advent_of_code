@@ -1,3 +1,11 @@
+import {
+  mixRgb,
+  parseCssRgb,
+  prepareHiDpiCanvas,
+  resolveCanvasTheme,
+  type CanvasTheme,
+  type RgbTuple,
+} from '../../../../shared/viz';
 import type { TrenchImage } from '../types';
 
 export const CANVAS_WIDTH = 640;
@@ -5,43 +13,21 @@ export const CANVAS_HEIGHT = 440;
 const CANVAS_PADDING = 18;
 const VOID_MARGIN_CELLS = 3;
 
-type Rgb = readonly [number, number, number];
-
-interface Palette {
-  readonly surface: string; readonly border: string; readonly accent: string; readonly gold: string;
-  readonly surfaceRgb: Rgb; readonly borderRgb: Rgb; readonly accentRgb: Rgb; readonly goldRgb: Rgb;
-}
-
-function parseRgb(css: string, fallback: Rgb): Rgb {
-  const hex = /^#([0-9a-f]{6})$/i.exec(css.trim());
-  if (hex !== null) {
-    const n = Number.parseInt(hex[1]!, 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  }
-  const rgb = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(css.trim());
-  return rgb !== null ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : fallback;
-}
-
-function mixRgb(a: Rgb, b: Rgb, t: number): Rgb {
-  return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];
-}
-
-function tok(style: CSSStyleDeclaration, name: string, fallback: string): string {
-  return style.getPropertyValue(name).trim() || fallback;
+interface Palette extends CanvasTheme {
+  readonly surfaceRgb: RgbTuple;
+  readonly borderRgb: RgbTuple;
+  readonly accentRgb: RgbTuple;
+  readonly goldRgb: RgbTuple;
 }
 
 function resolvePalette(canvas: HTMLCanvasElement): Palette {
-  const s = getComputedStyle(canvas);
-  const surface = tok(s, '--surface', '#ffffff');
-  const border = tok(s, '--border', '#d0d7de');
-  const accent = tok(s, '--accent', '#0969da');
-  const gold = tok(s, '--gold', '#9a6700');
+  const theme = resolveCanvasTheme(canvas);
   return {
-    surface, border, accent, gold,
-    surfaceRgb: parseRgb(surface, [255, 255, 255]),
-    borderRgb: parseRgb(border, [208, 215, 222]),
-    accentRgb: parseRgb(accent, [9, 105, 218]),
-    goldRgb: parseRgb(gold, [154, 103, 0]),
+    ...theme,
+    surfaceRgb: parseCssRgb(theme.surface, [255, 255, 255]),
+    borderRgb: parseCssRgb(theme.border, [208, 215, 222]),
+    accentRgb: parseCssRgb(theme.accent, [9, 105, 218]),
+    goldRgb: parseCssRgb(theme.gold, [154, 103, 0]),
   };
 }
 
@@ -86,12 +72,8 @@ function drawOutlines(
 export function renderTrenchCanvas(
   canvas: HTMLCanvasElement, image: TrenchImage, finalWidth: number, finalHeight: number,
 ): void {
-  const ctx = canvas.getContext('2d');
+  const ctx = prepareHiDpiCanvas(canvas, CANVAS_WIDTH, CANVAS_HEIGHT);
   if (ctx === null) return;
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = CANVAS_WIDTH * dpr;
-  canvas.height = CANVAS_HEIGHT * dpr;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const p = resolvePalette(canvas);
   ctx.fillStyle = p.surface;
   ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
