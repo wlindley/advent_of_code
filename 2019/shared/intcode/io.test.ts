@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BufferedIoChannel } from './io';
+import { BufferedIoChannel, CursorIoChannel } from './io';
 
 describe('BufferedIoChannel', () => {
   it('consumes initial and pushed inputs in FIFO order with dynamic counts', () => {
@@ -38,5 +38,45 @@ describe('BufferedIoChannel', () => {
 
     channel.writeOutput(10n);
     expect(outputsSnap).toEqual([0n, 9007199254740993n]);
+  });
+});
+
+describe('CursorIoChannel', () => {
+  it('drains outputs via takeOutput and drainOutputs while preserving full output history', () => {
+    const channel = new CursorIoChannel();
+    expect(channel.pendingInputCount).toBe(0);
+    expect(channel.outputCount).toBe(0);
+    expect(channel.pendingOutputCount).toBe(0);
+    expect(channel.takeOutput()).toBeNull();
+    expect(channel.drainOutputs()).toEqual([]);
+
+    channel.writeOutput(10n);
+    channel.writeOutput(20n);
+    channel.writeOutput(30n);
+    expect(channel.outputCount).toBe(3);
+    expect(channel.pendingOutputCount).toBe(3);
+
+    expect(channel.takeOutput()).toBe(10n);
+    expect(channel.pendingOutputCount).toBe(2);
+
+    const drained = channel.drainOutputs();
+    expect(Object.isFrozen(drained)).toBe(true);
+    expect(drained).toEqual([20n, 30n]);
+    expect(channel.pendingOutputCount).toBe(0);
+    expect(channel.takeOutput()).toBeNull();
+    expect(channel.outputCount).toBe(3);
+    expect(channel.snapshotOutputs()).toEqual([10n, 20n, 30n]);
+  });
+
+  it('encodes ASCII input strings and rejects non-ASCII code points', () => {
+    const channel = new CursorIoChannel();
+    channel.pushAscii('AB\n');
+    expect(channel.pendingInputCount).toBe(3);
+    expect(channel.snapshotInputs()).toEqual([65n, 66n, 10n]);
+    expect(channel.readInput()).toBe(65n);
+    expect(channel.readInput()).toBe(66n);
+    expect(channel.readInput()).toBe(10n);
+    expect(channel.readInput()).toBeNull();
+    expect(() => channel.pushAscii('A\u0080')).toThrow(RangeError);
   });
 });
