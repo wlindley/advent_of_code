@@ -115,6 +115,44 @@
       ],
       "startedAt": "2026-12-03T08:09:34Z",
       "verifiedAt": "2026-12-03T08:11:33Z"
+    },
+    {
+      "year": 2017,
+      "day": 4,
+      "part": 1,
+      "title": "High-Entropy Passphrases",
+      "puzzleUrl": "https://adventofcode.com/2017/day/4",
+      "status": "solved",
+      "summary": "Count how many candidate passphrases contain zero repeated words.",
+      "algorithmSummary": "Polymorphic PassphraseWordPolicy (EXACT_WORD_POLICY / pre-built ANAGRAM_CANONICAL_POLICY) grouping canonical word indices per line in 2017/day04/shared/ (2.22 ms -> 337): light-mode PassphraseAuditView + PassphraseVisualizer playback highlighting duplicate or anagram word collisions, verified across all official Part 1 and Part 2 examples.",
+      "complexity": "O(N) Part 1 / O(N * L log L) Part 2 time",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.22,
+      "attemptsCount": 1,
+      "learnings": [
+        "Separating word canonicalization behind PassphraseWordPolicy (identity vs sorted-letter signature) shared both exact-duplicate and anagram auditing plus collision highlighting with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-03T08:12:55Z",
+      "verifiedAt": "2026-12-03T08:18:18Z"
+    },
+    {
+      "year": 2017,
+      "day": 4,
+      "part": 2,
+      "title": "High-Entropy Passphrases",
+      "puzzleUrl": "https://adventofcode.com/2017/day/4#part2",
+      "status": "solved",
+      "summary": "Count how many candidate passphrases contain zero words that are anagrams of another word on the same line.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day04/shared/ binding ANAGRAM_CANONICAL_POLICY into PassphraseSolver and PassphraseVisualizer (4.44 ms -> 231): zero edits to shared/ or part1/.",
+      "complexity": "O(N * L log L) time and O(W) auxiliary space per passphrase",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 4.44,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building ANAGRAM_CANONICAL_POLICY in 2017/day04/shared/ completed Part 2 directly on main in 4.44 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T08:18:18Z",
+      "verifiedAt": "2026-12-03T08:20:38Z"
     }
   ]
 }
