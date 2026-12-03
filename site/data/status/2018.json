@@ -231,6 +231,44 @@
       ],
       "startedAt": "2026-12-03T03:45:31Z",
       "verifiedAt": "2026-12-03T03:47:26Z"
+    },
+    {
+      "year": 2018,
+      "day": 7,
+      "part": 1,
+      "title": "The Sum of Its Parts",
+      "puzzleUrl": "https://adventofcode.com/2018/day/7",
+      "status": "solved",
+      "summary": "Find the lexicographically smallest topological ordering of sleigh assembly steps respecting all prerequisite dependencies.",
+      "algorithmSummary": "Lexicographical Kahn topological sort reusing shared/core MinHeap paired with polymorphic AssemblyPolicy (LEXICOGRAPHICAL_ORDER_POLICY for Part 1, pre-built event-driven 5-worker PARALLEL_5_WORKERS_POLICY for zero-churn Part 2) in 2018/day07/shared/ (0.61 ms -> EFHLMTKQBWAPGIVXSZJRDUYONC): deduplicated AssemblyGraph, layered light-mode SleighDagSvg + AssemblyVisualizer playback, differentially verified across official Part 1 (CABDFE) & Part 2 (15s with 2w/0s, 253s with 5w/60s) examples, cycle detection, and 12 seeded random DAGs against a tick-by-tick oracle.",
+      "complexity": "O((V + E) log V) time and O(V + E) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.61,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing shared/core MinHeap for the alphabetical ready queue unified both Kahn topological ordering and event-driven multi-worker DAG scheduling with strict cycle detection."
+      ],
+      "startedAt": "2026-12-03T03:47:26Z",
+      "verifiedAt": "2026-12-03T03:54:12Z"
+    },
+    {
+      "year": 2018,
+      "day": 7,
+      "part": 2,
+      "title": "The Sum of Its Parts",
+      "puzzleUrl": "https://adventofcode.com/2018/day/7#part2",
+      "status": "solved",
+      "summary": "Schedule all sleigh assembly steps across 5 parallel workers (each step taking 60 + letter index seconds) and compute the total seconds required to finish.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day07/shared/ binding PARALLEL_5_WORKERS_POLICY into AssemblySolver and AssemblyVisualizer (0.83 ms -> 1,056s): zero edits to shared/ or part1/, event-driven clock jumping advances directly to the earliest worker finish time.",
+      "complexity": "O((V + E) log V) time and O(V + E) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.83,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building PARALLEL_5_WORKERS_POLICY and worker lane visualization in 2018/day07/shared/ completed Part 2 directly on main in 0.83 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T03:54:12Z",
+      "verifiedAt": "2026-12-03T03:56:18Z"
     }
   ]
 }
