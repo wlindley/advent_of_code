@@ -800,6 +800,44 @@
       ],
       "startedAt": "2026-12-03T11:34:49Z",
       "verifiedAt": "2026-12-03T11:37:14Z"
+    },
+    {
+      "year": 2017,
+      "day": 22,
+      "part": 1,
+      "title": "Sporifica Virus",
+      "puzzleUrl": "https://adventofcode.com/2017/day/22",
+      "status": "solved",
+      "summary": "Simulate 10,000 bursts of a classic 2-state virus carrier on an unbounded grid and count bursts that cause an infection.",
+      "algorithmSummary": "Unified monomorphic 4-state turn/transition loop (stateStep = 2 vs 1) over a dynamically doubling centered Uint8Array grid paired with polymorphic VirusPolicy (CLASSIC_VIRUS_POLICY / pre-built EVOLVED_VIRUS_POLICY) in 2017/day22/shared/ (1.13 ms -> 5,352): HiDPI Canvas 2D ClusterCanvas reusing shared/viz/canvasTokens + VirusVisualizer playback.",
+      "complexity": "O(B) time and O(S^2) space for B bursts and recentered grid side S",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.13,
+      "attemptsCount": 1,
+      "learnings": [
+        "Encoding states as 0=Clean, 1=Weakened, 2=Infected, 3=Flagged unifies Part 1 (stateStep = 2) and Part 2 (stateStep = 1) into one branch-free inner loop that completes 10,000,000 bursts in 112 ms."
+      ],
+      "startedAt": "2026-12-03T11:38:43Z",
+      "verifiedAt": "2026-12-03T11:44:15Z"
+    },
+    {
+      "year": 2017,
+      "day": 22,
+      "part": 2,
+      "title": "Sporifica Virus",
+      "puzzleUrl": "https://adventofcode.com/2017/day/22#part2",
+      "status": "solved",
+      "summary": "Simulate 10,000,000 bursts of the evolved 4-state virus (Clean -> Weakened -> Infected -> Flagged -> Clean) and count bursts that cause an infection.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day22/shared/ binding EVOLVED_VIRUS_POLICY into SporificaSolver and VirusVisualizer (111.96 ms -> 2,511,475): zero edits to shared/ or part1/.",
+      "complexity": "O(B) time (~10M bursts in 112 ms) and O(S^2) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 111.96,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building EVOLVED_VIRUS_POLICY and 4-state cluster heatmap rendering in 2017/day22/shared/ completed Part 2 directly on main in 111.96 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T11:44:15Z",
+      "verifiedAt": "2026-12-03T11:46:25Z"
     }
   ]
 }
