@@ -81,6 +81,44 @@
       ],
       "startedAt": "2026-12-03T01:45:43Z",
       "verifiedAt": "2026-12-03T01:48:53Z"
+    },
+    {
+      "year": 2026,
+      "day": 3,
+      "part": 1,
+      "title": "Foggy Forest",
+      "puzzleUrl": "https://adventofcode.com/2026/day/3",
+      "status": "solved",
+      "summary": "Count how many grid-aligned squares in a rectangular forest map have trees (#) at all four corners.",
+      "algorithmSummary": "Dense Uint8Array ForestGrid with per-row sorted tree x-indices, allocation-free O(sum_y k_y^2) horizontal-pair probing, and polymorphic ForestShapePolicy (AXIS_ALIGNED_SQUARE_POLICY) in 2026/day03/shared/ (1.06 ms across 141x141 forest -> 322 squares): HiDPI Canvas 2D ForestCanvas reusing shared/viz/canvasTokens (arbitrary 4-corner polygon rendering ready for rotated shapes) + ForestVisualizer playback, verified across all 10 official examples (1..30) and 40 seeded differential trials against a brute-force oracle.",
+      "complexity": "O(W * H + sum_y k_y^2) time, O(W * H) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.06,
+      "attemptsCount": 1,
+      "learnings": [
+        "Modeling TreeSquare with 4 cyclic corner coordinates and polymorphic ForestShapePolicy up front let Part 2 (rotated lattice squares) plug straight into ForestCanvas and FoggyForestSolver with zero changes to part1/ or shared/viz/."
+      ],
+      "startedAt": "2026-12-03T05:02:00Z",
+      "verifiedAt": "2026-12-03T05:09:26Z"
+    },
+    {
+      "year": 2026,
+      "day": 3,
+      "part": 2,
+      "title": "Foggy Forest",
+      "puzzleUrl": "https://adventofcode.com/2026/day/3#part2",
+      "status": "solved",
+      "summary": "Count all four-tree lattice squares at any rotation (both grid-aligned and tilted) in the forest map.",
+      "algorithmSummary": "Bijective O(T^2) canonical-vertex lattice-square enumeration (ANY_ROTATION_SQUARE_POLICY) iterating reading-order tree pairs (p0, p1) with dx > 0, dy >= 0 and probing rotated 90-degree corners (x0-dy, y0+dx) and (x1-dy, y1+dx) in O(1) over flat Int32Array/Uint8Array buffers (5.32 ms across 141x141 forest -> 1,281 squares): zero edits to part1/ or shared/viz/, verified across all 8 official Part 2 examples (1, 1, 1, 1, 6, 6, 5, 196) and 12 seeded grids against an O(T^4) four-point geometry brute-force oracle.",
+      "complexity": "O(W * H + T^2) time for T trees, O(W * H) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 5.32,
+      "attemptsCount": 1,
+      "learnings": [
+        "Anchoring every lattice square at its unique top-most (tie-broken left-most) corner p0 with clockwise edge (dx > 0, dy >= 0) enumerates all grid-aligned and arbitrarily rotated squares in exact 1-to-1 bijection with zero double-counting and zero deduplication Sets."
+      ],
+      "startedAt": "2026-12-03T05:09:26Z",
+      "verifiedAt": "2026-12-03T05:12:26Z"
     }
   ]
 }
