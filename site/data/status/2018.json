@@ -650,6 +650,44 @@
       ],
       "startedAt": "2026-12-03T05:50:18Z",
       "verifiedAt": "2026-12-03T05:52:17Z"
+    },
+    {
+      "year": 2018,
+      "day": 18,
+      "part": 1,
+      "title": "Settlers of The North Pole",
+      "puzzleUrl": "https://adventofcode.com/2018/day/18",
+      "status": "solved",
+      "summary": "Simulate 10 minutes of an 8-neighbor 3-state cellular automaton (open, trees, lumberyards) and multiply the final tree and lumberyard counts.",
+      "algorithmSummary": "1-cell open-ground-padded Uint8Array scratch buffer for branchless 8-neighbor counting + Map-based state cycle detection paired with polymorphic LumberPolicy (TEN_MINUTES_POLICY for Part 1, pre-built ONE_BILLION_MINUTES_POLICY for zero-churn Part 2) in 2018/day18/shared/ (3.02 ms -> 644,640): HiDPI Canvas 2D LumberCanvas reusing shared/viz/canvasTokens + SVG resource curve in LumberVisualizer, verified across the official 10x10 example (Minute 1 & Minute 10 -> 1,147), cycle extrapolation, and boundary guards.",
+      "complexity": "O(min(T, C) * W * H) time until cycle lock C with O(1) modular jump",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 3.02,
+      "attemptsCount": 1,
+      "learnings": [
+        "Padding the 50x50 lumber grid with a 1-cell open-ground border eliminates all edge bounds checks inside the 8-neighbor hot loop while full-state key hashing guarantees exact cycle locking for 1B minutes."
+      ],
+      "startedAt": "2026-12-03T05:54:07Z",
+      "verifiedAt": "2026-12-03T05:58:20Z"
+    },
+    {
+      "year": 2018,
+      "day": 18,
+      "part": 2,
+      "title": "Settlers of The North Pole",
+      "puzzleUrl": "https://adventofcode.com/2018/day/18#part2",
+      "status": "solved",
+      "summary": "Compute the total lumber resource value (wooded acres times lumberyards) after 1,000,000,000 minutes.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day18/shared/ binding ONE_BILLION_MINUTES_POLICY into LumberSolver and LumberVisualizer (42.40 ms -> 191,080): zero edits to shared/ or part1/, detects the repeating forest cycle and indexes the 1,000,000,000th minute directly modulo period.",
+      "complexity": "O(C * W * H) until cycle lock C with O(1) modular lookup",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 42.4,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building ONE_BILLION_MINUTES_POLICY and the SVG resource-value curve in 2018/day18/shared/ completed Part 2 directly on main in 42.40 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T05:58:20Z",
+      "verifiedAt": "2026-12-03T06:00:37Z"
     }
   ]
 }
