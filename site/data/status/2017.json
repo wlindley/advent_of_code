@@ -191,6 +191,44 @@
       ],
       "startedAt": "2026-12-03T08:29:14Z",
       "verifiedAt": "2026-12-03T08:31:51Z"
+    },
+    {
+      "year": 2017,
+      "day": 6,
+      "part": 1,
+      "title": "Memory Reallocation",
+      "puzzleUrl": "https://adventofcode.com/2017/day/6",
+      "status": "solved",
+      "summary": "Count how many block-redistribution cycles occur from the richest memory bank before a previously seen bank configuration repeats.",
+      "algorithmSummary": "O(N) quotient-and-remainder bank redistribution with Map-based rho-cycle detection paired with polymorphic ReallocationPolicy (CYCLES_TO_REPEAT_POLICY / pre-built LOOP_LENGTH_POLICY) in 2017/day06/shared/ (3.25 ms -> 3,156): light-mode SVG MemoryBanksView + ReallocationVisualizer playback.",
+      "complexity": "O(C * N) time for C cycles across N banks and O(C * N) history space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 3.25,
+      "attemptsCount": 1,
+      "learnings": [
+        "Recording first-seen cycle indices in a single pass computes both cyclesToRepeat (3,156) and loopLength (1,610) simultaneously, making Part 2 a zero-churn policy wrapper."
+      ],
+      "startedAt": "2026-12-03T08:33:13Z",
+      "verifiedAt": "2026-12-03T08:39:37Z"
+    },
+    {
+      "year": 2017,
+      "day": 6,
+      "part": 2,
+      "title": "Memory Reallocation",
+      "puzzleUrl": "https://adventofcode.com/2017/day/6#part2",
+      "status": "solved",
+      "summary": "Measure the period of the infinite memory-reallocation cycle once a previously observed bank configuration reappears.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day06/shared/ binding LOOP_LENGTH_POLICY into MemoryReallocationSolver and ReallocationVisualizer (3.07 ms -> 1,610): zero edits to shared/ or part1/.",
+      "complexity": "O(C * N) time and O(C * N) history space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 3.07,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building LOOP_LENGTH_POLICY in 2017/day06/shared/ completed Part 2 directly on main in 3.07 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T08:39:37Z",
+      "verifiedAt": "2026-12-03T08:41:52Z"
     }
   ]
 }
