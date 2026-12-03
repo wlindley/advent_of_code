@@ -886,6 +886,45 @@
       ],
       "startedAt": "2026-12-03T02:22:09Z",
       "verifiedAt": "2026-12-03T02:24:29Z"
+    },
+    {
+      "year": 2019,
+      "day": 23,
+      "part": 1,
+      "title": "Category Six",
+      "puzzleUrl": "https://adventofcode.com/2019/day/23",
+      "status": "solved",
+      "summary": "Boot 50 Intcode network interface controllers (addresses 0-49), route (X, Y) packets between NIC queues, and report the Y value of the first packet addressed to NAT 255.",
+      "algorithmSummary": "Lockstep 50-NIC Intcode network cluster reusing 2019/shared/intcode (IntcodeMachine.fromCompleteProgram + CursorIoChannel) with polymorphic NetworkPolicy (FIRST_NAT_Y_POLICY for Part 1, pre-built REPEATED_NAT_Y_POLICY for zero-churn Part 2) in 2019/day23/shared/ (10.65 ms -> 20,764): routes (dest, X, Y) triplets with non-blocking -1 idle polls, hand-crafted pure-Intcode EXAMPLE_NIC_PROGRAM (142 Part 1 / 200 Part 2), light-mode 50-node NetworkRingSvg + NetworkVisualizer playback, verified across NAT first-packet delivery, NAT overwrite, repeated-Y wakeup, invalid destination/truncated-output/idle-without-NAT/maxRounds guards.",
+      "complexity": "O(R * N + S) time for R network rounds across N = 50 NICs and S total Intcode steps",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 10.65,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing 2019/shared/intcode CursorIoChannel across all 50 NICs gave O(1) packet queue reads and 3-value output triplet draining with zero day-local Intcode I/O boilerplate.",
+        "Confirming 2 consecutive zero-packet empty-queue -1 poll rounds before NAT delivery makes idle detection immune to single-poll NIC delays while keeping Part 2 under 100 ms."
+      ],
+      "startedAt": "2026-12-03T02:24:29Z",
+      "verifiedAt": "2026-12-03T02:31:16Z"
+    },
+    {
+      "year": 2019,
+      "day": 23,
+      "part": 2,
+      "title": "Category Six",
+      "puzzleUrl": "https://adventofcode.com/2019/day/23#part2",
+      "status": "solved",
+      "summary": "Monitor the 50-computer Intcode network with a NAT at address 255 that wakes address 0 whenever the network goes idle, and return the first Y value delivered twice in a row.",
+      "algorithmSummary": "Zero-churn reuse of 2019/day23/shared/ binding REPEATED_NAT_Y_POLICY into CategorySixSolver and NetworkVisualizer (93.33 ms -> 14,805): zero edits to shared/, part1/, or 2019/shared/intcode/, overwrites NAT packet memory on every 255 packet, detects network idle across 2 consecutive zero-packet empty-queue -1 poll rounds, delivers stored (X, Y) to NIC 0, and halts on consecutive matching Y values, verified on EXAMPLE_NIC_PROGRAM (200) and full/bounded NAT wakeup traces.",
+      "complexity": "O(R * N + S) time for R network rounds across N = 50 NICs and S total Intcode steps",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 93.33,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building REPEATED_NAT_Y_POLICY and idle-NAT trace frames in day23/shared/ reduced Part 2's production code to 3 lines and solved NAT idle detection in 93.33 ms directly on main with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T02:31:16Z",
+      "verifiedAt": "2026-12-03T02:33:33Z"
     }
   ]
 }
