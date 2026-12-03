@@ -914,6 +914,44 @@
       ],
       "startedAt": "2026-12-03T12:07:21Z",
       "verifiedAt": "2026-12-03T12:09:22Z"
+    },
+    {
+      "year": 2017,
+      "day": 25,
+      "part": 1,
+      "title": "The Halting Problem",
+      "puzzleUrl": "https://adventofcode.com/2017/day/25",
+      "status": "solved",
+      "summary": "Parse a Turing machine state-transition blueprint, execute it on an infinite binary tape for the diagnostic step count (12,964,419 steps), and count the 1s remaining on the tape.",
+      "algorithmSummary": "Compiled flat Uint8Array/Int8Array/Uint16Array transition tables executing over a dynamically doubling centered Uint8Array tape with O(1) incremental onesCount in 2017/day25/shared/ (75.00 ms -> 3,145): light-mode 25-slot sliding TuringTapeView + TuringVisualizer playback, differentially verified against a Set<number> oracle and forced left/right tape growth.",
+      "complexity": "O(S) time for S = 12,964,419 steps and O(T) tape space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 75,
+      "attemptsCount": 1,
+      "learnings": [
+        "Compiling symbolic state blueprints into flat typed transition tables and maintaining onesCount incrementally executes 12.96M Turing machine steps in 75 ms on the main thread."
+      ],
+      "startedAt": "2026-12-03T12:11:09Z",
+      "verifiedAt": "2026-12-03T12:17:31Z"
+    },
+    {
+      "year": 2017,
+      "day": 25,
+      "part": 2,
+      "title": "The Halting Problem",
+      "puzzleUrl": "https://adventofcode.com/2017/day/25#part2",
+      "status": "solved",
+      "summary": "Advent of Code 2017 finale star: reboot the repaired printer with all 49 collected stars to restore the Turing machine and claim the 50th star.",
+      "algorithmSummary": "Direct reuse of shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer verifying 49 prerequisite stars and submitting the AoC Day 25 finale trigger (0.07 ms -> 0): 50/50 first-try stars for 2017 (434/434 consecutive first-try stars overall).",
+      "complexity": "O(1) verification, O(S) illumination trace",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.07,
+      "attemptsCount": 1,
+      "learnings": [
+        "Direct reuse of shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer closed AoC 2017 at 50/50 first-try stars with zero custom finale code."
+      ],
+      "startedAt": "2026-12-03T12:17:31Z",
+      "verifiedAt": "2026-12-03T12:19:26Z"
     }
   ]
 }
