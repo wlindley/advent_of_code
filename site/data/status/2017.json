@@ -1,5 +1,44 @@
 {
   "year": 2017,
   "totalDays": 25,
-  "parts": []
+  "parts": [
+    {
+      "year": 2017,
+      "day": 1,
+      "part": 1,
+      "title": "Inverse Captcha",
+      "puzzleUrl": "https://adventofcode.com/2017/day/1",
+      "status": "solved",
+      "summary": "Sum every digit in a circular sequence of digits that matches the immediately following digit.",
+      "algorithmSummary": "Immutable ASCII digit ring paired with polymorphic CaptchaOffsetPolicy (NEXT_DIGIT_POLICY / pre-built HALFWAY_DIGIT_POLICY) and InverseCaptchaSolver in 2017/day01/shared/ (0.34 ms -> 1,216): HiDPI Canvas 2D circular CaptchaRingCanvas reusing shared/viz/canvasTokens + CaptchaVisualizer playback, verified across all 4 Part 1 and 5 Part 2 official examples.",
+      "complexity": "O(N) time and O(N) space for N digits",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.34,
+      "attemptsCount": 1,
+      "learnings": [
+        "Parameterizing the circular partner offset via CaptchaOffsetPolicy (offset 1 vs N/2 with even-length validation) made Part 2 a zero-churn thin wrapper over 2017/day01/shared/."
+      ],
+      "startedAt": "2026-12-03T07:38:01Z",
+      "verifiedAt": "2026-12-03T07:44:06Z"
+    },
+    {
+      "year": 2017,
+      "day": 1,
+      "part": 2,
+      "title": "Inverse Captcha",
+      "puzzleUrl": "https://adventofcode.com/2017/day/1#part2",
+      "status": "solved",
+      "summary": "Sum every digit in an even-length circular sequence of digits that matches the digit halfway around the ring.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day01/shared/ binding HALFWAY_DIGIT_POLICY into InverseCaptchaSolver and CaptchaVisualizer (0.37 ms -> 1,072): zero edits to shared/ or part1/.",
+      "complexity": "O(N) time and O(N) space for N digits",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.37,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building HALFWAY_DIGIT_POLICY and adaptive chord-arc rendering in 2017/day01/shared/ completed Part 2 directly on main in 0.37 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T07:44:06Z",
+      "verifiedAt": "2026-12-03T07:46:31Z"
+    }
+  ]
 }
