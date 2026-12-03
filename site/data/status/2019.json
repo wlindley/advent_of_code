@@ -866,6 +866,26 @@
       "startedAt": "2026-11-27T07:58:45Z",
       "verifiedAt": "2026-12-03T01:11:14Z",
       "humanWaitSeconds": 493120
+    },
+    {
+      "year": 2019,
+      "day": 22,
+      "part": 2,
+      "title": "Slam Shuffle",
+      "puzzleUrl": "https://adventofcode.com/2019/day/22#part2",
+      "status": "solved",
+      "summary": "Shuffle a 119,315,717,514,047-card space deck 101,741,582,076,661 times in a row and determine which card ends up in position 2020.",
+      "algorithmSummary": "Zero-churn reuse of 2019/day22/shared/ binding CARD_AT_2020_POLICY into ShuffleSolver and ShuffleVisualizer (1.29 ms -> 79,490,866,971,571): zero edits to shared/ or part1/, composes the 100-line shuffle into an invertible BigInt affine bijection modulo 119,315,717,514,047, raises it to the 101,741,582,076,661-th power in O(log K) squarings, and inverts via shared/core modInverseBigInt, verified against an independent geometric-series modPowBigInt oracle, forward F^K(card) === 2020n round-trip proof, pure-cut/pure-reverse edge cases, and bounded exponentiation traces.",
+      "complexity": "O(L + log K + log M) time, O(L) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.29,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building CARD_AT_2020_POLICY and BigInt-scaled DeckRingSvg in day22/shared/ reduced Part 2's production code to 4 lines and computed the 101-trillion-shuffle inverse in 1.29 ms directly on main with zero subagent spend.",
+        "Cross-checking AffineMap.pow(K).invert() against an independent closed-form geometric series using shared/core modPowBigInt and modInverseBigInt plus F^K(card) === 2020n provides an exact algebraic proof of correctness."
+      ],
+      "startedAt": "2026-12-03T02:22:09Z",
+      "verifiedAt": "2026-12-03T02:24:29Z"
     }
   ]
 }
