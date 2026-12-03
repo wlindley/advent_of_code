@@ -497,6 +497,45 @@
       ],
       "startedAt": "2026-12-03T15:06:45Z",
       "verifiedAt": "2026-12-03T15:11:00Z"
+    },
+    {
+      "year": 2016,
+      "day": 14,
+      "part": 1,
+      "title": "One-Time Pad",
+      "puzzleUrl": "https://adventofcode.com/2016/day/14",
+      "status": "solved",
+      "summary": "Find the index that produces the 64th valid one-time pad key from sequential salted MD5 hashes.",
+      "algorithmSummary": "Reused shared/core/md5.ts (md5AsciiSingleBlock + md5WordsToAsciiHex) into a 1001-slot sliding ring buffer tracking first-triple digits and per-digit quintuple counts via polymorphic HashStretchPolicy in 2016/day14/shared/ (15.02 ms -> 15035): KeyStreamView + OneTimePadVisualizer playback.",
+      "complexity": "O(N) hashes over search limit N with O(1) sliding-window updates",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 15.02,
+      "attemptsCount": 1,
+      "learnings": [
+        "Using a 1001-slot sliding ring buffer with live per-digit quintuple counts guarantees strictly ascending key confirmation order in O(1) memory, avoiding out-of-order confirmation traps.",
+        "Reusing shared/core/md5.ts zero-allocation md5AsciiSingleBlock + md5WordsToAsciiHex cleanly handles both Part 1 (15.02 ms) and 2016-round Part 2 stretching with zero string allocation in the inner loop."
+      ],
+      "startedAt": "2026-12-03T15:13:10Z",
+      "verifiedAt": "2026-12-03T15:19:39Z"
+    },
+    {
+      "year": 2016,
+      "day": 14,
+      "part": 2,
+      "title": "One-Time Pad",
+      "puzzleUrl": "https://adventofcode.com/2016/day/14#part2",
+      "status": "solved",
+      "summary": "Find the index producing the 64th valid one-time pad key when each hash undergoes 2016 additional MD5 key-stretching rounds.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day14/shared/ binding STRETCHED_PAD_POLICY (2016 extra MD5 rounds via shared/core/md5.ts) into OneTimePadSolver and OneTimePadVisualizer (8911.91 ms -> 19968): zero edits to shared/ or part1/.",
+      "complexity": "O(N * 2017) MD5 compressions over search limit N with O(1) sliding-window updates",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 8911.91,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building STRETCHED_PAD_POLICY with in-place 32-byte ASCII hex buffer reuse completed Part 2 directly on main with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T15:19:39Z",
+      "verifiedAt": "2026-12-03T15:23:00Z"
     }
   ]
 }
