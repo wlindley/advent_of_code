@@ -78,6 +78,45 @@
       ],
       "startedAt": "2026-12-03T03:13:40Z",
       "verifiedAt": "2026-12-03T03:15:32Z"
+    },
+    {
+      "year": 2018,
+      "day": 3,
+      "part": 1,
+      "title": "No Matter How You Slice It",
+      "puzzleUrl": "https://adventofcode.com/2018/day/3",
+      "status": "solved",
+      "summary": "Count how many square inches of Elf prototype suit fabric lie within two or more rectangular claims.",
+      "algorithmSummary": "O(N + W * H) 2D difference-array coverage grid (Int32Array -> Uint16Array) paired with polymorphic FabricPolicy (OVERLAP_AREA_POLICY for Part 1, pre-built O(1)-per-claim 2D overlap prefix-sum INTACT_CLAIM_POLICY for zero-churn Part 2) in 2018/day03/shared/ (9.51 ms -> 120,419 sq in): HiDPI Canvas 2D FabricCanvas reusing shared/viz/canvasTokens (prepareHiDpiCanvas, resolveCanvasTheme, parseCssRgb), differentially verified across the official example (4 / #3), touching-edge & triple-overlap boundaries, and 15 seeded PRNG trials against a brute-force per-cell Map oracle.",
+      "complexity": "O(N + W * H) time and O(W * H) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 9.51,
+      "attemptsCount": 1,
+      "learnings": [
+        "Stamping rectangular claims via a 2D difference array plus prefix sum builds the exact 1000x1000 coverage quilt in O(N + W * H) time, and a second 2D prefix sum over (count >= 2) tests every claim for zero overlap in O(1).",
+        "Reusing shared/viz/canvasTokens (prepareHiDpiCanvas, resolveCanvasTheme, parseCssRgb) kept FabricCanvas concise with zero duplicated CSS color-parsing boilerplate."
+      ],
+      "startedAt": "2026-12-03T03:15:32Z",
+      "verifiedAt": "2026-12-03T03:20:39Z"
+    },
+    {
+      "year": 2018,
+      "day": 3,
+      "part": 2,
+      "title": "No Matter How You Slice It",
+      "puzzleUrl": "https://adventofcode.com/2018/day/3#part2",
+      "status": "solved",
+      "summary": "Find the ID of the single Elf fabric claim rectangle that does not overlap any other claim by even a single square inch.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day03/shared/ binding INTACT_CLAIM_POLICY into FabricSolver and FabricVisualizer (12.82 ms -> #445): zero edits to shared/ or part1/, O(1)-per-claim 2D overlap prefix-sum query highlights the unique intact claim in gold on FabricCanvas.",
+      "complexity": "O(N + W * H) time and O(W * H) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 12.82,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building INTACT_CLAIM_POLICY and gold-outline highlighting in 2018/day03/shared/ completed Part 2 directly on main in 12.82 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T03:20:39Z",
+      "verifiedAt": "2026-12-03T03:22:32Z"
     }
   ]
 }
