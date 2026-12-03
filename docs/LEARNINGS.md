@@ -1,6 +1,6 @@
 # Advent of Code — Learnings & Playbook
 
-High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live), 2025, 2024, 2023, 2022, and 2021 (228/228 consecutive first-try stars across completed years, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
+High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live), 2025, 2024, 2023, 2022, 2021, and 2020 (278/278 consecutive first-try stars across completed years, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
 
 ---
 
@@ -10,7 +10,7 @@ Check here before writing day-local helpers. Work sequentially 1 year at a time 
 
 ### `shared/core/` (Pure TS, Node + Browser + Worker safe)
 - **`solver.ts` & `finale.ts`**: `PuzzleSolver`, `executeSolver`, `formatDayFolder`, `formatPartKey`, `Clock`, `systemClock`; `createFinaleSolver`, `buildStarCanopy`, `traceFinale`, `parsePriorStars`, `verifyFinaleStar`.
-- **`math.ts` & `crt.ts`**: `euclideanMod` (safe-int, `-0`-free), `bigintLog2` (top-53-bit exact log2 past `2^1024`), `bigintIsqrt` (exact floor `√n`), `formatCompactBigInt` (K/M/B/T/Q + scientific notation past `10^18`), `extGcdBigInt`, `modPositiveBigInt`, `modInverseBigInt`, `solveCongruences` (generalized `BigInt` CRT).
+- **`math.ts` & `crt.ts`**: `euclideanMod` (safe-int, `-0`-free), `bigintLog2` (top-53-bit exact log2 past `2^1024`), `bigintIsqrt` (exact floor `√n`), `formatCompactBigInt` (K/M/B/T/Q + scientific notation past `10^18`), `extGcdBigInt`, `modPositiveBigInt`, `modInverseBigInt`, `modPowBigInt`, `solveCongruences` (generalized `BigInt` CRT).
 - **`bitmapFont.ts`**: canonical 30-bit 5×6 AoC uppercase bitmap font (`GLYPH_WIDTH`, `GLYPH_HEIGHT`, `GLYPH_BIT_COUNT`, `MAX_GLYPH_MASK`, `GlyphTemplate`, `CANONICAL_GLYPHS`, `CANONICAL_GLYPH_LOOKUP`, `packGlyphMask`, `formatGlyphMask`, `buildGlyphLookup`, `decodeGlyphMask`, `decodeCanonicalGlyph`, `extractGlyphMask`, `tryDecodeBitmapGrid` with `minX` / `minX - 1` origin fallback).
 - **`rational.ts`**: immutable `BigInt` `Rational`, `gcdBigInt`, `lcmBigInt`, `floorDiv`, `ceilDiv`.
 - **`linear.ts`**: `RationalLinearSystem` (incremental exact Gauss-Jordan RREF solver over arbitrary-precision `Rational`s).
