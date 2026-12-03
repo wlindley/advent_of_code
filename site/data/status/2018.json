@@ -193,6 +193,44 @@
       ],
       "startedAt": "2026-12-03T03:34:46Z",
       "verifiedAt": "2026-12-03T03:36:45Z"
+    },
+    {
+      "year": 2018,
+      "day": 6,
+      "part": 1,
+      "title": "Chronal Coordinates",
+      "puzzleUrl": "https://adventofcode.com/2018/day/6",
+      "status": "solved",
+      "summary": "Partition the integer plane by closest Manhattan coordinate (excluding ties and infinite boundary territories) and return the largest finite territory area.",
+      "algorithmSummary": "Bounding-box Manhattan Voronoi partition eliminating boundary-touching infinite territories paired with polymorphic ChronalPolicy (LARGEST_FINITE_AREA_POLICY for Part 1, pre-built separable 1D Manhattan two-pointer SAFE_REGION_10000_POLICY for zero-churn Part 2) in 2018/day06/shared/ (31.47 ms -> 4,976): HiDPI Canvas 2D VoronoiCanvas reusing shared/viz/canvasTokens (prepareHiDpiCanvas, resolveCanvasTheme, parseCssRgb, mixRgb), differentially verified across the official example (17 / 16 at limit 32), beyond-bounds safe regions, and 12 seeded random coordinate fields against a 2D brute-force oracle.",
+      "complexity": "O(W * H * N) Part 1 / O(N log N + |X| + |Y|) Part 2 time",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 31.47,
+      "attemptsCount": 1,
+      "learnings": [
+        "Separating total Manhattan distance into 1D convex distance sums D_x(x) + D_y(y) and counting pairs < limit with a sorted two-pointer sweep solves Part 2 in 0.78 ms without any bounding-box clipping risk."
+      ],
+      "startedAt": "2026-12-03T03:36:56Z",
+      "verifiedAt": "2026-12-03T03:45:31Z"
+    },
+    {
+      "year": 2018,
+      "day": 6,
+      "part": 2,
+      "title": "Chronal Coordinates",
+      "puzzleUrl": "https://adventofcode.com/2018/day/6#part2",
+      "status": "solved",
+      "summary": "Find the size of the safe region containing every integer location whose total Manhattan distance to all given coordinates is less than 10,000.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day06/shared/ binding SAFE_REGION_10000_POLICY into ChronalCoordinatesSolver and ChronalVisualizer (0.78 ms -> 46,462): zero edits to shared/ or part1/, exact 1D X/Y separability + sorted two-pointer count works even when the safe region extends outside the coordinate bounding box.",
+      "complexity": "O(N log N + |X| + |Y|) time and O(|X| + |Y|) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.78,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building SAFE_REGION_10000_POLICY and safe-region canvas contouring in 2018/day06/shared/ completed Part 2 directly on main in 0.78 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T03:45:31Z",
+      "verifiedAt": "2026-12-03T03:47:26Z"
     }
   ]
 }
