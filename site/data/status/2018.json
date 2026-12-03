@@ -764,6 +764,44 @@
       ],
       "startedAt": "2026-12-03T06:18:09Z",
       "verifiedAt": "2026-12-03T06:20:01Z"
+    },
+    {
+      "year": 2018,
+      "day": 21,
+      "part": 1,
+      "title": "Chronal Conversion",
+      "puzzleUrl": "https://adventofcode.com/2018/day/21",
+      "status": "solved",
+      "summary": "Find the lowest non-negative integer value for register 0 that causes the 6-register #ip-bound activation program to halt after executing the fewest instructions.",
+      "algorithmSummary": "Reuses 2018/shared/wristDevice (parseIpProgram, stepIpProgram) with structural detection of the unique eqrr R0 halt comparison and O(1) fast-forwarding of the 9-instruction floor-division inner loop (zero hardcoded seeds or register indices), paired with polymorphic ConversionPolicy (FEWEST_STEPS_POLICY / pre-built LAST_UNIQUE_HALT_VALUE_POLICY) in 2018/day21/shared/ (0.66 ms -> 12,980,435): light-mode OrbitChartSvg + ConversionVisualizer playback, differentially verified bit-for-bit against pure stepIpProgram execution.",
+      "complexity": "O(steps_to_first_halt) Part 1 / O(U) outer hash iterations until cycle repeat Part 2",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.66,
+      "attemptsCount": 1,
+      "learnings": [
+        "Structurally detecting both the unique eqrr R0 halt site and the 9-instruction floor-division loop runs the real wrist-device VM across the entire ~11k-element Part 2 candidate orbit in 14.7 ms with zero hardcoded program constants."
+      ],
+      "startedAt": "2026-12-03T06:21:44Z",
+      "verifiedAt": "2026-12-03T06:29:29Z"
+    },
+    {
+      "year": 2018,
+      "day": 21,
+      "part": 2,
+      "title": "Chronal Conversion",
+      "puzzleUrl": "https://adventofcode.com/2018/day/21#part2",
+      "status": "solved",
+      "summary": "Find the lowest non-negative integer value for register 0 that causes the wrist-device activation program to halt after executing the most instructions.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day21/shared/ binding LAST_UNIQUE_HALT_VALUE_POLICY into ChronalConversionSolver and ConversionVisualizer (14.74 ms -> 14,431,711): zero edits to shared/ or part1/, probes the full 24-bit candidate orbit with R0=-1 until the first repeated candidate closes the cycle and returns the last previously unseen value.",
+      "complexity": "O(U) outer hash iterations with O(1) div-loop fast-forward",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 14.74,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building LAST_UNIQUE_HALT_VALUE_POLICY and the 24-bit orbit scatter chart in 2018/day21/shared/ completed Part 2 directly on main in 14.74 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T06:29:29Z",
+      "verifiedAt": "2026-12-03T06:31:09Z"
     }
   ]
 }
