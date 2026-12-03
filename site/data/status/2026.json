@@ -41,6 +41,46 @@
       ],
       "startedAt": "2026-12-03T01:34:11Z",
       "verifiedAt": "2026-12-03T01:37:17Z"
+    },
+    {
+      "year": 2026,
+      "day": 2,
+      "part": 1,
+      "title": "Fulminating Farmland",
+      "puzzleUrl": "https://adventofcode.com/2026/day/2",
+      "status": "solved",
+      "summary": "Simulate a farm robot advancing strictly forward along an infinite repeating 6-color waypoint track (roygbv) to each target color in sequence and return total distance traveled.",
+      "algorithmSummary": "Modular cyclic WaypointTrack (reusing shared/core modPositiveBigInt) + pluggable MotionRule (ForwardNextColorRule) + BigInt simulateRobot/traceRobot engine in 2026/day02/shared/ (0.66 ms across ~1,000 instructions -> 3,544 distance): zero stored derived state, sliding 16-post rainbow track + curved hop arc + 19-slot program tape SVG in WaypointTrackVisualizer, differentially verified across all 4 official examples (obbvb=16, roygbv=11, vbgyor=30, vvvvvv=35), single-color boundaries, and 50 seeded PRNG programs against both a brute-force physical walker and an independent cycle-wrap telescoping oracle.",
+      "complexity": "O(N) time, O(N) program storage (O(1) working space)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.66,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing newly promoted shared/core modPositiveBigInt and formatCompactBigInt kept WaypointTrack phase lookups and negative-position indexing branch-free across arbitrary BigInt coordinates.",
+        "Separating WaypointTrack from a pluggable MotionRule prepares Part 2 for track pattern changes or bidirectional/nearest-waypoint rules with zero churn."
+      ],
+      "startedAt": "2026-12-03T01:37:58Z",
+      "verifiedAt": "2026-12-03T01:45:43Z"
+    },
+    {
+      "year": 2026,
+      "day": 2,
+      "part": 2,
+      "title": "Fulminating Farmland",
+      "puzzleUrl": "https://adventofcode.com/2026/day/2#part2",
+      "status": "solved",
+      "summary": "Rearrange the farm robot's color instructions so every step selects the remaining color yielding the farthest forward jump along roygbv, returning total distance traveled.",
+      "algorithmSummary": "Zero-subagent greedy farthest-first rearranger (rearrangeFarthestFirst reusing newly extracted shared/core countFrequencies) feeding directly into 2026/day02/shared/ simulateRobot, traceRobot, FORWARD_NEXT_COLOR_RULE, and WaypointTrackVisualizer (1.58 ms -> 5,683 distance): animates the rearranged rainbow tape strip and hop arcs, verified across all 4 official Part 2 examples (rybryb=32, vrvbvg=33, groovyyoyo=55, roygbv*3=103), single-color boundaries, and 50 seeded PRNG programs against an independent backward-cycle closed-form oracle.",
+      "complexity": "O(N * P) time, O(N) space for N instructions and track period P = 6",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.58,
+      "attemptsCount": 1,
+      "learnings": [
+        "Promoting FORWARD_NEXT_COLOR_RULE into day02/shared/ and passing transformProgram to WaypointTrackVisualizer let Part 2 animate the exact rearranged program tape in 3 minutes with zero subagent spend.",
+        "Extracted generic prototype-safe countFrequencies<T> into shared/core/collections.ts immediately after Day 2 so both 2026 Day 1 and Day 2 (and future counting puzzles) share one implementation."
+      ],
+      "startedAt": "2026-12-03T01:45:43Z",
+      "verifiedAt": "2026-12-03T01:48:53Z"
     }
   ]
 }
