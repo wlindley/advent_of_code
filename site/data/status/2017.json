@@ -267,6 +267,44 @@
       ],
       "startedAt": "2026-12-03T08:53:57Z",
       "verifiedAt": "2026-12-03T08:57:08Z"
+    },
+    {
+      "year": 2017,
+      "day": 8,
+      "part": 1,
+      "title": "I Heard You Like Registers",
+      "puzzleUrl": "https://adventofcode.com/2017/day/8",
+      "status": "solved",
+      "summary": "Execute conditional register increment/decrement instructions starting from zero and report the largest register value at completion.",
+      "algorithmSummary": "Deterministic zero-initialized register map with total comparator dispatch table and polymorphic RegisterMetricPolicy (FINAL_MAX_POLICY / pre-built ALL_TIME_MAX_POLICY) in 2017/day08/shared/ (2.08 ms -> 3,745): light-mode signed horizontal bar chart RegisterBankView + RegisterVisualizer playback.",
+      "complexity": "O(N + R log R) time and O(N + R) space for N instructions and R registers",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.08,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-populating all referenced target and condition registers at 0 ensures both finalMax and allTimeMax remain accurate even when all mutated registers end up negative."
+      ],
+      "startedAt": "2026-12-03T08:58:42Z",
+      "verifiedAt": "2026-12-03T09:03:59Z"
+    },
+    {
+      "year": 2017,
+      "day": 8,
+      "part": 2,
+      "title": "I Heard You Like Registers",
+      "puzzleUrl": "https://adventofcode.com/2017/day/8#part2",
+      "status": "solved",
+      "summary": "Track the highest value ever held in any register at any point during conditional instruction execution.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day08/shared/ binding ALL_TIME_MAX_POLICY into RegisterMachineSolver and RegisterVisualizer (1.68 ms -> 4,644, milestone 400th consecutive first-try star): zero edits to shared/ or part1/.",
+      "complexity": "O(N + R log R) time and O(N + R) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.68,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building ALL_TIME_MAX_POLICY in 2017/day08/shared/ completed Part 2 directly on main in 1.68 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T09:03:59Z",
+      "verifiedAt": "2026-12-03T09:06:14Z"
     }
   ]
 }
