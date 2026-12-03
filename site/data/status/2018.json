@@ -117,6 +117,44 @@
       ],
       "startedAt": "2026-12-03T03:20:39Z",
       "verifiedAt": "2026-12-03T03:22:32Z"
+    },
+    {
+      "year": 2018,
+      "day": 4,
+      "part": 1,
+      "title": "Repose Record",
+      "puzzleUrl": "https://adventofcode.com/2018/day/4",
+      "status": "solved",
+      "summary": "Sort midnight guard shift logs chronologically, find the guard with the most total minutes asleep, and multiply their ID by the minute they are asleep most often.",
+      "algorithmSummary": "Chronological ISO timestamp sort + strict shift/sleep state machine + per-guard 60-minute GuardSleepProfile (dynamic totalMinutesAsleep, peakMinute, peakCount) with polymorphic GuardPolicy (STRATEGY_1_POLICY for Part 1, pre-built STRATEGY_2_POLICY for zero-churn Part 2) in 2018/day04/shared/ (1.81 ms -> 87,681): light-mode 60-minute SleepHeatmapSvg + ReposeVisualizer playback, differentially verified across the official example (chronological & shuffled -> 240 / 4,455), 23:58 shift attribution, and 12 seeded random schedules against a brute-force per-minute oracle.",
+      "complexity": "O(N log N + G * 60) time and O(N + G * 60) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.81,
+      "attemptsCount": 1,
+      "learnings": [
+        "Sorting fixed-width [YYYY-MM-DD HH:MM] timestamp strings lexicographically orders all guard logs cleanly across month and midnight boundaries before enforcing the shift/sleep state machine."
+      ],
+      "startedAt": "2026-12-03T03:22:32Z",
+      "verifiedAt": "2026-12-03T03:27:28Z"
+    },
+    {
+      "year": 2018,
+      "day": 4,
+      "part": 2,
+      "title": "Repose Record",
+      "puzzleUrl": "https://adventofcode.com/2018/day/4#part2",
+      "status": "solved",
+      "summary": "Apply Strategy 2 to find the guard most frequently asleep on the same midnight minute and return that guard ID multiplied by the minute.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day04/shared/ binding STRATEGY_2_POLICY into ReposeRecordSolver and ReposeVisualizer (1.93 ms -> 136,461): zero edits to shared/ or part1/, maximizes per-guard single-minute peakCount across all 60 midnight minutes.",
+      "complexity": "O(N log N + G * 60) time and O(N + G * 60) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.93,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building STRATEGY_2_POLICY in 2018/day04/shared/ completed Part 2 directly on main in 1.93 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T03:27:28Z",
+      "verifiedAt": "2026-12-03T03:29:26Z"
     }
   ]
 }
