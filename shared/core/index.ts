@@ -14,6 +14,7 @@ export {
   tryDecodeBitmapGrid,
   type GlyphTemplate,
 } from './bitmapFont';
+export { countFrequencies } from './collections';
 export {
   extGcdBigInt,
   modInverseBigInt,
