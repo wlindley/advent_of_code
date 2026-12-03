@@ -1,12 +1,12 @@
 # Advent of Code — Learnings & Playbook
 
-High-signal engineering, algorithmic, testing, and visualization rules distilled from **2025, 2024, 2023, and 2022 (174/174 consecutive first-try stars, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
+High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live), 2025, 2024, 2023, 2022, and 2021 (228/228 consecutive first-try stars across completed years, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
 
 ---
 
 ## 1. Shared Primitives Inventory (`shared/core/` & `shared/viz/`)
 
-Check here before writing day-local helpers. During parallel year worktrees, treat `shared/` as **read-only**; build day-local utilities in `<YYYY>/dayNN/shared/` and flag promotion candidates for the end-of-year barrier.
+Check here before writing day-local helpers. Work sequentially 1 year at a time directly on `main`, and extract any newly duplicated/generalizable primitive into `shared/core/` or `shared/viz/` immediately after solving each puzzle day.
 
 ### `shared/core/` (Pure TS, Node + Browser + Worker safe)
 - **`solver.ts` & `finale.ts`**: `PuzzleSolver`, `executeSolver`, `formatDayFolder`, `formatPartKey`, `Clock`, `systemClock`; `createFinaleSolver`, `buildStarCanopy`, `traceFinale`, `parsePriorStars`, `verifyFinaleStar`.
@@ -26,7 +26,7 @@ Check here before writing day-local helpers. During parallel year worktrees, tre
 - **`io.ts`**, **`machine.ts`**, **`memory.ts`**, **`sparseMemory.ts`**, **`modes.ts`**, **`opcodes.ts`**, **`program.ts`**: `IntcodeMachine`, `IntcodeProgram`, `SparseIntcodeMemory`, `IoChannel`, `BufferedIoChannel`, and `CursorIoChannel` (`O(1)` input + output drain cursors, `pendingOutputCount`, `takeOutput`, `drainOutputs`, `pushAscii`).
 
 ### `shared/viz/` (React UI primitives)
-- **`InputRunner`**, **`PlaybackControls`**, **`usePlayback`**, **`PuzzlePartManifest`**, **`VisualizerProps`**, **`FinaleCanopyVisualizer.tsx`** (pairs with `createFinaleSolver` so all Day 25 Part 2 finales in `2021`–`2015` are ~6-line domain + ~8-line viz wrappers).
+- **`InputRunner`**, **`PlaybackControls`**, **`usePlayback`**, **`PuzzlePartManifest`**, **`VisualizerProps`**, **`FinaleCanopyVisualizer.tsx`** (pairs with `createFinaleSolver` so all Day 25 Part 2 finales are ~6-line domain + ~8-line viz wrappers), and **`canvasTokens.tsx`** (`resolveCanvasTheme`, `parseCssRgb`, `mixRgb`, `prepareHiDpiCanvas` for light-mode HiDPI Canvas 2D visualizers).
 
 ---
 
@@ -110,5 +110,5 @@ Check here before writing day-local helpers. During parallel year worktrees, tre
 - **Bounded traces & rendering performance**: Always bound trace frames via `validateMaxSteps` + `sampleTraceIndices` (use a 2-pass probe-then-capture when history is huge, preserving key milestones/landmarks). Batch large grids into elevation-band SVG `<path>`s or render on HiDPI `<canvas>`—never mount thousands of individual SVG elements.
 - **Runtime escalation & workflow**:
   - Escalation ladder: main thread → Web Worker (`> ~500 ms` or embarrassingly parallel) → local Rust CLI (only if optimized TS/Workers would exceed 5 min or browser RAM).
-  - Parallel years run in isolated worktrees with serialized AoC submissions (`.aoc-cache/rate-limit.json`).
+  - Solve 1 back-catalog year at a time directly on `main` (preempting immediately for daily `2026` releases), with a per-puzzle refactor/extract to `shared/` step after each solved day.
   - Final-day Part 2 uses `createFinaleSolver` (`level=2`, `answer=0`) + `FinaleCanopyVisualizer` after all 49 prior stars are verified.
