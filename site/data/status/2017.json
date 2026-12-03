@@ -343,6 +343,44 @@
       ],
       "startedAt": "2026-12-03T09:15:34Z",
       "verifiedAt": "2026-12-03T09:18:06Z"
+    },
+    {
+      "year": 2017,
+      "day": 10,
+      "part": 1,
+      "title": "Knot Hash",
+      "puzzleUrl": "https://adventofcode.com/2017/day/10",
+      "status": "solved",
+      "summary": "Execute one round of circular span reversals across a 256-mark ring and multiply the first two resulting marks.",
+      "algorithmSummary": "Extracted reusable year-scoped 2017/shared/knotHash/ primitive (in-place modular circular span reversals, 64-round sparse hash, 16x16 XOR dense hash, hex/byte encoders) paired with polymorphic KnotHashPolicy (SINGLE_ROUND_POLICY / pre-built DENSE_HASH_POLICY) in 2017/day10/shared/ (0.35 ms -> 7,888): HiDPI Canvas 2D KnotRingCanvas reusing shared/viz/canvasTokens + KnotHashVisualizer playback.",
+      "complexity": "O(N * L) Part 1 / O(64 * N * L) Part 2 time, O(256) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.35,
+      "attemptsCount": 1,
+      "learnings": [
+        "Building 2017/shared/knotHash/ upfront cleanly separates the reusable 128-bit Knot Hash primitive (needed again on Day 14) from Day 10's single-round CSV product and visualization."
+      ],
+      "startedAt": "2026-12-03T09:19:38Z",
+      "verifiedAt": "2026-12-03T09:26:05Z"
+    },
+    {
+      "year": 2017,
+      "day": 10,
+      "part": 2,
+      "title": "Knot Hash",
+      "puzzleUrl": "https://adventofcode.com/2017/day/10#part2",
+      "status": "solved",
+      "summary": "Treat the input string as ASCII byte lengths with suffix [17, 31, 73, 47, 23], run 64 twist rounds, XOR 16-byte blocks, and emit the 32-char lowercase hex digest.",
+      "algorithmSummary": "Zero-churn reuse of 2017/shared/knotHash/ and 2017/day10/shared/ binding DENSE_HASH_POLICY into KnotHashSolver and KnotHashVisualizer (1.10 ms -> decdf7d377879877173b7f2fb131cf1b): zero edits to shared/ or part1/.",
+      "complexity": "O(64 * N * L) time, O(256) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.1,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building DENSE_HASH_POLICY over 2017/shared/knotHash/ completed Part 2 directly on main in 1.10 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T09:26:05Z",
+      "verifiedAt": "2026-12-03T09:28:34Z"
     }
   ]
 }
