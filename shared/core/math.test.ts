@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bigintIsqrt, bigintLog2, euclideanMod } from './index';
+import { bigintIsqrt, bigintLog2, euclideanMod, formatCompactBigInt } from './index';
 
 describe('euclideanMod', () => {
   it('computes non-negative remainders for positive and zero dividends', () => {
@@ -67,5 +67,21 @@ describe('bigintIsqrt', () => {
   it('rejects negative BigInts with RangeError', () => {
     expect(() => bigintIsqrt(-1n)).toThrow(RangeError);
     expect(() => bigintIsqrt(-(10n ** 20n))).toThrow(RangeError);
+  });
+});
+
+describe('formatCompactBigInt', () => {
+  it('formats small, negative, tiered K/M/B/T/Q, and scientific BigInts past 2^1024', () => {
+    expect(formatCompactBigInt(0n)).toBe('0');
+    expect(formatCompactBigInt(999n)).toBe('999');
+    expect(formatCompactBigInt(-2_500n)).toBe('-2.5K');
+    expect(formatCompactBigInt(1_000n)).toBe('1K');
+    expect(formatCompactBigInt(1_250n)).toBe('1.2K');
+    expect(formatCompactBigInt(4_500_000n)).toBe('4.5M');
+    expect(formatCompactBigInt(7_000_000_000n)).toBe('7B');
+    expect(formatCompactBigInt(1_000_000_000_000n)).toBe('1T');
+    expect(formatCompactBigInt(3_200_000_000_000_000n)).toBe('3.2Q');
+    expect(formatCompactBigInt(10n ** 18n)).toBe('1.00e18');
+    expect(formatCompactBigInt(-(12_345n * 10n ** 1100n))).toBe('-1.23e1104');
   });
 });

@@ -1,5 +1,34 @@
 import { describe, expect, it } from 'vitest';
-import { extGcdBigInt, solveCongruences, type Congruence } from './index';
+import {
+  extGcdBigInt,
+  modInverseBigInt,
+  modPositiveBigInt,
+  solveCongruences,
+  type Congruence,
+} from './index';
+
+describe('modPositiveBigInt & modInverseBigInt', () => {
+  it('normalizes signed BigInts into [0, modulus - 1] and rejects non-positive moduli', () => {
+    expect(modPositiveBigInt(17n, 10n)).toBe(7n);
+    expect(modPositiveBigInt(-3n, 10n)).toBe(7n);
+    expect(modPositiveBigInt(-20n, 10n)).toBe(0n);
+    expect(modPositiveBigInt(0n, 1n)).toBe(0n);
+    expect(() => modPositiveBigInt(5n, 0n)).toThrow(RangeError);
+    expect(() => modPositiveBigInt(5n, -4n)).toThrow(RangeError);
+  });
+
+  it('computes modular inverses across positive, negative, and large moduli', () => {
+    expect(modInverseBigInt(3n, 10n)).toBe(7n);
+    expect(modInverseBigInt(-3n, 10n)).toBe(3n);
+    const deck = 119_315_717_514_047n;
+    const inv = modInverseBigInt(123_456_789n, deck);
+    expect((inv * 123_456_789n) % deck).toBe(1n);
+
+    expect(() => modInverseBigInt(1n, 1n)).toThrow(RangeError);
+    expect(() => modInverseBigInt(1n, -7n)).toThrow(RangeError);
+    expect(() => modInverseBigInt(2n, 10n)).toThrow(RangeError);
+  });
+});
 
 describe('extGcdBigInt', () => {
   it('computes Bezout identities for coprime, non-coprime, zero, and negative inputs', () => {
