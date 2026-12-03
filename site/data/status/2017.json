@@ -495,6 +495,44 @@
       ],
       "startedAt": "2026-12-03T09:59:55Z",
       "verifiedAt": "2026-12-03T10:03:49Z"
+    },
+    {
+      "year": 2017,
+      "day": 14,
+      "part": 1,
+      "title": "Disk Defragmentation",
+      "puzzleUrl": "https://adventofcode.com/2017/day/14",
+      "status": "solved",
+      "summary": "Generate a 128x128 binary disk grid from 128 Knot Hashes (key-0..key-127) and count total used (1) squares.",
+      "algorithmSummary": "Direct reuse of 2017/shared/knotHash (knotHashBytes) and shared/core (popcount32, DisjointSet) paired with polymorphic DiskMetricPolicy (USED_SQUARES_POLICY / pre-built REGION_COUNT_POLICY) in 2017/day14/shared/ (20.92 ms -> 8,074): HiDPI Canvas 2D 128x128 DiskGridCanvas reusing shared/viz/canvasTokens + DiskVisualizer playback, differentially verified against an independent BFS oracle.",
+      "complexity": "O(R * K) Knot Hash work for R=128 rows, O(R^2) grid space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 20.92,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-extracting 2017/shared/knotHash/ on Day 10 paid off immediately: Day 14 needed zero custom hash or union-find code, composing knotHashBytes + popcount32 + DisjointSet in 21 ms."
+      ],
+      "startedAt": "2026-12-03T10:05:27Z",
+      "verifiedAt": "2026-12-03T10:11:32Z"
+    },
+    {
+      "year": 2017,
+      "day": 14,
+      "part": 2,
+      "title": "Disk Defragmentation",
+      "puzzleUrl": "https://adventofcode.com/2017/day/14#part2",
+      "status": "solved",
+      "summary": "Count the number of orthogonally (4-way) contiguous regions of used squares across the 128x128 Knot Hash disk grid.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day14/shared/ binding REGION_COUNT_POLICY into DiskDefragSolver and DiskVisualizer (20.88 ms -> 1,212): zero edits to shared/ or part1/.",
+      "complexity": "O(R * K + R^2 * alpha(R^2)) time for R=128 rows, O(R^2) grid and DSU space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 20.88,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building REGION_COUNT_POLICY over shared/core DisjointSet and region-colored canvas rendering in 2017/day14/shared/ completed Part 2 directly on main in 20.88 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T10:11:32Z",
+      "verifiedAt": "2026-12-03T10:13:24Z"
     }
   ]
 }
