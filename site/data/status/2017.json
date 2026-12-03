@@ -533,6 +533,44 @@
       ],
       "startedAt": "2026-12-03T10:11:32Z",
       "verifiedAt": "2026-12-03T10:13:24Z"
+    },
+    {
+      "year": 2017,
+      "day": 15,
+      "part": 1,
+      "title": "Dueling Generators",
+      "puzzleUrl": "https://adventofcode.com/2017/day/15",
+      "status": "solved",
+      "summary": "Advance two Lehmer LCG generators (mod 2^31 - 1) for 40,000,000 pairs and count how often their lowest 16 bits match.",
+      "algorithmSummary": "Monomorphic branchless Mersenne bit-folding LCG stepping (mod 2^31 - 1) and branchless 16-bit XOR match counting paired with polymorphic GeneratorJudgePolicy (UNFILTERED_JUDGE_POLICY / pre-built PICKY_JUDGE_POLICY) in 2017/day15/shared/ (355.85 ms -> 619): light-mode 32-bit binary BitDuelView + DuelVisualizer playback.",
+      "complexity": "O(N) time for N=40,000,000 pairs, O(1) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 355.85,
+      "attemptsCount": 1,
+      "learnings": [
+        "Replacing `% 2147483647` with exact IEEE-754 Mersenne bit-folding `(p & 0x7fffffff) + ((p * 2^-31) | 0)` keeps 40,000,000 iterations at 356 ms on the main thread with zero BigInt overhead."
+      ],
+      "startedAt": "2026-12-03T10:14:58Z",
+      "verifiedAt": "2026-12-03T10:24:29Z"
+    },
+    {
+      "year": 2017,
+      "day": 15,
+      "part": 2,
+      "title": "Dueling Generators",
+      "puzzleUrl": "https://adventofcode.com/2017/day/15#part2",
+      "status": "solved",
+      "summary": "Filter Generator A to multiples of 4 and Generator B to multiples of 8, then count low-16-bit matches across 5,000,000 accepted pairs.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day15/shared/ binding PICKY_JUDGE_POLICY into DuelingGeneratorsSolver and DuelVisualizer (625.58 ms -> 290): zero edits to shared/ or part1/.",
+      "complexity": "O(N) expected time (~40M generator steps for 5,000,000 filtered pairs), O(1) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 625.58,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building PICKY_JUDGE_POLICY in 2017/day15/shared/ completed Part 2 directly on main in 625.58 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T10:24:29Z",
+      "verifiedAt": "2026-12-03T10:26:52Z"
     }
   ]
 }
