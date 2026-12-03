@@ -269,6 +269,44 @@
       ],
       "startedAt": "2026-12-03T03:54:12Z",
       "verifiedAt": "2026-12-03T03:56:18Z"
+    },
+    {
+      "year": 2018,
+      "day": 8,
+      "part": 1,
+      "title": "Memory Maneuver",
+      "puzzleUrl": "https://adventofcode.com/2018/day/8",
+      "status": "solved",
+      "summary": "Parse the flat integer-encoded navigation license tree and return the sum of all metadata entries across all nodes.",
+      "algorithmSummary": "Iterative stack-based license tree parser (stack-overflow-safe on deep chains) paired with O(N) iterative post-order evaluation and polymorphic LicensePolicy (METADATA_SUM_POLICY for Part 1, pre-built memoized ROOT_VALUE_POLICY for zero-churn Part 2) in 2018/day08/shared/ (4.20 ms -> 40,848): dual-mode light-mode LicenseTreeSvg + LargeTreeProfileView + LicenseVisualizer playback, differentially verified across the official example (138 / 66), repeated child-reference chains, and 12 seeded random trees against a recursive reference oracle.",
+      "complexity": "O(T) time and O(T) space for T license tokens",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 4.2,
+      "attemptsCount": 1,
+      "learnings": [
+        "Using an explicit iterative stack for both parsing and post-order evaluation guarantees O(T) runtime with zero recursion-depth risk and avoids exponential re-evaluation when parent metadata repeats child indices."
+      ],
+      "startedAt": "2026-12-03T03:56:31Z",
+      "verifiedAt": "2026-12-03T04:01:47Z"
+    },
+    {
+      "year": 2018,
+      "day": 8,
+      "part": 2,
+      "title": "Memory Maneuver",
+      "puzzleUrl": "https://adventofcode.com/2018/day/8#part2",
+      "status": "solved",
+      "summary": "Evaluate the navigation license tree where leaf values equal their metadata sum and parent values sum the 1-indexed child nodes referenced by their metadata, returning the root node value.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day08/shared/ binding ROOT_VALUE_POLICY into MemoryManeuverSolver and LicenseVisualizer (4.19 ms -> 34,466): zero edits to shared/ or part1/, evaluates every node once in iterative post-order and indexes child values in O(1).",
+      "complexity": "O(T) time and O(T) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 4.19,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building ROOT_VALUE_POLICY and dual-scale tree visualization in 2018/day08/shared/ completed Part 2 directly on main in 4.19 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T04:01:47Z",
+      "verifiedAt": "2026-12-03T04:03:37Z"
     }
   ]
 }
