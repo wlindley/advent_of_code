@@ -42,6 +42,13 @@ export { MinHeap, selectTopK } from './heap';
 export { ClosedInterval, IntervalUnion } from './interval';
 export { RationalLinearSystem } from './linear';
 export { bigintIsqrt, bigintLog2, euclideanMod, formatCompactBigInt, popcount32 } from './math';
+export {
+  md5AsciiSingleBlock,
+  md5Bytes,
+  md5Hex,
+  md5WordsToAsciiHex,
+  md5WordsToHex,
+} from './md5';
 export { ceilDiv, floorDiv, gcdBigInt, lcmBigInt, Rational } from './rational';
 export { SummedAreaTable2D } from './summedAreaTable';
 export { sampleTraceIndices, validateMaxSteps } from './trace';

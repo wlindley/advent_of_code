@@ -20,6 +20,7 @@ Pure, runtime-agnostic contracts and reusable domain utilities shared across Adv
 - `Grid2D<T>`, `DIRS_4`, `DIRS_8`, `GridDelta`: immutable rectangular row-major grid parser/container and frozen orthogonal/8-way direction vectors.
 - `ClosedInterval`, `IntervalUnion`: immutable `bigint` inclusive `[start, end]` interval (with `contains`, `containsInterval`, `overlaps`, `intersection`, `subtract`) and sorted disjoint non-adjacent interval union with $O(\log K)$ binary-search lookup.
 - `DisjointSet`: compact `Int32Array`-backed union-find with union-by-size and iterative path compression.
+- `md5Hex`, `md5Bytes`, `md5AsciiSingleBlock`, `md5WordsToHex`, `md5WordsToAsciiHex`: browser- and Node-compatible pure-TypeScript RFC 1321 MD5 with zero-allocation single-block fast path for high-throughput hash searches.
 - `validateMaxSteps`, `sampleTraceIndices`: bounded endpoint-preserving trace frame sampling helpers.
 - `createFinaleSolver`, `buildStarCanopy`, `verifyFinaleStar`, `traceFinale`, `parsePriorStars`, `FINALE_SUBMISSION_VALUE`, `FinaleStarNode`, `FinaleTraceFrame`: reusable Advent of Code final-day finale solver and star-canopy illumination trace builder.
 - `Clock` & `systemClock`: injectable monotonic timing boundary for deterministic tests.
