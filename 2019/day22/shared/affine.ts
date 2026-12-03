@@ -1,4 +1,6 @@
-import { extGcdBigInt, gcdBigInt } from '../../../shared/core';
+import { gcdBigInt, modInverseBigInt, modPositiveBigInt } from '../../../shared/core';
+
+export { modInverseBigInt, modPositiveBigInt as modPositive } from '../../../shared/core';
 
 export interface AffinePowStep {
   readonly bitIndex: number;
@@ -6,27 +8,6 @@ export interface AffinePowStep {
   readonly completedRepetitions: bigint;
   readonly powerOfTwoMap: AffineMap;
   readonly accumulatedMap: AffineMap;
-}
-
-/** Normalizes `value` into `[0, modulus - 1]` for a positive `modulus`. */
-export function modPositive(value: bigint, modulus: bigint): bigint {
-  if (modulus <= 0n) {
-    throw new RangeError(`Modulus must be positive, got ${modulus}`);
-  }
-  const rem = value % modulus;
-  return rem < 0n ? rem + modulus : rem;
-}
-
-/** Computes the modular multiplicative inverse of `value` modulo `modulus >= 2n`. */
-export function modInverseBigInt(value: bigint, modulus: bigint): bigint {
-  if (modulus < 2n) {
-    throw new RangeError(`Modulus must be at least 2, got ${modulus}`);
-  }
-  const { gcd, x } = extGcdBigInt(modPositive(value, modulus), modulus);
-  if (gcd !== 1n) {
-    throw new RangeError(`Value ${value} is not invertible mod ${modulus}`);
-  }
-  return modPositive(x, modulus);
 }
 
 /** Immutable invertible affine bijection `f(x) = (a * x + b) mod modulus`. */
@@ -39,12 +20,12 @@ export class AffineMap {
     if (modulus < 2n) {
       throw new RangeError(`Modulus must be at least 2, got ${modulus}`);
     }
-    const normA = modPositive(a, modulus);
+    const normA = modPositiveBigInt(a, modulus);
     if (gcdBigInt(normA, modulus) !== 1n) {
       throw new RangeError(`Linear coefficient ${a} must be coprime to ${modulus}`);
     }
     this.a = normA;
-    this.b = modPositive(b, modulus);
+    this.b = modPositiveBigInt(b, modulus);
     this.modulus = modulus;
     Object.freeze(this);
   }
@@ -58,7 +39,7 @@ export class AffineMap {
   }
 
   apply(x: bigint): bigint {
-    return modPositive(this.a * x + this.b, this.modulus);
+    return modPositiveBigInt(this.a * x + this.b, this.modulus);
   }
 
   then(next: AffineMap): AffineMap {

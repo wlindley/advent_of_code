@@ -1,19 +1,13 @@
 import { bigintLog2 } from '../../../shared/core';
 import { FUEL_CHEMICAL, ORE_CHEMICAL, type ReactionNetwork } from './models';
 
+export { formatCompactBigInt } from '../../../shared/core';
+
 const NODE_WIDTH = 112;
 const NODE_HEIGHT = 44;
 const GAP_X = 18;
 const GAP_Y = 40;
 const PADDING = 20;
-
-const COMPACT_UNITS: ReadonlyArray<readonly [bigint, string]> = [
-  [1_000_000_000_000_000n, 'Q'],
-  [1_000_000_000_000n, 'T'],
-  [1_000_000_000n, 'B'],
-  [1_000_000n, 'M'],
-  [1_000n, 'K'],
-];
 
 /** Positioned node inside a layered reaction DAG layout. */
 export interface DagNodeLayout {
@@ -162,17 +156,4 @@ export function computeBudgetFillRatio(oreRequired: bigint, oreBudget: bigint): 
   if (oreRequired <= 0n || oreBudget <= 0n) return 0;
   if (oreRequired >= oreBudget) return 1;
   return Number((oreRequired * 10_000n) / oreBudget) / 10_000;
-}
-
-/** Formats an arbitrary-precision BigInt with compact K/M/B/T/Q suffixes. */
-export function formatCompactBigInt(value: bigint): string {
-  if (value < 0n) return `-${formatCompactBigInt(-value)}`;
-  for (const [unit, suffix] of COMPACT_UNITS) {
-    if (value >= unit) {
-      const whole = value / unit;
-      const tenths = ((value % unit) * 10n) / unit;
-      return tenths === 0n ? `${whole}${suffix}` : `${whole}.${tenths}${suffix}`;
-    }
-  }
-  return String(value);
 }

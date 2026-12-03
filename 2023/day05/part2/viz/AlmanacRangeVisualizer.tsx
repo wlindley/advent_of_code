@@ -1,5 +1,5 @@
 import { useMemo, type ReactElement } from 'react';
-import type { ClosedInterval } from '../../../../shared/core';
+import { formatCompactBigInt as formatCompact, type ClosedInterval } from '../../../../shared/core';
 import { PlaybackControls, usePlayback, type PlaybackState, type VisualizerProps } from '../../../../shared/viz';
 import { DEFAULT_MAX_TRACE_STEPS, solver, type FlowRibbon, type IntervalStageFrame } from '../domain';
 
@@ -16,11 +16,6 @@ const PLOT_H = 196;
 const MIN_BAND_PX = 2.5;
 const MAX_SVG_RIBBONS_PER_STAGE = 240;
 const BOX_STYLE = { padding: '0.55rem 0.75rem', borderRadius: 8, border: '1px solid var(--border)', background: 'var(--surface)' };
-
-function formatCompact(value: bigint): string {
-  const s = value.toString();
-  return s.length <= 7 ? s : `${s[0]}.${s.slice(1, 3)}e${s.length - 1}`;
-}
 
 export function normalizeBigInt(value: bigint, min: bigint, max: bigint): number {
   return max === min ? 0.5 : Number(((value - min) * 1000n) / (max - min)) / 1000;

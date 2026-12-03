@@ -1,5 +1,5 @@
 import { useMemo, type ReactElement } from 'react';
-import type { PuzzleSolver } from '../../../../shared/core';
+import { formatCompactBigInt as formatCompact, type PuzzleSolver } from '../../../../shared/core';
 import { PlaybackControls, usePlayback, type PlaybackState } from '../../../../shared/viz';
 import {
   DEFAULT_MAX_TRACE_STEPS,
@@ -37,11 +37,6 @@ function buildTrace(rawInput: string, solver: PuzzleSolver<RaceSheet, bigint, Ra
   } catch (error) {
     return { ok: false, message: error instanceof Error ? error.message : String(error) };
   }
-}
-
-function formatCompact(value: bigint): string {
-  const s = value.toString();
-  return s.length <= 7 ? s : `${s[0]}.${s.slice(1, 3)}e${s.length - 1}`;
 }
 
 function toSvgX(xRatio: number): number { return PAD_L + xRatio * PLOT_W; }

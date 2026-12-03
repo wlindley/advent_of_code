@@ -1,4 +1,5 @@
 import { useMemo, type ReactElement } from 'react';
+import { formatCompactBigInt as formatCompact } from '../../../../shared/core';
 import { PlaybackControls, usePlayback, type PlaybackState, type VisualizerProps } from '../../../../shared/viz';
 import { DEFAULT_MAX_TRACE_STEPS, solver, type SeedJourneyFrame } from '../domain';
 
@@ -38,11 +39,6 @@ function buildTrace(rawInput: string): TraceState {
 
 export function normalizeBigInt(value: bigint, min: bigint, max: bigint): number {
   return max === min ? 0.5 : Number(((value - min) * 1000n) / (max - min)) / 1000;
-}
-
-function formatCompact(value: bigint): string {
-  const s = value.toString();
-  return s.length <= 7 ? s : `${s[0]}.${s.slice(1, 3)}e${s.length - 1}`;
 }
 
 function axisX(index: number, count: number): number {
