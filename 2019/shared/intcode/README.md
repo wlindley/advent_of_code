@@ -7,7 +7,7 @@ Pure TypeScript Intcode VM primitives shared across AoC 2019 Intcode puzzles.
 - `IntcodeMemory`: encapsulated mutable `MemoryAccess` with BigInt-first bounds checking.
 - `SparseIntcodeMemory`: hybrid dense-base + sparse-Map `SparseMemoryAccess` with BigInt high-address reads/writes and zero-elision.
 - `modes.ts`: `POSITION_MODE` (`0`), `IMMEDIATE_MODE` (`1`), `RELATIVE_MODE` (`2`), `CORE_MODES`, `COMPLETE_MODES`, `createModeRegistry`, `decodeOpcode`, `extractModeCode`.
-- `io.ts`: `IoChannel` contract & cursor-indexed FIFO `BufferedIoChannel`.
+- `io.ts`: `IoChannel` contract, cursor-indexed FIFO `BufferedIoChannel`, and bidirectional output-draining / ASCII-encoding `CursorIoChannel`.
 - `opcodes.ts`: `CORE_OPCODES` (`1, 2, 99`), `IO_OPCODES` (`3, 4`), `CONTROL_OPCODES` (`5..8`), `RELATIVE_BASE_OPCODES` (`9`), `STANDARD_OPCODES`, `COMPLETE_OPCODES`, and `createOpcodeRegistry`.
 - `IntcodeMachine`: steppable VM (`step()`, `run(maxSteps)`, `pushInput()`, `relativeBase`, `fromCompleteProgram()`) supporting `'running' | 'waiting-input' | 'halted'` states and `DetailedIntcodeStep` telemetry.
 

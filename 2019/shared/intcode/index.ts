@@ -1,4 +1,4 @@
-export { BufferedIoChannel, type IoChannel } from './io';
+export { BufferedIoChannel, CursorIoChannel, type IoChannel } from './io';
 export {
   IntcodeMachine,
   type CompleteMachineOptions,
