@@ -802,6 +802,44 @@
       ],
       "startedAt": "2026-12-03T06:29:29Z",
       "verifiedAt": "2026-12-03T06:31:09Z"
+    },
+    {
+      "year": 2018,
+      "day": 22,
+      "part": 1,
+      "title": "Mode Maze",
+      "puzzleUrl": "https://adventofcode.com/2018/day/22",
+      "status": "solved",
+      "summary": "Compute geologic indices, erosion levels mod 20183, and rocky/wet/narrow terrain types across the rectangle from (0, 0) to the target and sum their risk levels.",
+      "algorithmSummary": "Row-major Uint16Array/Uint8Array erosion DP + 3-tool A* shortest-path search reusing shared/core MinHeap (encoding tools 0=Neither, 1=Torch, 2=Climbing so tool !== regionType is exact validity and 3 - type - tool is O(1) complement switching), paired with polymorphic MazePolicy (RISK_LEVEL_POLICY / pre-built FASTEST_RESCUE_POLICY) in 2018/day22/shared/ (1.22 ms -> 11,575): HiDPI Canvas 2D ModeMazeCanvas reusing shared/viz/canvasTokens + ModeMazeVisualizer playback, differentially verified against zero-heuristic Dijkstra and the official 510 / 10,10 example (114 / 45).",
+      "complexity": "O(X * Y) Part 1 DP / O(E log V) Part 2 A* over padded (W * H * 3) state graph",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.22,
+      "attemptsCount": 1,
+      "learnings": [
+        "Encoding tools as 0=Neither, 1=Torch, 2=Climbing aligns each tool index with its forbidden region type (0=Rocky, 1=Wet, 2=Narrow), making validity check (tool !== type) and tool switching (3 - type - tool) branch-free."
+      ],
+      "startedAt": "2026-12-03T06:33:18Z",
+      "verifiedAt": "2026-12-03T06:40:53Z"
+    },
+    {
+      "year": 2018,
+      "day": 22,
+      "part": 2,
+      "title": "Mode Maze",
+      "puzzleUrl": "https://adventofcode.com/2018/day/22#part2",
+      "status": "solved",
+      "summary": "Find the fewest minutes required to travel from (0, 0) to the target with the torch equipped, moving in 1 minute and switching valid tools in 7 minutes.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day22/shared/ binding FASTEST_RESCUE_POLICY into ModeMazeSolver and ModeMazeVisualizer (44.98 ms -> 1,068 min): zero edits to shared/ or part1/, runs A* with shared/core MinHeap and admissible Manhattan+torch heuristic across the padded cave grid.",
+      "complexity": "O(E log V) A* search over padded (W * H * 3) tool-state graph",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 44.98,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building FASTEST_RESCUE_POLICY and tool-colored rescue path rendering in 2018/day22/shared/ completed Part 2 directly on main in 44.98 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T06:40:53Z",
+      "verifiedAt": "2026-12-03T06:42:57Z"
     }
   ]
 }
