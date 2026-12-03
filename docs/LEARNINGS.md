@@ -1,6 +1,6 @@
 # Advent of Code — Learnings & Playbook
 
-High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live), 2025, 2024, 2023, 2022, 2021, 2020, 2019, and 2018 (384/384 consecutive first-try stars, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
+High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live), 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, and 2017 (434/434 consecutive first-try stars, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
 
 ---
 
@@ -22,9 +22,10 @@ Check here before writing day-local helpers. Work sequentially 1 year at a time 
 - **`gf2.ts`**: arbitrary-width `BigInt` `Gf2LinearSystem` (Gauss-Jordan RREF, nullspace basis, Gray-code `minWeightSolution`) and `bitCount`.
 - **`trace.ts`**: `validateMaxSteps`, `sampleTraceIndices` (endpoint-preserving uniform sampling).
 
-### `2019/shared/intcode/` & `2018/shared/wristDevice/` (Year-scoped VMs)
+### Year-Scoped Shared Modules (`2019/shared/intcode/`, `2018/shared/wristDevice/`, `2017/shared/knotHash/`)
 - **`2019/shared/intcode/`**: `IntcodeMachine`, `IntcodeProgram`, `SparseIntcodeMemory`, `IoChannel`, `BufferedIoChannel`, and `CursorIoChannel` (`O(1)` input + output drain cursors, `pendingOutputCount`, `takeOutput`, `drainOutputs`, `pushAscii`, `drainAscii`, `drainAsciiWithValue`).
 - **`2018/shared/wristDevice/`**: 16-opcode register machine (`opcodes.ts`: `OPCODE_NAMES`, `executeOpcode`) and `#ip`-bound symbolic program parser/stepper (`program.ts`: `parseWristProgram`, `stepWristProgram`), shared across 2018 Days 16, 19, and 21.
+- **`2017/shared/knotHash/`**: 256-mark circular span-reversal engine (`applyKnotStep`, `runKnotRounds`), ASCII length encoder (`asciiToKnotLengths`), 16×16 XOR dense hash (`computeDenseHash`, `knotHashBytes`, `knotHashHex`), shared across 2017 Days 10 and 14.
 
 ### `shared/viz/` (React UI primitives)
 - **`InputRunner`**, **`PlaybackControls`**, **`usePlayback`**, **`PuzzlePartManifest`**, **`VisualizerProps`**, **`FinaleCanopyVisualizer.tsx`** (pairs with `createFinaleSolver` so all Day 25 Part 2 finales are ~6-line domain + ~8-line viz wrappers), and **`canvasTokens.tsx`** (`resolveCanvasTheme`, `parseCssRgb`, `mixRgb`, `prepareHiDpiCanvas` for light-mode HiDPI Canvas 2D visualizers).
