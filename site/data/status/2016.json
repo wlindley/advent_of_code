@@ -306,6 +306,44 @@
       ],
       "startedAt": "2026-12-03T13:56:15Z",
       "verifiedAt": "2026-12-03T13:59:29Z"
+    },
+    {
+      "year": 2016,
+      "day": 9,
+      "part": 1,
+      "title": "Explosives in Cyberspace",
+      "puzzleUrl": "https://adventofcode.com/2016/day/9",
+      "status": "solved",
+      "summary": "Compute the exact decompressed byte length of a marker-compressed stream when marker payloads are treated as flat literal spans.",
+      "algorithmSummary": "Whitespace-stripping stream parser + exact bigint DecompressionSolver paired with polymorphic DecompressionPolicy (V1_FLAT_POLICY / pre-built V2_RECURSIVE_POLICY) in 2016/day09/shared/ (0.23 ms -> 120765): MarkerStreamView + DecompressionVisualizer playback.",
+      "complexity": "O(N) single-pass scan over N non-whitespace characters; O(1) extra space for solving",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.23,
+      "attemptsCount": 1,
+      "learnings": [
+        "Computing decompressed lengths directly in bigint without expanding payloads handles 11.6B+ output sizes in < 1 ms and keeps v1 flat and v2 recursive logic unified behind DecompressionPolicy."
+      ],
+      "startedAt": "2026-12-03T14:01:15Z",
+      "verifiedAt": "2026-12-03T14:05:38Z"
+    },
+    {
+      "year": 2016,
+      "day": 9,
+      "part": 2,
+      "title": "Explosives in Cyberspace",
+      "puzzleUrl": "https://adventofcode.com/2016/day/9#part2",
+      "status": "solved",
+      "summary": "Compute the exact decompressed length under version-two rules where markers nested inside repeated payloads are recursively decompressed.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day09/shared/ binding V2_RECURSIVE_POLICY into DecompressionSolver and DecompressionVisualizer (0.67 ms -> 11658395076): zero edits to shared/ or part1/.",
+      "complexity": "O(N * D) time for N characters and nesting depth D; O(D) recursion stack space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.67,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building V2_RECURSIVE_POLICY with exact bigint arithmetic and formatCompactBigInt readout completed Part 2 directly on main in 0.67 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T14:05:38Z",
+      "verifiedAt": "2026-12-03T14:08:10Z"
     }
   ]
 }
