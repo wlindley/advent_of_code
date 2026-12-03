@@ -382,6 +382,45 @@
       ],
       "startedAt": "2026-12-03T14:15:08Z",
       "verifiedAt": "2026-12-03T14:17:40Z"
+    },
+    {
+      "year": 2016,
+      "day": 11,
+      "part": 1,
+      "title": "Radioisotope Thermoelectric Generators",
+      "puzzleUrl": "https://adventofcode.com/2016/day/11",
+      "status": "solved",
+      "summary": "Find the minimum number of elevator steps to move every RTG and microchip safely to the fourth floor.",
+      "algorithmSummary": "Unpruned exact 30-bit canonical-pair BFS (<= 34,080 safe states for P <= 7) + concrete bisimulation path lifting + polymorphic FacilitySetupPolicy in 2016/day11/shared/ (5.81 ms -> 37): 4-floor ShaftView + FacilityVisualizer playback.",
+      "complexity": "O(S * C(I, 2)) exact canonical BFS over reachable safe pair states S (<= 34,080 for P <= 7)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 5.81,
+      "attemptsCount": 1,
+      "learnings": [
+        "Even the popular 'never move down to empty lower floors' heuristic has a provable counterexample (4 complete pairs on F3 with empty F1/F2 require staging down to F2); unpruned 30-bit canonical-pair BFS is 100% exact and runs in 5.81 ms (P=5) / 24.50 ms (P=7).",
+        "Bisimulation lifting recovers concrete labeled element moves (SrG, PuM, ElG, DiM) in < 0.1 ms while keeping BFS state deduplication purely canonical."
+      ],
+      "startedAt": "2026-12-03T14:18:49Z",
+      "verifiedAt": "2026-12-03T14:39:11Z"
+    },
+    {
+      "year": 2016,
+      "day": 11,
+      "part": 2,
+      "title": "Radioisotope Thermoelectric Generators",
+      "puzzleUrl": "https://adventofcode.com/2016/day/11#part2",
+      "status": "solved",
+      "summary": "Add the elerium and dilithium generator/microchip pairs onto floor 1 and find the minimum safe elevator steps to move all objects to floor 4.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day11/shared/ binding PART2_EXPANDED_FLOOR1_POLICY into RtgFacilitySolver and FacilityVisualizer (24.50 ms -> 61): zero edits to shared/ or part1/.",
+      "complexity": "O(S * C(I, 2)) exact canonical BFS over reachable safe pair states S (<= 34,080 for P <= 7)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 24.5,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building PART2_EXPANDED_FLOOR1_POLICY (+elerium, +dilithium on Floor 1) completed Part 2 directly on main in 24.50 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T14:39:11Z",
+      "verifiedAt": "2026-12-03T14:42:13Z"
     }
   ]
 }
