@@ -762,6 +762,44 @@
       ],
       "startedAt": "2026-12-03T11:24:15Z",
       "verifiedAt": "2026-12-03T11:26:18Z"
+    },
+    {
+      "year": 2017,
+      "day": 21,
+      "part": 1,
+      "title": "Fractal Art",
+      "puzzleUrl": "https://adventofcode.com/2017/day/21",
+      "status": "solved",
+      "summary": "Enhance the 3x3 starting glider pattern for 5 iterations using D4-symmetric 2x2->3x3 and 3x3->4x4 rules and count lit pixels.",
+      "algorithmSummary": "D4 symmetry bitmask lookup tables paired with exact 3-step super-block decomposition (3x3 -> 4x4 -> 6x6 -> nine independent 3x3 blocks) using shared/core popcount32 and polymorphic FractalPolicy (ITER_5_POLICY / pre-built ITER_18_POLICY) in 2017/day21/shared/ (0.81 ms -> 160): HiDPI Canvas 2D FractalCanvas + FractalVisualizer playback, differentially verified against full-grid enhanceGrid.",
+      "complexity": "O(N_rules + B) time and O(B) space across <= 512 distinct 3x3 block bitmasks",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.81,
+      "attemptsCount": 1,
+      "learnings": [
+        "Exploiting the exact 3-step decoupling of 3x3 blocks into 9 independent 3x3 children counts all 2,271,537 lit pixels of the 2,187x2,187 Part 2 grid in under 1 ms without ever allocating 4.78M pixels."
+      ],
+      "startedAt": "2026-12-03T11:27:49Z",
+      "verifiedAt": "2026-12-03T11:34:49Z"
+    },
+    {
+      "year": 2017,
+      "day": 21,
+      "part": 2,
+      "title": "Fractal Art",
+      "puzzleUrl": "https://adventofcode.com/2017/day/21#part2",
+      "status": "solved",
+      "summary": "Enhance the 3x3 starting glider for 18 iterations (reaching a 2,187x2,187 pixel grid) under D4-symmetric rules and count all lit pixels.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day21/shared/ binding ITER_18_POLICY into FractalArtSolver and FractalVisualizer (0.95 ms -> 2,271,537): zero edits to shared/ or part1/.",
+      "complexity": "O(N_rules + B) time and O(B) space across <= 512 distinct 3x3 block bitmasks",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.95,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building ITER_18_POLICY and cropped 81x81 lineage previews in 2017/day21/shared/ completed Part 2 directly on main in 0.95 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T11:34:49Z",
+      "verifiedAt": "2026-12-03T11:37:14Z"
     }
   ]
 }
