@@ -612,6 +612,44 @@
       ],
       "startedAt": "2026-12-03T05:39:40Z",
       "verifiedAt": "2026-12-03T05:41:34Z"
+    },
+    {
+      "year": 2018,
+      "day": 17,
+      "part": 1,
+      "title": "Reservoir Research",
+      "puzzleUrl": "https://adventofcode.com/2018/day/17",
+      "status": "solved",
+      "summary": "Simulate water pouring from (500, 0) through clay basins and sand and count all reachable water tiles (both flowing and settled) within the scan's y-range.",
+      "algorithmSummary": "Iterative stack-based downward pour + horizontal spread-and-rise over a flat Uint8Array cross-section grid paired with polymorphic ReservoirPolicy (REACHABLE_WATER_POLICY for Part 1, pre-built SETTLED_WATER_POLICY for zero-churn Part 2) in 2018/day17/shared/ (5.31 ms -> 42,429): HiDPI Canvas 2D ReservoirCanvas reusing shared/viz/canvasTokens with wavefront depth tracking and full-depth minimap + ReservoirVisualizer playback, verified across the official 8-vein example (57 / 29), nested bowls, twin-chamber dividers, overhanging shelves, and an independent fixed-point relaxation differential oracle.",
+      "complexity": "O(W * H) time and O(W * H) space across scanned cross-section bounds",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 5.31,
+      "attemptsCount": 1,
+      "learnings": [
+        "Modeling downward percolation with an explicit iterative pour stack and upward bounded-row settling handles nested basins and tall 1,900-row scans in 5.3 ms with zero call-stack depth risk."
+      ],
+      "startedAt": "2026-12-03T05:43:16Z",
+      "verifiedAt": "2026-12-03T05:50:18Z"
+    },
+    {
+      "year": 2018,
+      "day": 17,
+      "part": 2,
+      "title": "Reservoir Research",
+      "puzzleUrl": "https://adventofcode.com/2018/day/17#part2",
+      "status": "solved",
+      "summary": "Count how many tiles of water remain retained at rest (~) inside clay basins after the spring stops producing water.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day17/shared/ binding SETTLED_WATER_POLICY into ReservoirSolver and ReservoirVisualizer (5.37 ms -> 35,998): zero edits to shared/ or part1/, isolates settled basin water (~) within minY..maxY.",
+      "complexity": "O(W * H) time and O(W * H) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 5.37,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building SETTLED_WATER_POLICY and settled-only canvas highlighting in 2018/day17/shared/ completed Part 2 directly on main in 5.37 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T05:50:18Z",
+      "verifiedAt": "2026-12-03T05:52:17Z"
     }
   ]
 }
