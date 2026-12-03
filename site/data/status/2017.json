@@ -724,6 +724,44 @@
       ],
       "startedAt": "2026-12-03T11:14:57Z",
       "verifiedAt": "2026-12-03T11:16:46Z"
+    },
+    {
+      "year": 2017,
+      "day": 20,
+      "part": 1,
+      "title": "Particle Swarm",
+      "puzzleUrl": "https://adventofcode.com/2017/day/20",
+      "status": "solved",
+      "summary": "Identify which 3D accelerating particle remains closest by Manhattan distance to <0,0,0> in the long run.",
+      "algorithmSummary": "Exact asymptotic Manhattan polynomial comparison (c2, c1, c0, id) using ultimate axis signs paired with exact BigInt quadratic collision resolution (shared/core bigintIsqrt) and polymorphic SwarmPolicy (LONG_TERM_CLOSEST_POLICY / pre-built SURVIVORS_POLICY) in 2017/day20/shared/ (1.82 ms -> 125): HiDPI Canvas 2D 3D-projected SwarmCanvas + SwarmVisualizer playback.",
+      "complexity": "O(N) Part 1 / O(N^2 + E log E) Part 2 time, O(N + E) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.82,
+      "attemptsCount": 1,
+      "learnings": [
+        "Using ultimate axis signs s_c = sign(first non-zero of a_c, v_c, p_c) computes the exact asymptotic polynomial 2*|p(t)|_1 = c2*t^2 + c1*t + c0, avoiding both tick-horizon heuristics and naive |v|_1 tie-break bugs."
+      ],
+      "startedAt": "2026-12-03T11:18:18Z",
+      "verifiedAt": "2026-12-03T11:24:15Z"
+    },
+    {
+      "year": 2017,
+      "day": 20,
+      "part": 2,
+      "title": "Particle Swarm",
+      "puzzleUrl": "https://adventofcode.com/2017/day/20#part2",
+      "status": "solved",
+      "summary": "Remove all particles whose 3D positions collide simultaneously on any integer tick and count how many particles survive.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day20/shared/ binding SURVIVORS_POLICY (exact BigInt quadratic roots via bigintIsqrt + chronological simultaneous batch elimination) into ParticleSwarmSolver and SwarmVisualizer (205.24 ms -> 461): zero edits to shared/ or part1/.",
+      "complexity": "O(N^2 + E log E) time for N=1,000 particles and E collision pairs, O(N + E) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 205.24,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building exact quadratic root collision elimination in 2017/day20/shared/ completed Part 2 directly on main in 205.24 ms with zero subagent spend and zero arbitrary tick cutoffs."
+      ],
+      "startedAt": "2026-12-03T11:24:15Z",
+      "verifiedAt": "2026-12-03T11:26:18Z"
     }
   ]
 }
