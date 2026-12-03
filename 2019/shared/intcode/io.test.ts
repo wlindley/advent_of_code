@@ -79,4 +79,32 @@ describe('CursorIoChannel', () => {
     expect(channel.readInput()).toBeNull();
     expect(() => channel.pushAscii('A\u0080')).toThrow(RangeError);
   });
+
+  it('drains pure ASCII and mixed ASCII + non-ASCII BigInt payloads with validation', () => {
+    const pure = new CursorIoChannel();
+    pure.writeOutput(72n);
+    pure.writeOutput(105n);
+    expect(pure.drainAscii()).toBe('Hi');
+    expect(pure.drainAscii()).toBe('');
+
+    pure.writeOutput(-1n);
+    expect(() => pure.drainAscii()).toThrow(RangeError);
+    pure.writeOutput(128n);
+    expect(() => pure.drainAscii()).toThrow(RangeError);
+
+    const mixed = new CursorIoChannel();
+    mixed.writeOutput(79n);
+    mixed.writeOutput(75n);
+    mixed.writeOutput(999999n);
+    const res = mixed.drainAsciiWithValue('score');
+    expect(Object.isFrozen(res)).toBe(true);
+    expect(res).toEqual({ asciiLog: 'OK', value: 999999n });
+    expect(mixed.drainAsciiWithValue('score')).toEqual({ asciiLog: '', value: null });
+
+    mixed.writeOutput(-5n);
+    expect(() => mixed.drainAsciiWithValue('score')).toThrow(RangeError);
+    mixed.writeOutput(200n);
+    mixed.writeOutput(300n);
+    expect(() => mixed.drainAsciiWithValue('score')).toThrow(/Multiple score values/);
+  });
 });
