@@ -966,6 +966,45 @@
       "startedAt": "2026-11-27T08:06:19Z",
       "verifiedAt": "2026-12-03T01:08:44Z",
       "humanWaitSeconds": 492720
+    },
+    {
+      "year": 2021,
+      "day": 25,
+      "part": 1,
+      "title": "Sea Cucumber",
+      "puzzleUrl": "https://adventofcode.com/2021/day/25",
+      "status": "solved",
+      "summary": "Simulate east-facing and south-facing sea cucumber herds on a toroidal grid until a step produces zero movement.",
+      "algorithmSummary": "Double-buffered flat Uint8Array toroidal sweep with precomputed modular wrap tables (nextCol, nextRow) executing simultaneous east-herd then south-herd moves in 2021/day25/shared/ (41.36 ms across 137x139 seafloor -> 426 steps): immutable SeafloorMap value object with zero stored derived state, bounded trace sampling via shared/core sampleTraceIndices, HiDPI Canvas 2D SeafloorCanvas switching between crisp vector chevrons (small grids) and ImageData pixel maps (large grids) with gold deadlock border, verified across the official 9x10 example (58 steps), 4-step 7x7 wrap example, single-step immediate deadlock (1), single-row/single-column wrap boundaries, and 15 seeded PRNG grids against an independent string-matrix oracle.",
+      "complexity": "O(S * W * H) time and O(W * H) space for S steps on a W x H grid",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 41.36,
+      "attemptsCount": 1,
+      "learnings": [
+        "Precomputing toroidal wrap tables nextCol and nextRow once per grid eliminates inner-loop modulo operations across both east and south passes.",
+        "Switching SeafloorCanvas automatically between crisp vector chevrons (cellSize >= 10) and offscreen ImageData pixel blits keeps both small examples and 137x139 personal grids legible at 60 fps."
+      ],
+      "startedAt": "2026-12-03T01:51:07Z",
+      "verifiedAt": "2026-12-03T02:01:06Z"
+    },
+    {
+      "year": 2021,
+      "day": 25,
+      "part": 2,
+      "title": "Sea Cucumber",
+      "puzzleUrl": "https://adventofcode.com/2021/day/25#part2",
+      "status": "solved",
+      "summary": "Advent of Code 2021 finale star: boost the submarine experimental antenna signal with all 49 collected stars to remotely start the sleigh and claim the 50th star.",
+      "algorithmSummary": "Thin composition reusing shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer (0.07 ms -> 0): verifies all 49 prerequisite stars and illuminates the 50-star 2021 canopy across Days 1-25.",
+      "complexity": "O(1) verification, O(S) illumination trace",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.07,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer completed the 50th star of Advent of Code 2021 directly on main with zero subagent spend and 100% V8 coverage."
+      ],
+      "startedAt": "2026-12-03T02:01:06Z",
+      "verifiedAt": "2026-12-03T02:04:14Z"
     }
   ]
 }
