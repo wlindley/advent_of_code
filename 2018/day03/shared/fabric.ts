@@ -1,4 +1,4 @@
-import { sampleTraceIndices, validateMaxSteps } from '../../../shared/core';
+import { sampleTraceIndices, SummedAreaTable2D, validateMaxSteps } from '../../../shared/core';
 import {
   FabricClaim,
   FabricCoverageMap,
@@ -74,40 +74,19 @@ export function countOverlappingInches(plan: FabricPlan): number {
   return countGridOverlaps(grid);
 }
 
-function buildOverlapPrefixSum(grid: Uint16Array, width: number, height: number): Int32Array {
-  const stride = width + 1;
-  const ps = new Int32Array(stride * (height + 1));
-  for (let y = 0; y < height; y += 1) {
-    const cur = (y + 1) * stride;
-    const prev = y * stride;
-    const gridRow = y * width;
-    for (let x = 0; x < width; x += 1) {
-      const bit = grid[gridRow + x]! >= 2 ? 1 : 0;
-      ps[cur + x + 1] = bit + ps[prev + x + 1]! + ps[cur + x]! - ps[prev + x]!;
-    }
-  }
-  return ps;
-}
-
-function rectOverlapSum(ps: Int32Array, stride: number, claim: FabricClaim): number {
-  return (
-    ps[claim.bottom * stride + claim.right]! -
-    ps[claim.top * stride + claim.right]! -
-    ps[claim.bottom * stride + claim.left]! +
-    ps[claim.top * stride + claim.left]!
-  );
-}
-
 function findIntactClaim(plan: FabricPlan): FabricClaim {
   const width = plan.boundsWidth;
   const height = plan.boundsHeight;
   const grid = buildCoverageGrid(plan.claims, width, height);
-  const ps = buildOverlapPrefixSum(grid, width, height);
-  const stride = width + 1;
+  const sat = SummedAreaTable2D.fromGrid(width, height, (x, y) =>
+    grid[y * width + x]! >= 2 ? 1 : 0,
+  );
   const matches: FabricClaim[] = [];
   for (let i = 0; i < plan.claims.length; i += 1) {
     const claim = plan.claims[i]!;
-    if (rectOverlapSum(ps, stride, claim) === 0) matches.push(claim);
+    if (sat.rectSum(claim.left, claim.top, claim.right, claim.bottom) === 0) {
+      matches.push(claim);
+    }
   }
   if (matches.length !== 1) {
     throw new RangeError(`Expected exactly 1 intact claim, found ${matches.length}`);

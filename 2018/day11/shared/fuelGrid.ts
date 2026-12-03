@@ -1,4 +1,4 @@
-import { sampleTraceIndices, validateMaxSteps } from '../../../shared/core';
+import { sampleTraceIndices, SummedAreaTable2D, validateMaxSteps } from '../../../shared/core';
 import {
   FuelGrid,
   FuelSquare,
@@ -27,20 +27,17 @@ export function buildFuelGrid(serialNumber: number, gridSize: number): FuelGrid 
     throw new RangeError(`gridSize must be a positive integer, got ${gridSize}`);
   }
   const powers = new Int8Array(gridSize * gridSize);
-  const stride = gridSize + 1;
-  const sat = new Int32Array(stride * stride);
   for (let y = 1; y <= gridSize; y += 1) {
-    let rowSum = 0;
     const rowOffset = (y - 1) * gridSize;
-    const satRow = y * stride;
-    const prevSatRow = (y - 1) * stride;
     for (let x = 1; x <= gridSize; x += 1) {
-      const power = computeFuelCellPower(x, y, serialNumber);
-      powers[rowOffset + x - 1] = power;
-      rowSum += power;
-      sat[satRow + x] = sat[prevSatRow + x]! + rowSum;
+      powers[rowOffset + x - 1] = computeFuelCellPower(x, y, serialNumber);
     }
   }
+  const sat = SummedAreaTable2D.fromGrid(
+    gridSize,
+    gridSize,
+    (x, y) => powers[y * gridSize + x]!,
+  );
   return new FuelGrid(serialNumber, gridSize, powers, sat);
 }
 

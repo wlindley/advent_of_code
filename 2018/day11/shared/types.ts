@@ -1,3 +1,5 @@
+import type { SummedAreaTable2D } from '../../../shared/core';
+
 export const DEFAULT_GRID_SIZE = 300;
 export const DEFAULT_MAX_TRACE_STEPS = 200;
 
@@ -40,9 +42,9 @@ export class FuelGrid {
   readonly serialNumber: number;
   readonly size: number;
   private readonly powers: Int8Array;
-  private readonly sat: Int32Array;
+  private readonly sat: SummedAreaTable2D;
 
-  constructor(serialNumber: number, size: number, powers: Int8Array, sat: Int32Array) {
+  constructor(serialNumber: number, size: number, powers: Int8Array, sat: SummedAreaTable2D) {
     this.serialNumber = serialNumber;
     this.size = size;
     this.powers = powers;
@@ -64,17 +66,7 @@ export class FuelGrid {
     const maxStart = this.size - squareSize + 1;
     assertGridCoord(x, maxStart, 'x');
     assertGridCoord(y, maxStart, 'y');
-    const stride = this.size + 1;
-    const x0 = x - 1;
-    const y0 = y - 1;
-    const x1 = x0 + squareSize;
-    const y1 = y0 + squareSize;
-    return (
-      this.sat[y1 * stride + x1]! -
-      this.sat[y0 * stride + x1]! -
-      this.sat[y1 * stride + x0]! +
-      this.sat[y0 * stride + x0]!
-    );
+    return this.sat.rectSum(x - 1, y - 1, x - 1 + squareSize, y - 1 + squareSize);
   }
 
   /** Defensive row-major Int8Array copy of cell powers for visualization. */
@@ -87,19 +79,12 @@ export class FuelGrid {
     assertGridCoord(squareSize, this.size, 'squareSize');
     const limit = this.size - squareSize + 1;
     assertGridCoord(y, limit, 'y');
-    const stride = this.size + 1;
-    const y0Offset = (y - 1) * stride;
-    const y1Offset = (y - 1 + squareSize) * stride;
+    const y0 = y - 1;
+    const y1 = y0 + squareSize;
     let bestX = 1;
     let bestPower = -Infinity;
     for (let x = 1; x <= limit; x += 1) {
-      const x0 = x - 1;
-      const x1 = x0 + squareSize;
-      const sum =
-        this.sat[y1Offset + x1]! -
-        this.sat[y0Offset + x1]! -
-        this.sat[y1Offset + x0]! +
-        this.sat[y0Offset + x0]!;
+      const sum = this.sat.rectSumUnchecked(x - 1, y0, x - 1 + squareSize, y1);
       if (sum > bestPower) {
         bestPower = sum;
         bestX = x;
@@ -112,21 +97,14 @@ export class FuelGrid {
   bestSquareForSize(squareSize: number): FuelSquare {
     assertGridCoord(squareSize, this.size, 'squareSize');
     const limit = this.size - squareSize + 1;
-    const stride = this.size + 1;
     let bestX = 1;
     let bestY = 1;
     let bestPower = -Infinity;
     for (let y = 1; y <= limit; y += 1) {
-      const y0Offset = (y - 1) * stride;
-      const y1Offset = (y - 1 + squareSize) * stride;
+      const y0 = y - 1;
+      const y1 = y0 + squareSize;
       for (let x = 1; x <= limit; x += 1) {
-        const x0 = x - 1;
-        const x1 = x0 + squareSize;
-        const sum =
-          this.sat[y1Offset + x1]! -
-          this.sat[y0Offset + x1]! -
-          this.sat[y1Offset + x0]! +
-          this.sat[y0Offset + x0]!;
+        const sum = this.sat.rectSumUnchecked(x - 1, y0, x - 1 + squareSize, y1);
         if (sum > bestPower) {
           bestPower = sum;
           bestX = x;
