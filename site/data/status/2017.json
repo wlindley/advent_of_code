@@ -305,6 +305,44 @@
       ],
       "startedAt": "2026-12-03T09:03:59Z",
       "verifiedAt": "2026-12-03T09:06:14Z"
+    },
+    {
+      "year": 2017,
+      "day": 9,
+      "part": 1,
+      "title": "Stream Processing",
+      "puzzleUrl": "https://adventofcode.com/2017/day/9",
+      "status": "solved",
+      "summary": "Scan a nested brace stream with escaped garbage blocks and sum the 1-indexed nesting score of every group.",
+      "algorithmSummary": "Single-pass finite-state lexer classifying groups, garbage, and ! escapes in O(1) auxiliary space paired with polymorphic StreamMetricPolicy (GROUP_SCORE_POLICY / pre-built GARBAGE_CHARS_POLICY) in 2017/day09/shared/ (0.78 ms -> 14,421): light-mode StreamWindowView + StreamVisualizer playback.",
+      "complexity": "O(N) time and O(1) auxiliary space for stream length N",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.78,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-classifying characters in a single lexer pass computes both group score (14,421) and non-canceled garbage count (6,817) while feeding zero-duplication playback replay."
+      ],
+      "startedAt": "2026-12-03T09:07:48Z",
+      "verifiedAt": "2026-12-03T09:15:34Z"
+    },
+    {
+      "year": 2017,
+      "day": 9,
+      "part": 2,
+      "title": "Stream Processing",
+      "puzzleUrl": "https://adventofcode.com/2017/day/9#part2",
+      "status": "solved",
+      "summary": "Count all non-canceled payload characters inside garbage blocks, excluding delimiters and escaped characters.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day09/shared/ binding GARBAGE_CHARS_POLICY into StreamProcessingSolver and StreamVisualizer (0.81 ms -> 6,817): zero edits to shared/ or part1/.",
+      "complexity": "O(N) time and O(1) auxiliary space for stream length N",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.81,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building GARBAGE_CHARS_POLICY in 2017/day09/shared/ completed Part 2 directly on main in 0.81 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T09:15:34Z",
+      "verifiedAt": "2026-12-03T09:18:06Z"
     }
   ]
 }
