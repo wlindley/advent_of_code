@@ -229,6 +229,44 @@
       ],
       "startedAt": "2026-12-03T08:39:37Z",
       "verifiedAt": "2026-12-03T08:41:52Z"
+    },
+    {
+      "year": 2017,
+      "day": 7,
+      "part": 1,
+      "title": "Recursive Circus",
+      "puzzleUrl": "https://adventofcode.com/2017/day/7",
+      "status": "solved",
+      "summary": "Find the unique root program at the base of a weighted dependency tower where every other program rests on another disc.",
+      "algorithmSummary": "Validated single-root tree index with post-order subtree weights and top-down outlier descent using shared/core countFrequencies (handling 2-child disambiguation), paired with polymorphic TowerPolicy (BOTTOM_PROGRAM_POLICY / pre-built BALANCED_WEIGHT_POLICY) in 2017/day07/shared/ (3.04 ms -> gynfwly): light-mode TowerDiscView + TowerVisualizer playback.",
+      "complexity": "O(N) time and O(N) space for N programs",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 3.04,
+      "attemptsCount": 1,
+      "learnings": [
+        "Handling 2-child nodes explicitly by checking which child's subtree is unbalanced makes top-down outlier descent airtight even when the unbalanced path traverses binary nodes."
+      ],
+      "startedAt": "2026-12-03T08:43:28Z",
+      "verifiedAt": "2026-12-03T08:53:57Z"
+    },
+    {
+      "year": 2017,
+      "day": 7,
+      "part": 2,
+      "title": "Recursive Circus",
+      "puzzleUrl": "https://adventofcode.com/2017/day/7#part2",
+      "status": "solved",
+      "summary": "Locate the single program whose weight unbalances the recursive tower and determine what its corrected weight must be.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day07/shared/ binding BALANCED_WEIGHT_POLICY into RecursiveCircusSolver and TowerVisualizer (3.06 ms -> 1,526, adjusting ycbgx from 1531 by -5): zero edits to shared/ or part1/.",
+      "complexity": "O(N) time and O(N) space for N programs",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 3.06,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building BALANCED_WEIGHT_POLICY and per-disc outlier bar rendering in 2017/day07/shared/ completed Part 2 directly on main in 3.06 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T08:53:57Z",
+      "verifiedAt": "2026-12-03T08:57:08Z"
     }
   ]
 }
