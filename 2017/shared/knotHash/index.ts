@@ -1,0 +1,15 @@
+export {
+  KNOT_BLOCK_SIZE,
+  KNOT_HASH_ROUNDS,
+  KNOT_HASH_SUFFIX,
+  KNOT_RING_SIZE,
+  applyKnotStep,
+  asciiToKnotLengths,
+  computeDenseHash,
+  formatDenseHashHex,
+  knotHashBytes,
+  knotHashHex,
+  reverseCircularSpan,
+  runKnotRounds,
+  type KnotRingState,
+} from './knotHash';
