@@ -497,6 +497,44 @@
       ],
       "startedAt": "2026-12-03T04:49:32Z",
       "verifiedAt": "2026-12-03T04:51:21Z"
+    },
+    {
+      "year": 2018,
+      "day": 14,
+      "part": 1,
+      "title": "Chocolate Charts",
+      "puzzleUrl": "https://adventofcode.com/2018/day/14",
+      "status": "solved",
+      "summary": "Simulate two Elves combining hot chocolate recipe scores on a growing scoreboard and return the 10 scores immediately after N practice recipes.",
+      "algorithmSummary": "Preallocated Uint8Array scoreboard (Part 1) and growable Uint8Array with per-digit backward suffix check (Part 2, handling split two-digit sums and leading zeros) paired with polymorphic ChocolatePolicy (NEXT_TEN_POLICY / pre-built FIRST_MATCH_POLICY) in 2018/day14/shared/ (2.98 ms -> 1776718175): light-mode ChocolateTapeSvg ribbon + ChocolateVisualizer playback, verified across all 8 official Part 1 & Part 2 examples, initial-prefix matches, and two-digit split boundary cases.",
+      "complexity": "O(N) time and O(N) space for N recipes",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.98,
+      "attemptsCount": 1,
+      "learnings": [
+        "Checking the target digit sequence after every single appended digit (rather than once per round) avoids off-by-one misses when a two-digit sum finishes the pattern on its tens digit, while preserving raw digit strings handles leading-zero targets like 01245."
+      ],
+      "startedAt": "2026-12-03T04:52:50Z",
+      "verifiedAt": "2026-12-03T04:58:29Z"
+    },
+    {
+      "year": 2018,
+      "day": 14,
+      "part": 2,
+      "title": "Chocolate Charts",
+      "puzzleUrl": "https://adventofcode.com/2018/day/14#part2",
+      "status": "solved",
+      "summary": "Count how many hot chocolate recipes appear on the scoreboard to the left of the first occurrence of the puzzle input's digit sequence.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day14/shared/ binding FIRST_MATCH_POLICY into ChocolateChartsSolver and ChocolateVisualizer (187.01 ms across 20.22M recipes -> 20,220,949): zero edits to shared/ or part1/, doubles Uint8Array backing storage cleanly and checks backwards only when the appended digit matches the last target digit.",
+      "complexity": "O(M) time and O(M) space where M is the match index",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 187.01,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building FIRST_MATCH_POLICY and local-tail tape sampling in 2018/day14/shared/ completed Part 2 directly on main in 187 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T04:58:29Z",
+      "verifiedAt": "2026-12-03T05:00:13Z"
     }
   ]
 }
