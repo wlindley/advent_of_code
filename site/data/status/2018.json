@@ -688,6 +688,44 @@
       ],
       "startedAt": "2026-12-03T05:58:20Z",
       "verifiedAt": "2026-12-03T06:00:37Z"
+    },
+    {
+      "year": 2018,
+      "day": 19,
+      "part": 1,
+      "title": "Go With The Flow",
+      "puzzleUrl": "https://adventofcode.com/2018/day/19",
+      "status": "solved",
+      "summary": "Execute a 6-register #ip-bound wrist-device program starting from all-zero registers and report the final value left in register 0 upon halt.",
+      "algorithmSummary": "Reuses 2018/shared/wristDevice (parseIpProgram, stepIpProgram) with structural detection of the 15-instruction O(N^2) divisor-sum kernel (handling arbitrary register permutations and commutative operands) to fast-forward in O(sqrt(N)) while preserving exact 6-register state, paired with polymorphic FlowPolicy (INITIAL_R0_ZERO_POLICY / pre-built INITIAL_R0_ONE_POLICY) in 2018/day19/shared/ (0.66 ms -> 1,620): light-mode FlowCpuSvg + FlowVisualizer playback with divisor breakdown chips, differentially verified bit-for-bit against pure stepIpProgram execution.",
+      "complexity": "O(I_init + sqrt(N)) time and O(d(N)) space when kernel matches; O(steps) otherwise",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.66,
+      "attemptsCount": 1,
+      "learnings": [
+        "Executing the real #ip initialization sequence on 2018/shared/wristDevice and structurally detecting the divisor-sum kernel at ip=1 solves both Part 1 and Part 2 in < 0.8 ms with zero hardcoded register indices or input constants."
+      ],
+      "startedAt": "2026-12-03T06:02:36Z",
+      "verifiedAt": "2026-12-03T06:08:41Z"
+    },
+    {
+      "year": 2018,
+      "day": 19,
+      "part": 2,
+      "title": "Go With The Flow",
+      "puzzleUrl": "https://adventofcode.com/2018/day/19#part2",
+      "status": "solved",
+      "summary": "Execute the 6-register #ip-bound wrist-device program starting with register 0 set to 1 and report the final value left in register 0 upon halt.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day19/shared/ binding INITIAL_R0_ONE_POLICY into FlowSolver and FlowVisualizer (0.74 ms -> 15,827,082): zero edits to shared/ or part1/, fast-forwards the O(N^2) inner loop over N = 10,551,389 in O(sqrt(N)) time.",
+      "complexity": "O(I_init + sqrt(N)) time and O(d(N)) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.74,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building INITIAL_R0_ONE_POLICY and the structural divisor-kernel detector in 2018/day19/shared/ completed Part 2 directly on main in 0.74 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T06:08:41Z",
+      "verifiedAt": "2026-12-03T06:10:24Z"
     }
   ]
 }
