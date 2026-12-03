@@ -39,6 +39,45 @@
       ],
       "startedAt": "2026-12-03T03:07:18Z",
       "verifiedAt": "2026-12-03T03:08:56Z"
+    },
+    {
+      "year": 2018,
+      "day": 2,
+      "part": 1,
+      "title": "Inventory Management System",
+      "puzzleUrl": "https://adventofcode.com/2018/day/2",
+      "status": "solved",
+      "summary": "Count box IDs containing any letter appearing exactly twice and any letter appearing exactly three times, and return their product checksum.",
+      "algorithmSummary": "Reuses shared/core countFrequencies to classify double/triple letter occurrences per box ID with polymorphic InventoryPolicy (CHECKSUM_POLICY for Part 1, pre-built O(N * L) column-wildcard PROTOTYPE_PAIR_POLICY for zero-churn Part 2) in 2018/day02/shared/ (1.31 ms -> 5,456): light-mode SVG BoxScannerSvg + InventoryVisualizer playback, differentially verified across official Part 1 (12) and Part 2 (fgij) examples, duplicate-ID guards, and 15 seeded PRNG trials against an O(N^2 * L) brute-force Hamming oracle.",
+      "complexity": "O(N * L) time and O(N * L) space for N box IDs of length L",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.31,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing shared/core countFrequencies eliminated day-local frequency tallying boilerplate cleanly.",
+        "Checking boxIds[prevIdx] !== id inside the O(N * L) column-wildcard map prevents identical duplicate IDs (Hamming distance 0) from producing false Part 2 matches."
+      ],
+      "startedAt": "2026-12-03T03:08:56Z",
+      "verifiedAt": "2026-12-03T03:13:40Z"
+    },
+    {
+      "year": 2018,
+      "day": 2,
+      "part": 2,
+      "title": "Inventory Management System",
+      "puzzleUrl": "https://adventofcode.com/2018/day/2#part2",
+      "status": "solved",
+      "summary": "Find the two warehouse box IDs that differ by exactly one character at the same position and return the common letters shared between them.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day02/shared/ binding PROTOTYPE_PAIR_POLICY into InventorySolver and InventoryVisualizer (1.66 ms -> megsdlpulxvinkatfoyzxcbvq): zero edits to shared/ or part1/, O(N * L) per-column wildcard map locating the unique Hamming-distance-1 pair with side-by-side character diff ribbon visualization.",
+      "complexity": "O(N * L) time and O(N * L) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.66,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building PROTOTYPE_PAIR_POLICY and the diff-ribbon BoxScannerSvg mode in 2018/day02/shared/ completed Part 2 directly on main in 1.66 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T03:13:40Z",
+      "verifiedAt": "2026-12-03T03:15:32Z"
     }
   ]
 }
