@@ -43,6 +43,7 @@ export { ClosedInterval, IntervalUnion } from './interval';
 export { RationalLinearSystem } from './linear';
 export { bigintIsqrt, bigintLog2, euclideanMod, formatCompactBigInt, popcount32 } from './math';
 export { ceilDiv, floorDiv, gcdBigInt, lcmBigInt, Rational } from './rational';
+export { SummedAreaTable2D } from './summedAreaTable';
 export { sampleTraceIndices, validateMaxSteps } from './trace';
 export {
   executeSolver,
