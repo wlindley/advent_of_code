@@ -3,6 +3,7 @@ import {
   extGcdBigInt,
   modInverseBigInt,
   modPositiveBigInt,
+  modPowBigInt,
   solveCongruences,
   type Congruence,
 } from './index';
@@ -27,6 +28,18 @@ describe('modPositiveBigInt & modInverseBigInt', () => {
     expect(() => modInverseBigInt(1n, 1n)).toThrow(RangeError);
     expect(() => modInverseBigInt(1n, -7n)).toThrow(RangeError);
     expect(() => modInverseBigInt(2n, 10n)).toThrow(RangeError);
+  });
+
+  it('computes modular powers across zero, negative bases, modulus 1, and large BigInt exponents', () => {
+    expect(modPowBigInt(7n, 8n, 20_201_227n)).toBe(5_764_801n);
+    expect(modPowBigInt(7n, 0n, 20_201_227n)).toBe(1n);
+    expect(modPowBigInt(7n, 0n, 1n)).toBe(0n);
+    expect(modPowBigInt(-2n, 3n, 11n)).toBe(3n);
+    expect(modPowBigInt(2n, 100n, 1_000_000_007n)).toBe(976_371_285n);
+
+    expect(() => modPowBigInt(7n, -1n, 11n)).toThrow(RangeError);
+    expect(() => modPowBigInt(7n, 2n, 0n)).toThrow(RangeError);
+    expect(() => modPowBigInt(7n, 2n, -5n)).toThrow(RangeError);
   });
 });
 
