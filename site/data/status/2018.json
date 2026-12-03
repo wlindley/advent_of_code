@@ -459,6 +459,44 @@
       ],
       "startedAt": "2026-12-03T04:39:35Z",
       "verifiedAt": "2026-12-03T04:41:14Z"
+    },
+    {
+      "year": 2018,
+      "day": 13,
+      "part": 1,
+      "title": "Mine Cart Madness",
+      "puzzleUrl": "https://adventofcode.com/2018/day/13",
+      "status": "solved",
+      "summary": "Simulate mine carts moving in reading order along curved and intersecting rails and return the X,Y coordinates of the very first collision.",
+      "algorithmSummary": "Whitespace-preserving TrackMap parser + reading-order per-tick simulation with O(1) cell-occupancy collision Map and polymorphic CartPolicy (FIRST_CRASH_POLICY for Part 1, pre-built mid-tick removal LAST_SURVIVOR_POLICY for zero-churn Part 2) in 2018/day13/shared/ (2.94 ms -> 16,45): HiDPI Canvas 2D MineTrackCanvas reusing shared/viz/canvasTokens + MineCartVisualizer playback, verified across official Part 1 (7,3) & Part 2 (6,4) examples, mid-tick crash skipping, and total-annihilation guards.",
+      "complexity": "O(T * C log C) over T ticks and C active carts",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.94,
+      "attemptsCount": 1,
+      "learnings": [
+        "Preserving leading whitespace during grid parsing and tracking cart occupancy in a flat Map<cellIndex, cartId> enables instant mid-tick collision removal while completing the active tick before declaring the final survivor."
+      ],
+      "startedAt": "2026-12-03T04:42:40Z",
+      "verifiedAt": "2026-12-03T04:49:32Z"
+    },
+    {
+      "year": 2018,
+      "day": 13,
+      "part": 2,
+      "title": "Mine Cart Madness",
+      "puzzleUrl": "https://adventofcode.com/2018/day/13#part2",
+      "status": "solved",
+      "summary": "Instantly remove colliding pairs of mine carts as soon as each crash occurs and return the X,Y location of the last surviving cart at the end of its tick.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day13/shared/ binding LAST_SURVIVOR_POLICY into MineCartSolver and MineCartVisualizer (19.23 ms -> 21,91): zero edits to shared/ or part1/, skips carts already removed earlier in the same tick and checks for a lone survivor only after the tick finishes.",
+      "complexity": "O(T * C log C) over T ticks and C active carts",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 19.23,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building LAST_SURVIVOR_POLICY and multi-crash canvas markers in 2018/day13/shared/ completed Part 2 directly on main in 19.23 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T04:49:32Z",
+      "verifiedAt": "2026-12-03T04:51:21Z"
     }
   ]
 }
