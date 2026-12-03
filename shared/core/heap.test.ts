@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MinHeap } from './heap';
+import { MinHeap, selectTopK } from './heap';
 
 function compareNumbers(a: number, b: number): number {
   return a - b;
@@ -91,5 +91,16 @@ describe('MinHeap', () => {
       expect(heap.pop()).toBe(oracle.shift());
     }
     expect(heap.isEmpty).toBe(true);
+  });
+
+  it('selects top-k elements best-first with selectTopK and rejects invalid k', () => {
+    expect(selectTopK([], 3, compareNumbers)).toEqual([]);
+    expect(selectTopK([5, 1], 4, compareNumbers)).toEqual([1, 5]);
+    const top3 = selectTopK([9, 1, 7, 3, 5, 2, 8], 3, compareDescending);
+    expect(top3).toEqual([9, 8, 7]);
+    expect(Object.isFrozen(top3)).toBe(true);
+    expect(selectTopK([9, 1, 7, 3, 5, 2, 8], 3, compareNumbers)).toEqual([1, 2, 3]);
+    expect(() => selectTopK([1, 2], 0, compareNumbers)).toThrow(RangeError);
+    expect(() => selectTopK([1, 2], 1.5, compareNumbers)).toThrow(RangeError);
   });
 });
