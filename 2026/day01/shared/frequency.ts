@@ -1,4 +1,4 @@
-import { selectTopK } from '../../../shared/core';
+import { countFrequencies, selectTopK } from '../../../shared/core';
 
 export { selectTopK };
 
@@ -30,13 +30,8 @@ export function compareLeastCommon(a: IdFrequency, b: IdFrequency): number {
 
 /** Tallies BigInt occurrences using a prototype-safe Map and returns frozen entries. */
 export function tallyIdFrequencies(ids: Iterable<bigint>): readonly IdFrequency[] {
-  const counts = new Map<bigint, number>();
-  for (const id of ids) {
-    const prev = counts.get(id);
-    counts.set(id, prev === undefined ? 1 : prev + 1);
-  }
   const entries: IdFrequency[] = [];
-  for (const [id, count] of counts) {
+  for (const [id, count] of countFrequencies(ids)) {
     entries.push(Object.freeze({ id, count }));
   }
   return Object.freeze(entries);
