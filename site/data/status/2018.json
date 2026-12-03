@@ -155,6 +155,44 @@
       ],
       "startedAt": "2026-12-03T03:27:28Z",
       "verifiedAt": "2026-12-03T03:29:26Z"
+    },
+    {
+      "year": 2018,
+      "day": 5,
+      "part": 1,
+      "title": "Alchemical Reduction",
+      "puzzleUrl": "https://adventofcode.com/2018/day/5",
+      "status": "solved",
+      "summary": "Fully react a 50,000-unit ASCII polymer chain by repeatedly destroying adjacent same-type opposite-polarity pairs and count the remaining units.",
+      "algorithmSummary": "O(N) Uint8Array stack reduction using branch-free XOR-32 polarity matching ((top ^ byte) === 32) paired with polymorphic PolymerPolicy (REACT_POLYMER_POLICY for Part 1, pre-built confluence-optimized OPTIMIZE_POLYMER_POLICY for zero-churn Part 2) in 2018/day05/shared/ (2.12 ms across 50,000 units -> 11,946): immutable PolymerChain encapsulating a defensive Uint8Array, light-mode PolymerChartSvg + PolymerVisualizer playback, differentially verified across all official Part 1 & Part 2 examples and 15 seeded random polymers against a naive iterative-splice oracle.",
+      "complexity": "O(N) Part 1 / O(N + 26 * R) Part 2 time, O(N) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.12,
+      "attemptsCount": 1,
+      "learnings": [
+        "Because stripping one unit type commutes with adjacent opposite-polarity annihilations (Church-Rosser confluence), pre-reacting the 50,000-unit polymer once before running the 26 unit-removal trials cuts Part 2 work by ~4x."
+      ],
+      "startedAt": "2026-12-03T03:29:26Z",
+      "verifiedAt": "2026-12-03T03:34:46Z"
+    },
+    {
+      "year": 2018,
+      "day": 5,
+      "part": 2,
+      "title": "Alchemical Reduction",
+      "puzzleUrl": "https://adventofcode.com/2018/day/5#part2",
+      "status": "solved",
+      "summary": "Find which single unit type (both polarities) to strip from the polymer before fully reacting it to yield the shortest possible resulting polymer length.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day05/shared/ binding OPTIMIZE_POLYMER_POLICY into PolymerSolver and PolymerVisualizer (3.48 ms -> 4,240): zero edits to shared/ or part1/, tests all 26 unit-type removals over the pre-reacted chain with a 26-bar light-mode comparison chart highlighting the optimal unit in gold.",
+      "complexity": "O(N + 26 * R) time and O(N) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 3.48,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building OPTIMIZE_POLYMER_POLICY and the 26-bar chart mode in 2018/day05/shared/ completed Part 2 directly on main in 3.48 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T03:34:46Z",
+      "verifiedAt": "2026-12-03T03:36:45Z"
     }
   ]
 }
