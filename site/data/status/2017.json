@@ -153,6 +153,44 @@
       ],
       "startedAt": "2026-12-03T08:18:18Z",
       "verifiedAt": "2026-12-03T08:20:38Z"
+    },
+    {
+      "year": 2017,
+      "day": 5,
+      "part": 1,
+      "title": "A Maze of Twisty Trampolines, All Alike",
+      "puzzleUrl": "https://adventofcode.com/2017/day/5",
+      "status": "solved",
+      "summary": "Count how many relative jumps are executed before leaving the instruction tape when every visited offset increments by 1.",
+      "algorithmSummary": "Monomorphic in-place Int32Array jump-loop engine paired with polymorphic TrampolinePolicy (INCREMENT_ALWAYS_POLICY / pre-built STRANGER_OFFSET_POLICY) and cursor-sampled 2-pass tracing in 2017/day05/shared/ (1.62 ms -> 372,671): HiDPI Canvas 2D TrampolineCanvas reusing shared/viz/canvasTokens + TrampolineVisualizer playback.",
+      "complexity": "O(S) time for S executed jumps and O(N) tape space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.62,
+      "attemptsCount": 1,
+      "learnings": [
+        "Keeping the Int32Array jump loop monomorphic (dispatching policy outside the loop and advancing a single sorted trace target cursor) executes 25.6 million Part 2 jumps in 83 ms on the main thread."
+      ],
+      "startedAt": "2026-12-03T08:21:57Z",
+      "verifiedAt": "2026-12-03T08:29:14Z"
+    },
+    {
+      "year": 2017,
+      "day": 5,
+      "part": 2,
+      "title": "A Maze of Twisty Trampolines, All Alike",
+      "puzzleUrl": "https://adventofcode.com/2017/day/5#part2",
+      "status": "solved",
+      "summary": "Count how many relative jumps are executed before leaving the instruction tape when offsets >= 3 decrement by 1 and smaller offsets increment by 1.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day05/shared/ binding STRANGER_OFFSET_POLICY into TrampolineMazeSolver and TrampolineVisualizer (83.08 ms -> 25,608,480): zero edits to shared/ or part1/.",
+      "complexity": "O(S) time (~25.6M jumps in 83 ms) and O(N) tape space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 83.08,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building STRANGER_OFFSET_POLICY in 2017/day05/shared/ completed Part 2 directly on main in 83.08 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T08:29:14Z",
+      "verifiedAt": "2026-12-03T08:31:51Z"
     }
   ]
 }
