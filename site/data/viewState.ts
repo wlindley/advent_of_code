@@ -1,4 +1,4 @@
-export type DashboardTab = 'overview' | 'metrics';
+export type DashboardTab = 'overview' | 'overall' | 'metrics';
 export type MetricsScope = 'overall' | number;
 
 export interface StorageLike {
@@ -51,7 +51,8 @@ export function resolveMetricsScope(
 }
 
 function parseDashboardTab(raw: unknown): DashboardTab {
-  return raw === 'metrics' ? 'metrics' : 'overview';
+  if (raw === 'metrics' || raw === 'overall') return raw;
+  return 'overview';
 }
 
 function parseYearNumber(raw: unknown): number | null {

@@ -108,5 +108,7 @@ describe('viewState helpers and ViewStateStore', () => {
 
     const nullStore = new ViewStateStore(null, null);
     expect(nullStore.saveSelection({ dashboardTab: 'metrics' }).selectedYear).toBeNull();
+    expect(store.saveSelection({ dashboardTab: 'overall' }).dashboardTab).toBe('overall');
+    expect(new ViewStateStore(session, null).load().dashboardTab).toBe('overall');
   });
 });

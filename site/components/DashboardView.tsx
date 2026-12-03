@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { formatDayFolder, formatPartKey, type PuzzlePart } from '../../shared/core';
 import {
   computeQualityGrade,
@@ -16,7 +15,6 @@ import {
   formatDuration,
   type StatusDocument,
   type YearProgress,
-  type YearStatus,
 } from '../data/status';
 import type { TokenUsageReport } from '../data/tokenUsage';
 import type { DashboardTab, MetricsScope } from '../data/viewState';
@@ -94,43 +92,6 @@ function YearSummaryStats({ progress }: { readonly progress: YearProgress }) {
         <span className="metric-sub">personal puzzle input</span>
       </div>
     </div>
-  );
-}
-
-function YearTabButton({
-  entry,
-  selected,
-  onSelect,
-}: {
-  readonly entry: YearStatus;
-  readonly selected: boolean;
-  readonly onSelect: () => void;
-}) {
-  const btnRef = useRef<HTMLButtonElement | null>(null);
-  const prog = computeYearProgress(entry);
-  const isComplete = prog.solvedParts === prog.totalParts;
-  const icon = isComplete ? '★' : prog.solvedParts > 0 || prog.inProgressParts > 0 ? '◐' : '○';
-
-  useEffect(() => {
-    if (selected) {
-      btnRef.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }
-  }, [selected]);
-
-  return (
-    <button
-      ref={btnRef}
-      id={`tab-year-${entry.year}`}
-      type="button"
-      role="tab"
-      aria-selected={selected}
-      tabIndex={selected ? 0 : -1}
-      className="tab-btn"
-      onClick={onSelect}
-    >
-      {entry.year} {icon} {prog.solvedParts}/{prog.totalParts}
-      {isComplete ? ` · ${formatDuration(prog.totalSolveSeconds)}` : ''}
-    </button>
   );
 }
 
@@ -230,11 +191,33 @@ export function DashboardView({
       <OverallProgressCard
         statusDoc={statusDoc}
         selectedYear={yearData.year}
+        highlightSelectedYear={activeTab === 'overview'}
         onSelectYear={(year) => {
           onSelectYear(year);
           onSelectTab('overview');
         }}
       />
+
+      {activeParts.length > 0 && (
+        <section className="card">
+          <span className="eyebrow">Currently In Flight</span>
+          {activeParts.map((part) => (
+            <div key={formatPartKey(part.year, part.day, part.part)} className="meta-row">
+              <span className={`badge status-${part.status}`}>{STATUS_LABELS[part.status]}</span>
+              <a href={`#/${formatPartKey(part.year, part.day, part.part)}`}>
+                {part.year} Day {part.day} Part {part.part}: {part.title}
+              </a>
+              <span className="muted">
+                {part.status === 'in_progress'
+                  ? `${part.phase} — ${part.inFlightWork}`
+                  : part.status === 'blocked'
+                    ? part.reason
+                    : ''}
+              </span>
+            </div>
+          ))}
+        </section>
+      )}
 
       <div
         className="tablist dashboard-tabs"
@@ -251,7 +234,18 @@ export function DashboardView({
           className="tab-btn"
           onClick={() => onSelectTab('overview')}
         >
-          Overview
+          {yearData.year} Puzzles
+        </button>
+        <button
+          id="tab-dashboard-overall"
+          type="button"
+          role="tab"
+          aria-selected={activeTab === 'overall'}
+          tabIndex={activeTab === 'overall' ? 0 : -1}
+          className="tab-btn"
+          onClick={() => onSelectTab('overall')}
+        >
+          Overall Quality &amp; Cost
         </button>
         <button
           id="tab-dashboard-metrics"
@@ -266,7 +260,7 @@ export function DashboardView({
         </button>
       </div>
 
-      {activeTab === 'metrics' ? (
+      {activeTab === 'metrics' && (
         <div role="tabpanel" aria-labelledby="tab-dashboard-metrics">
           <MetricsChartsView
             statusDoc={statusDoc}
@@ -276,8 +270,10 @@ export function DashboardView({
             onSelectScope={onSelectMetricsScope}
           />
         </div>
-      ) : (
-        <div role="tabpanel" aria-labelledby="tab-dashboard-overview">
+      )}
+
+      {activeTab === 'overall' && (
+        <div role="tabpanel" aria-labelledby="tab-dashboard-overall">
           <section className="card stack">
             <span className="eyebrow">Overall · Shared &amp; Cross-Year</span>
             {qualityReport && (
@@ -291,100 +287,65 @@ export function DashboardView({
             {tokenUsage && <TokenBudgetCard report={tokenUsage} solvedStars={totalSolvedStars} />}
             <MetricsGuide />
           </section>
+        </div>
+      )}
 
-          {activeParts.length > 0 && (
-            <section className="card">
-              <span className="eyebrow">Currently In Flight Across Years</span>
-              {activeParts.map((part) => (
-                <div key={formatPartKey(part.year, part.day, part.part)} className="meta-row">
-                  <span className={`badge status-${part.status}`}>{STATUS_LABELS[part.status]}</span>
-                  <a href={`#/${formatPartKey(part.year, part.day, part.part)}`}>
-                    {part.year} Day {part.day} Part {part.part}: {part.title}
-                  </a>
-                  <span className="muted">
-                    {part.status === 'in_progress'
-                      ? `${part.phase} — ${part.inFlightWork}`
-                      : part.status === 'blocked'
-                        ? part.reason
-                        : ''}
-                  </span>
-                </div>
-              ))}
-            </section>
-          )}
+      {activeTab === 'overview' && (
+        <div role="tabpanel" aria-labelledby="tab-dashboard-overview">
+          <section className="card stack">
+            <div className="quality-header">
+              <div>
+                <span className="eyebrow">{yearData.year} Year Summary</span>
+                <h2 className="year-heading">
+                  Advent of Code {yearData.year} · {isYearComplete ? 'Completed ★' : 'In Progress'}
+                </h2>
+              </div>
+              <span className="badge nowrap">
+                {isYearComplete ? 'Total solve time' : 'Active solve time'}:{' '}
+                {formatDuration(progress.totalSolveSeconds)}
+              </span>
+            </div>
 
-          <div
-            className="tablist year-tabs"
-            role="tablist"
-            aria-label="Advent of Code years"
-            onKeyDown={moveTabFocus}
-          >
-            {statusDoc.years.map((entry) => (
-              <YearTabButton
-                key={entry.year}
-                entry={entry}
-                selected={entry.year === yearData.year}
-                onSelect={() => onSelectYear(entry.year)}
+            <div className="progress-row">
+              <strong className="gold">
+                ★ {progress.solvedParts} / {progress.totalParts}
+              </strong>
+              <progress max={progress.totalParts} value={progress.solvedParts}>
+                {progress.completionPercent}%
+              </progress>
+              <span className="nowrap">{progress.completionPercent}%</span>
+            </div>
+
+            <p className="muted">
+              In progress: {progress.inProgressParts} · Blocked: {progress.blockedParts} · Pending:{' '}
+              {progress.pendingParts} · Updated {statusDoc.updatedAt}
+            </p>
+
+            <YearSummaryStats progress={progress} />
+
+            {yearQuality && qualityReport && (
+              <div className="section-divider">
+                <QualityPanel
+                  title={`${yearData.year} Code Quality`}
+                  subtitle="Year puzzle modules"
+                  scope={yearQuality}
+                  files={filterFilesForScope(qualityReport.files, String(yearData.year))}
+                />
+              </div>
+            )}
+          </section>
+
+          <section className="grid-days" aria-label={`Advent of Code ${yearData.year} calendar`}>
+            {days.map((day) => (
+              <DayCard
+                key={day}
+                year={yearData.year}
+                day={day}
+                statusDoc={statusDoc}
+                qualityReport={qualityReport}
               />
             ))}
-          </div>
-
-          <div role="tabpanel" aria-labelledby={`tab-year-${yearData.year}`}>
-            <section className="card stack">
-              <div className="quality-header">
-                <div>
-                  <span className="eyebrow">{yearData.year} Year Summary</span>
-                  <h2 className="year-heading">
-                    Advent of Code {yearData.year} · {isYearComplete ? 'Completed ★' : 'In Progress'}
-                  </h2>
-                </div>
-                <span className="badge nowrap">
-                  {isYearComplete ? 'Total solve time' : 'Active solve time'}:{' '}
-                  {formatDuration(progress.totalSolveSeconds)}
-                </span>
-              </div>
-
-              <div className="progress-row">
-                <strong className="gold">
-                  ★ {progress.solvedParts} / {progress.totalParts}
-                </strong>
-                <progress max={progress.totalParts} value={progress.solvedParts}>
-                  {progress.completionPercent}%
-                </progress>
-                <span className="nowrap">{progress.completionPercent}%</span>
-              </div>
-
-              <p className="muted">
-                In progress: {progress.inProgressParts} · Blocked: {progress.blockedParts} · Pending:{' '}
-                {progress.pendingParts} · Updated {statusDoc.updatedAt}
-              </p>
-
-              <YearSummaryStats progress={progress} />
-
-              {yearQuality && qualityReport && (
-                <div className="section-divider">
-                  <QualityPanel
-                    title={`${yearData.year} Code Quality`}
-                    subtitle="Year puzzle modules"
-                    scope={yearQuality}
-                    files={filterFilesForScope(qualityReport.files, String(yearData.year))}
-                  />
-                </div>
-              )}
-            </section>
-
-            <section className="grid-days" aria-label={`Advent of Code ${yearData.year} calendar`}>
-              {days.map((day) => (
-                <DayCard
-                  key={day}
-                  year={yearData.year}
-                  day={day}
-                  statusDoc={statusDoc}
-                  qualityReport={qualityReport}
-                />
-              ))}
-            </section>
-          </div>
+          </section>
         </div>
       )}
     </>

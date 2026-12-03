@@ -8,6 +8,7 @@ import { formatDuration, type StatusDocument } from '../data/status';
 export interface OverallProgressCardProps {
   readonly statusDoc: StatusDocument;
   readonly selectedYear: number;
+  readonly highlightSelectedYear?: boolean;
   readonly onSelectYear: (year: number) => void;
 }
 
@@ -27,12 +28,15 @@ function YearRollupChip({
   readonly onSelect: () => void;
 }) {
   const icon = STATE_ICONS[entry.state];
+  const durationSuffix =
+    entry.state === 'completed' ? ` · ${formatDuration(entry.totalSolveSeconds)}` : '';
   return (
     <button
       type="button"
       className={`year-rollup-chip state-${entry.state}${selected ? ' active' : ''}`}
+      aria-pressed={selected}
       onClick={onSelect}
-      title={`View ${entry.year}: ${entry.solvedParts}/${entry.totalParts} stars (${entry.completionPercent}%)`}
+      title={`View ${entry.year}: ${entry.solvedParts}/${entry.totalParts} stars (${entry.completionPercent}%)${durationSuffix}`}
     >
       <span className="year-rollup-top">
         <strong className="nowrap">{entry.year}</strong>
@@ -51,6 +55,7 @@ function YearRollupChip({
 export function OverallProgressCard({
   statusDoc,
   selectedYear,
+  highlightSelectedYear = true,
   onSelectYear,
 }: OverallProgressCardProps) {
   const overall = computeOverallProgress(statusDoc);
@@ -115,12 +120,12 @@ export function OverallProgressCard({
         </div>
       </div>
 
-      <div className="year-rollup-grid" role="group" aria-label="Per-year progress rollup">
+      <div className="year-rollup-grid" role="group" aria-label="Select Advent of Code year">
         {overall.years.map((entry) => (
           <YearRollupChip
             key={entry.year}
             entry={entry}
-            selected={entry.year === selectedYear}
+            selected={highlightSelectedYear && entry.year === selectedYear}
             onSelect={() => onSelectYear(entry.year)}
           />
         ))}

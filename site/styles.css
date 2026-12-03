@@ -62,7 +62,7 @@ code, pre, textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospac
 .year-rollup-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 0.45rem; }
 .year-rollup-chip { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.4rem 0.5rem; border-radius: 7px; border: 1px solid var(--border); background: var(--bg); color: var(--text); text-align: left; font-size: 0.78rem; transition: border-color 0.15s ease; }
 .year-rollup-chip:hover { border-color: var(--accent); }
-.year-rollup-chip.active { border-color: var(--accent); background: var(--surface); }
+.year-rollup-chip.active { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 1px var(--accent); }
 .year-rollup-top { display: flex; justify-content: space-between; align-items: center; gap: 0.25rem; }
 .year-rollup-count { font-size: 0.73rem; color: var(--muted); }
 .year-rollup-bar { display: block; width: 100%; height: 4px; border-radius: 999px; background: var(--border); overflow: hidden; }
@@ -73,7 +73,6 @@ code, pre, textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospac
 .year-rollup-chip.state-pending .year-rollup-top span { color: var(--muted); }
 .tablist { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 0.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; scrollbar-width: thin; }
 .dashboard-tabs { margin-bottom: 1.1rem; }
-.year-tabs { margin-bottom: 0.9rem; }
 .tab-btn { flex: none; position: relative; min-block-size: 36px; padding: 0.45rem 0.9rem; border: none; border-radius: 6px 6px 0 0; background: transparent; color: var(--muted); font-weight: 600; white-space: nowrap; }
 .tab-btn:hover { color: var(--text); }
 .tab-btn[aria-selected="true"] { color: var(--accent); }
