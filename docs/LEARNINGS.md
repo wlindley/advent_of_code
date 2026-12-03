@@ -10,7 +10,8 @@ Check here before writing day-local helpers. During parallel year worktrees, tre
 
 ### `shared/core/` (Pure TS, Node + Browser + Worker safe)
 - **`solver.ts` & `finale.ts`**: `PuzzleSolver`, `executeSolver`, `formatDayFolder`, `formatPartKey`, `Clock`, `systemClock`; `createFinaleSolver`, `buildStarCanopy`, `traceFinale`, `parsePriorStars`, `verifyFinaleStar`.
-- **`math.ts` & `crt.ts`**: `euclideanMod` (safe-int, `-0`-free), `bigintLog2` (top-53-bit exact log2 past `2^1024`), `bigintIsqrt` (exact floor `√n`), `extGcdBigInt`, `solveCongruences` (generalized `BigInt` CRT).
+- **`math.ts` & `crt.ts`**: `euclideanMod` (safe-int, `-0`-free), `bigintLog2` (top-53-bit exact log2 past `2^1024`), `bigintIsqrt` (exact floor `√n`), `formatCompactBigInt` (K/M/B/T/Q + scientific notation past `10^18`), `extGcdBigInt`, `modPositiveBigInt`, `modInverseBigInt`, `solveCongruences` (generalized `BigInt` CRT).
+- **`bitmapFont.ts`**: canonical 30-bit 5×6 AoC uppercase bitmap font (`GLYPH_WIDTH`, `GLYPH_HEIGHT`, `GLYPH_BIT_COUNT`, `MAX_GLYPH_MASK`, `GlyphTemplate`, `CANONICAL_GLYPHS`, `CANONICAL_GLYPH_LOOKUP`, `packGlyphMask`, `formatGlyphMask`, `buildGlyphLookup`, `decodeGlyphMask`, `decodeCanonicalGlyph`, `extractGlyphMask`, `tryDecodeBitmapGrid` with `minX` / `minX - 1` origin fallback).
 - **`rational.ts`**: immutable `BigInt` `Rational`, `gcdBigInt`, `lcmBigInt`, `floorDiv`, `ceilDiv`.
 - **`linear.ts`**: `RationalLinearSystem` (incremental exact Gauss-Jordan RREF solver over arbitrary-precision `Rational`s).
 - **`interval.ts`**: immutable `BigInt` `ClosedInterval` and `IntervalUnion` (`contains`, `findContaining`, `totalLength`). *Trap*: `IntervalUnion` coalesces integer-adjacent ranges (`[2,3] ∪ [4,5]`), so use `ClosedInterval` directly for pairwise overlap/containment checks.
@@ -20,6 +21,9 @@ Check here before writing day-local helpers. During parallel year worktrees, tre
 - **`dag.ts`**: immutable `DirectedGraph<T>` (`relevantSubgraph`, iterative Kahn `topologicalOrder`, `BigInt` `countPaths` with R-scoped cycle detection).
 - **`gf2.ts`**: arbitrary-width `BigInt` `Gf2LinearSystem` (Gauss-Jordan RREF, nullspace basis, Gray-code `minWeightSolution`) and `bitCount`.
 - **`trace.ts`**: `validateMaxSteps`, `sampleTraceIndices` (endpoint-preserving uniform sampling).
+
+### `2019/shared/intcode/` (Year-scoped Intcode VM)
+- **`io.ts`**, **`machine.ts`**, **`memory.ts`**, **`sparseMemory.ts`**, **`modes.ts`**, **`opcodes.ts`**, **`program.ts`**: `IntcodeMachine`, `IntcodeProgram`, `SparseIntcodeMemory`, `IoChannel`, `BufferedIoChannel`, and `CursorIoChannel` (`O(1)` input + output drain cursors, `pendingOutputCount`, `takeOutput`, `drainOutputs`, `pushAscii`).
 
 ### `shared/viz/` (React UI primitives)
 - **`InputRunner`**, **`PlaybackControls`**, **`usePlayback`**, **`PuzzlePartManifest`**, **`VisualizerProps`**, **`FinaleCanopyVisualizer.tsx`** (pairs with `createFinaleSolver` so all Day 25 Part 2 finales in `2021`–`2015` are ~6-line domain + ~8-line viz wrappers).
