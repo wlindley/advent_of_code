@@ -77,6 +77,44 @@
       ],
       "startedAt": "2026-12-03T12:41:08Z",
       "verifiedAt": "2026-12-03T12:43:55Z"
+    },
+    {
+      "year": 2016,
+      "day": 3,
+      "part": 1,
+      "title": "Squares With Three Sides",
+      "puzzleUrl": "https://adventofcode.com/2016/day/3",
+      "status": "solved",
+      "summary": "Count how many rows of three positive side lengths can form a valid non-degenerate triangle under the strict triangle inequality.",
+      "algorithmSummary": "Polymorphic TriangleGroupingPolicy (ROW_GROUPING_POLICY / pre-built COLUMN_GROUPING_POLICY) paired with TrianglesSolver in 2016/day03/shared/ (2.13 ms -> 1032): light-mode TriangleGeometryView + TriangleVisualizer playback.",
+      "complexity": "O(N) time and O(N) parsed storage for N input rows",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.13,
+      "attemptsCount": 1,
+      "learnings": [
+        "Separating row parsing from polymorphic TriangleGroupingPolicy (ROW_GROUPING_POLICY vs COLUMN_GROUPING_POLICY) kept triangle-inequality validation and geometry rendering unified with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-03T12:44:30Z",
+      "verifiedAt": "2026-12-03T12:50:26Z"
+    },
+    {
+      "year": 2016,
+      "day": 3,
+      "part": 2,
+      "title": "Squares With Three Sides",
+      "puzzleUrl": "https://adventofcode.com/2016/day/3#part2",
+      "status": "solved",
+      "summary": "Count valid non-degenerate triangles when specifications are read vertically in 3-row blocks within each column.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day03/shared/ binding COLUMN_GROUPING_POLICY into TrianglesSolver and TriangleVisualizer (1.94 ms -> 1838): zero edits to shared/ or part1/.",
+      "complexity": "O(N) time and O(N) parsed storage for N input rows",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.94,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building COLUMN_GROUPING_POLICY in 2016/day03/shared/ completed Part 2 directly on main in 1.94 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T12:50:26Z",
+      "verifiedAt": "2026-12-03T12:52:55Z"
     }
   ]
 }
