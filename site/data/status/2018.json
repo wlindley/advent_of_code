@@ -421,6 +421,44 @@
       ],
       "startedAt": "2026-12-03T04:27:54Z",
       "verifiedAt": "2026-12-03T04:29:32Z"
+    },
+    {
+      "year": 2018,
+      "day": 12,
+      "part": 1,
+      "title": "Subterranean Sustainability",
+      "puzzleUrl": "https://adventofcode.com/2018/day/12",
+      "status": "solved",
+      "summary": "Simulate 20 generations of a 1D 5-pot cellular automaton over infinitely extending numbered pots and sum the indices of all pots containing plants.",
+      "algorithmSummary": "32-bit packed 5-pot rule bitmask (counting active rules via shared/core popcount32) with sliding-window evolution, canonical trimmed PotGeneration (bigint origin & dynamic potSum), and polymorphic SustainabilityPolicy (TWENTY_GENERATIONS_POLICY for Part 1, pre-built FIFTY_BILLION_GENERATIONS_POLICY with general period-P glider/translation cycle extrapolation for zero-churn Part 2) in 2018/day12/shared/ (0.57 ms -> 4,386): light-mode GardenSpaceTimeSvg + GardenVisualizer playback, verified across the official example (325 / 999,999,999,374), extinction, and period-2 shifted oscillators against brute force.",
+      "complexity": "O(G * W) Part 1 / O(C * W) until cycle lock + O(1) Part 2 extrapolation",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.57,
+      "attemptsCount": 1,
+      "learnings": [
+        "Keying cycle detection by the trimmed canonical plant pattern (ignoring absolute origin) captures both period-1 steady gliders and higher-period translating oscillators in O(1) bigint arithmetic."
+      ],
+      "startedAt": "2026-12-03T04:32:51Z",
+      "verifiedAt": "2026-12-03T04:39:35Z"
+    },
+    {
+      "year": 2018,
+      "day": 12,
+      "part": 2,
+      "title": "Subterranean Sustainability",
+      "puzzleUrl": "https://adventofcode.com/2018/day/12#part2",
+      "status": "solved",
+      "summary": "Compute the sum of plant-bearing pot indices after fifty billion (50,000,000,000) generations.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day12/shared/ binding FIFTY_BILLION_GENERATIONS_POLICY into SubterraneanSolver and GardenVisualizer (1.32 ms -> 5,450,000,001,166): zero edits to shared/ or part1/, detects canonical glider lock and projects origin to generation 50,000,000,000 via exact bigint arithmetic.",
+      "complexity": "O(C * W) until cycle lock + O(1) bigint extrapolation",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.32,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building FIFTY_BILLION_GENERATIONS_POLICY and cycle-jump banners in 2018/day12/shared/ completed Part 2 directly on main in 1.32 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T04:39:35Z",
+      "verifiedAt": "2026-12-03T04:41:14Z"
     }
   ]
 }
