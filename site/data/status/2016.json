@@ -230,6 +230,44 @@
       ],
       "startedAt": "2026-12-03T13:34:54Z",
       "verifiedAt": "2026-12-03T13:37:24Z"
+    },
+    {
+      "year": 2016,
+      "day": 7,
+      "part": 1,
+      "title": "Internet Protocol Version 7",
+      "puzzleUrl": "https://adventofcode.com/2016/day/7",
+      "status": "solved",
+      "summary": "Count IPv7 addresses supporting Transport-Layer Snooping (TLS) by requiring at least one ABBA outside brackets and none inside hypernet brackets.",
+      "algorithmSummary": "Non-nested supernet/hypernet parser paired with polymorphic Ipv7ProtocolPolicy (TLS_PROTOCOL_POLICY / pre-built SSL_PROTOCOL_POLICY) in 2016/day07/shared/ (9.15 ms -> 110): Ipv7SegmentsView + Ipv7InspectorVisualizer playback.",
+      "complexity": "O(N * L) time across N addresses of length L; O(N * L) parsed segment storage",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 9.15,
+      "attemptsCount": 1,
+      "learnings": [
+        "Modeling supernet and hypernet spans explicitly during parsing let both ABBA (TLS) and overlapping ABA/BAB (SSL) share one polymorphic Ipv7Solver and segment-highlighting visualizer with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-03T13:39:34Z",
+      "verifiedAt": "2026-12-03T13:44:32Z"
+    },
+    {
+      "year": 2016,
+      "day": 7,
+      "part": 2,
+      "title": "Internet Protocol Version 7",
+      "puzzleUrl": "https://adventofcode.com/2016/day/7#part2",
+      "status": "solved",
+      "summary": "Count IPv7 addresses supporting Super-Secret Listening (SSL) by matching any supernet ABA pattern with its reversed BAB inside a hypernet sequence.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day07/shared/ binding SSL_PROTOCOL_POLICY into Ipv7Solver and Ipv7InspectorVisualizer (9.82 ms -> 242): zero edits to shared/ or part1/.",
+      "complexity": "O(N * L) time across N addresses of length L; O(N * L) parsed segment storage",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 9.82,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building SSL_PROTOCOL_POLICY (handling overlapping ABA windows like zazbz) completed Part 2 directly on main in 9.82 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T13:44:32Z",
+      "verifiedAt": "2026-12-03T13:47:00Z"
     }
   ]
 }
