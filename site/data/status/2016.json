@@ -1,5 +1,44 @@
 {
   "year": 2016,
   "totalDays": 25,
-  "parts": []
+  "parts": [
+    {
+      "year": 2016,
+      "day": 1,
+      "part": 1,
+      "title": "No Time for a Taxicab",
+      "puzzleUrl": "https://adventofcode.com/2016/day/1",
+      "status": "solved",
+      "summary": "Follow turn-and-walk block instructions starting North from the origin and compute the Manhattan distance to the final intersection.",
+      "algorithmSummary": "Immutable L/R walk parser paired with polymorphic TaxicabPolicy (FINAL_DESTINATION_POLICY / pre-built FIRST_REVISIT_POLICY) in 2016/day01/shared/ (0.30 ms -> 279): HiDPI Canvas 2D StreetGridCanvas reusing shared/viz/canvasTokens + TaxicabVisualizer playback.",
+      "complexity": "O(N) Part 1 / O(B) Part 2 time and space for N instructions and B walked blocks",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.3,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building unit-step revisit detection behind TaxicabPolicy (seeding the origin (0, 0) in the visited Set before stepping) completed Part 2 directly on main with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T12:23:23Z",
+      "verifiedAt": "2026-12-03T12:29:16Z"
+    },
+    {
+      "year": 2016,
+      "day": 1,
+      "part": 2,
+      "title": "No Time for a Taxicab",
+      "puzzleUrl": "https://adventofcode.com/2016/day/1#part2",
+      "status": "solved",
+      "summary": "Step block by block along the street-grid instructions and report the Manhattan distance to the first intersection visited twice.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day01/shared/ binding FIRST_REVISIT_POLICY into TaxicabSolver and TaxicabVisualizer (0.48 ms -> 163): zero edits to shared/ or part1/.",
+      "complexity": "O(B) time and space for B total blocks walked until the first revisit",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.48,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building FIRST_REVISIT_POLICY and revisit crosshair rendering in 2016/day01/shared/ completed Part 2 directly on main in 0.48 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T12:29:16Z",
+      "verifiedAt": "2026-12-03T12:31:08Z"
+    }
+  ]
 }
