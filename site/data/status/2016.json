@@ -192,6 +192,44 @@
       ],
       "startedAt": "2026-12-03T13:22:37Z",
       "verifiedAt": "2026-12-03T13:25:35Z"
+    },
+    {
+      "year": 2016,
+      "day": 6,
+      "part": 1,
+      "title": "Signals and Noise",
+      "puzzleUrl": "https://adventofcode.com/2016/day/6",
+      "status": "solved",
+      "summary": "Recover the error-corrected message by selecting the most frequent lowercase letter in each column across repeated noisy transmissions.",
+      "algorithmSummary": "Reused shared/core countFrequencies + polymorphic ColumnSelectionPolicy (MOST_COMMON_POLICY / pre-built LEAST_COMMON_POLICY) in 2016/day06/shared/ (1.40 ms -> ikerpcty): ColumnHistogramView + SignalVisualizer playback.",
+      "complexity": "O(R * C + C * K log K) time where R = rows, C = columns, K <= 26 distinct letters per column; O(R * C) input storage",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.4,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing shared/core countFrequencies behind polymorphic MOST_COMMON_POLICY / LEAST_COMMON_POLICY unified column frequency decoding and histogram playback with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-03T13:27:52Z",
+      "verifiedAt": "2026-12-03T13:34:54Z"
+    },
+    {
+      "year": 2016,
+      "day": 6,
+      "part": 2,
+      "title": "Signals and Noise",
+      "puzzleUrl": "https://adventofcode.com/2016/day/6#part2",
+      "status": "solved",
+      "summary": "Recover the original message under the modified repetition code by selecting the least frequent lowercase letter in each column.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day06/shared/ binding LEAST_COMMON_POLICY into RepetitionCodeSolver and SignalVisualizer (0.83 ms -> uwpfaqrq): zero edits to shared/ or part1/.",
+      "complexity": "O(R * C + C * K log K) time where R = rows, C = columns, K <= 26 distinct letters per column; O(R * C) input storage",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.83,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building LEAST_COMMON_POLICY in 2016/day06/shared/ completed Part 2 directly on main in 0.83 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T13:34:54Z",
+      "verifiedAt": "2026-12-03T13:37:24Z"
     }
   ]
 }
