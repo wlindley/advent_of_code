@@ -535,6 +535,45 @@
       ],
       "startedAt": "2026-12-03T04:58:29Z",
       "verifiedAt": "2026-12-03T05:00:13Z"
+    },
+    {
+      "year": 2018,
+      "day": 15,
+      "part": 1,
+      "title": "Beverage Bandits",
+      "puzzleUrl": "https://adventofcode.com/2018/day/15",
+      "status": "solved",
+      "summary": "Simulate deterministic turn-based cavern combat between Elves and Goblins with strict reading-order movement and lowest-HP targeting, returning completed full rounds times remaining HP sum.",
+      "algorithmSummary": "1-cell wall-padded Uint8Array cavern grid + generation-stamped two-pass BFS pathfinder (forward BFS to nearest reading-order in-range cell, reverse BFS to reading-order first step) paired with polymorphic CombatPolicy (STANDARD_COMBAT_POLICY for Part 1, pre-built non-monotonicity-safe FLAWLESS_ELF_POLICY for zero-churn Part 2) in 2018/day15/shared/ (11.24 ms -> 346,574): HiDPI Canvas 2D BattleCanvas reusing shared/viz/canvasTokens + BattleVisualizer playback, verified across all 6 official Part 1 examples, all 5 official Part 2 examples, the 3-round movement example, two-level tie-break adversarial maps, and an independent single-pass BFS differential oracle.",
+      "complexity": "O(R * U * (V + E)) across R rounds, U units, and V open cells",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 11.24,
+      "attemptsCount": 1,
+      "learnings": [
+        "Padding the cavern with a 1-cell '#' border makes reading order identical to flat integer cell order and eliminates all bounds branches in BFS.",
+        "Splitting movement into a forward BFS (finishing the full min-distance layer to pick min target cell) followed by a reverse BFS from that chosen target guarantees zero two-level tie-breaking bugs."
+      ],
+      "startedAt": "2026-12-03T05:14:08Z",
+      "verifiedAt": "2026-12-03T05:26:50Z"
+    },
+    {
+      "year": 2018,
+      "day": 15,
+      "part": 2,
+      "title": "Beverage Bandits",
+      "puzzleUrl": "https://adventofcode.com/2018/day/15#part2",
+      "status": "solved",
+      "summary": "Find the lowest integer Elf attack power (at least 4) enabling the Elves to win cavern combat with zero Elf deaths and return that battle's outcome.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day15/shared/ binding FLAWLESS_ELF_POLICY into BeverageBanditsSolver and BattleVisualizer (19.69 ms -> 60,864): zero edits to shared/ or part1/, performs a non-monotonicity-safe linear attack-power scan (4..200) with immediate early abort on any Elf death and renders the trial escalation ribbon.",
+      "complexity": "O(P * R * U * (V + E)) with early-abort trials up to lowest flawless power P",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 19.69,
+      "attemptsCount": 1,
+      "learnings": [
+        "Linear search with immediate early-abort on first Elf death avoids Beverage Bandits' famous non-monotonicity edge case where a higher Elf attack power can still lose an Elf, while completing in 19.69 ms."
+      ],
+      "startedAt": "2026-12-03T05:26:50Z",
+      "verifiedAt": "2026-12-03T05:28:47Z"
     }
   ]
 }
