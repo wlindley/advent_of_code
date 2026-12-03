@@ -38,3 +38,28 @@ export function bigintIsqrt(n: bigint): bigint {
   }
   return x;
 }
+
+const COMPACT_BIGINT_UNITS: ReadonlyArray<readonly [bigint, string]> = [
+  [1_000_000_000_000_000n, 'Q'],
+  [1_000_000_000_000n, 'T'],
+  [1_000_000_000n, 'B'],
+  [1_000_000n, 'M'],
+  [1_000n, 'K'],
+];
+
+/** Formats an arbitrary-precision `bigint` with K/M/B/T/Q suffixes or scientific notation past `10^18`. */
+export function formatCompactBigInt(value: bigint): string {
+  if (value < 0n) return `-${formatCompactBigInt(-value)}`;
+  const digits = value.toString();
+  if (digits.length >= 19) {
+    return `${digits[0]}.${digits.slice(1, 3)}e${digits.length - 1}`;
+  }
+  for (const [unit, suffix] of COMPACT_BIGINT_UNITS) {
+    if (value >= unit) {
+      const whole = value / unit;
+      const tenths = ((value % unit) * 10n) / unit;
+      return tenths === 0n ? `${whole}${suffix}` : `${whole}.${tenths}${suffix}`;
+    }
+  }
+  return digits;
+}

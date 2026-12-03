@@ -9,16 +9,17 @@ export interface Congruence {
   readonly modulus: bigint;
 }
 
-function modPositive(value: bigint, modulus: bigint): bigint {
+/** Normalizes `value` into `[0, modulus - 1]` for a positive `modulus`. */
+export function modPositiveBigInt(value: bigint, modulus: bigint): bigint {
+  if (modulus <= 0n) {
+    throw new RangeError(`Modulus must be positive, got ${modulus}`);
+  }
   const r = value % modulus;
   return r < 0n ? r + modulus : r;
 }
 
 function normalizeCongruence(c: Congruence): Congruence {
-  if (c.modulus <= 0n) {
-    throw new RangeError(`Congruence modulus must be positive, got ${c.modulus}`);
-  }
-  return Object.freeze({ remainder: modPositive(c.remainder, c.modulus), modulus: c.modulus });
+  return Object.freeze({ remainder: modPositiveBigInt(c.remainder, c.modulus), modulus: c.modulus });
 }
 
 /** Computes Bezout coefficients `(gcd, x, y)` with `gcd >= 0n` satisfying `a * x + b * y === gcd`. */
@@ -40,6 +41,18 @@ export function extGcdBigInt(a: bigint, b: bigint): ExtGcdResult {
   return Object.freeze({ gcd: oldR, x: oldS * signA, y: oldT * signB });
 }
 
+/** Computes the modular multiplicative inverse of `value` modulo `modulus >= 2n`. */
+export function modInverseBigInt(value: bigint, modulus: bigint): bigint {
+  if (modulus < 2n) {
+    throw new RangeError(`Modulus must be at least 2, got ${modulus}`);
+  }
+  const { gcd, x } = extGcdBigInt(modPositiveBigInt(value, modulus), modulus);
+  if (gcd !== 1n) {
+    throw new RangeError(`Value ${value} is not invertible mod ${modulus}`);
+  }
+  return modPositiveBigInt(x, modulus);
+}
+
 function mergePair(a: Congruence, b: Congruence): Congruence {
   const { gcd, x } = extGcdBigInt(a.modulus, b.modulus);
   const diff = b.remainder - a.remainder;
@@ -51,7 +64,7 @@ function mergePair(a: Congruence, b: Congruence): Congruence {
   const step = b.modulus / gcd;
   const k = ((diff / gcd) * x) % step;
   const lcm = (a.modulus / gcd) * b.modulus;
-  return Object.freeze({ remainder: modPositive(a.remainder + k * a.modulus, lcm), modulus: lcm });
+  return Object.freeze({ remainder: modPositiveBigInt(a.remainder + k * a.modulus, lcm), modulus: lcm });
 }
 
 /**

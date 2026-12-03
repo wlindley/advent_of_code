@@ -9,10 +9,11 @@ Pure, runtime-agnostic contracts and reusable domain utilities shared across Adv
 - `executeSolver(solver, rawInput, clock?)`: executes `parse` + `solve` and returns `{ answer, elapsedMs, runtime }`.
 - `formatDayFolder(day)` / `formatPartKey(year, day, part)`: canonical path/ID formatters with boundary validation.
 - `euclideanMod(dividend, divisor)`: non-negative Euclidean modulo in `[0, divisor)` with safe-integer validation.
-- `bigintLog2(value)` / `bigintIsqrt(n)`: exact top-53-bit `log2` (no overflow past `2^1024`) and exact floor integer square root for arbitrary-precision `bigint`s.
+- `bigintLog2(value)` / `bigintIsqrt(n)` / `formatCompactBigInt(value)`: exact top-53-bit `log2` (no overflow past `2^1024`), exact floor integer square root, and compact K/M/B/T/Q or scientific notation formatting for arbitrary-precision `bigint`s.
 - `Rational`, `gcdBigInt`, `lcmBigInt`, `floorDiv`, `ceilDiv`: exact arbitrary-precision rational arithmetic and BigInt number-theory helpers.
 - `RationalLinearSystem`: incremental exact Gauss-Jordan RREF linear system solver over `Rational` numbers with dynamic `rank` / `isFullRank` getters.
-- `extGcdBigInt(a, b)`, `solveCongruences(congruences)`, `Congruence`, `ExtGcdResult`: extended Euclidean algorithm and generalized Chinese Remainder Theorem solver supporting coprime and non-coprime moduli.
+- `extGcdBigInt(a, b)`, `modPositiveBigInt(value, modulus)`, `modInverseBigInt(value, modulus)`, `solveCongruences(congruences)`, `Congruence`, `ExtGcdResult`: extended Euclidean algorithm, positive modular reduction, modular multiplicative inverse, and generalized Chinese Remainder Theorem solver supporting coprime and non-coprime moduli.
+- `bitmapFont.ts`: canonical 30-bit 5×6 AoC bitmap font (`GLYPH_WIDTH`, `GLYPH_HEIGHT`, `GLYPH_BIT_COUNT`, `MAX_GLYPH_MASK`, `GlyphTemplate`, `CANONICAL_GLYPHS`, `CANONICAL_GLYPH_LOOKUP`, `packGlyphMask`, `formatGlyphMask`, `buildGlyphLookup`, `decodeGlyphMask`, `decodeCanonicalGlyph`, `extractGlyphMask`, `tryDecodeBitmapGrid`).
 - `Gf2LinearSystem`, `Gf2Equation`, `bitCount`, `DEFAULT_MAX_NULLITY`: GF(2) linear system solver over BigInt bitmasks.
 - `MinHeap<T>`: generic binary min-heap priority queue (`peek`, `push`, `pop`, dynamic `size` / `isEmpty`) for Dijkstra, A*, and priority-queue search.
 - `DirectedGraph`: immutable directed graph with topological sort, cycle detection, and path counting.
