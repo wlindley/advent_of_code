@@ -153,6 +153,45 @@
       ],
       "startedAt": "2026-12-03T13:02:52Z",
       "verifiedAt": "2026-12-03T13:05:27Z"
+    },
+    {
+      "year": 2016,
+      "day": 5,
+      "part": 1,
+      "title": "How About a Nice Game of Chess?",
+      "puzzleUrl": "https://adventofcode.com/2016/day/5",
+      "status": "solved",
+      "summary": "Find the first eight MD5 hashes of '<doorId><index>' starting with five hex zeros and assemble their sixth hex digits in order.",
+      "algorithmSummary": "Extracted reusable pure-TS RFC 1321 MD5 module (shared/core/md5.ts) with zero-allocation md5AsciiSingleBlock + little-endian bitmask (out[0] & 0x00f0ffff) === 0 paired with polymorphic PasswordPolicy in 2016/day05/shared/ (1762.69 ms -> 2414bc77): PasswordSlotsView + DoorCrackerVisualizer playback.",
+      "complexity": "O(N) single-block MD5 compressions until 8 matching digests are found; O(1) working memory during solve",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1762.69,
+      "attemptsCount": 1,
+      "learnings": [
+        "Promoting pure-TS RFC 1321 MD5 with md5AsciiSingleBlock into shared/core/md5.ts (~6.1M hashes/sec) avoids node:crypto, runs identically in Node and browser, and will directly power 2016 Days 14 & 17 and 2015 Day 4.",
+        "Checking little-endian word 0 directly with (out[0] & 0x00f0ffff) === 0 avoids hex string allocation on 99.9999% of candidates."
+      ],
+      "startedAt": "2026-12-03T13:08:39Z",
+      "verifiedAt": "2026-12-03T13:22:37Z"
+    },
+    {
+      "year": 2016,
+      "day": 5,
+      "part": 2,
+      "title": "How About a Nice Game of Chess?",
+      "puzzleUrl": "https://adventofcode.com/2016/day/5#part2",
+      "status": "solved",
+      "summary": "Find MD5 hashes starting with five hex zeros where the sixth hex digit selects an unfilled password slot (0-7) and the seventh provides the character.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day05/shared/ binding POSITIONAL_PASSWORD_POLICY into DoorPasswordSolver and DoorCrackerVisualizer (5123.84 ms -> 437e60fc): zero edits to shared/ or part1/.",
+      "complexity": "O(N) single-block MD5 compressions until all 8 slots are filled; O(1) working memory during solve",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 5123.84,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building POSITIONAL_PASSWORD_POLICY (tracking accepted, out-of-range, and already-filled hits for cinematic slot playback) completed Part 2 directly on main with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T13:22:37Z",
+      "verifiedAt": "2026-12-03T13:25:35Z"
     }
   ]
 }
