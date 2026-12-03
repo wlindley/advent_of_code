@@ -459,6 +459,44 @@
       ],
       "startedAt": "2026-12-03T14:52:23Z",
       "verifiedAt": "2026-12-03T14:55:09Z"
+    },
+    {
+      "year": 2016,
+      "day": 13,
+      "part": 1,
+      "title": "A Maze of Twisty Little Cubicles",
+      "puzzleUrl": "https://adventofcode.com/2016/day/13",
+      "status": "solved",
+      "summary": "Find the fewest steps from (1, 1) to (31, 39) through a procedurally generated cubicle maze.",
+      "algorithmSummary": "Reused shared/core popcount32 & DIRS_4 + wave-by-wave BFS paired with polymorphic CubicleMazePolicy (createShortestPathPolicy(31, 39, 50_000) / pre-built createReachableWithinPolicy(50)) in 2016/day13/shared/ (1.15 ms -> 92): HiDPI Canvas 2D CubicleMazeCanvas + CubicleMazeVisualizer playback.",
+      "complexity": "O(V) BFS over visited open cells V (bounded by maxVisited = 50,000)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.15,
+      "attemptsCount": 1,
+      "learnings": [
+        "Directly reusing shared/core popcount32 and DIRS_4 behind a unified wave-by-wave BFS engine handled both shortest-path search and depth-50 reachability with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-03T14:57:12Z",
+      "verifiedAt": "2026-12-03T15:06:45Z"
+    },
+    {
+      "year": 2016,
+      "day": 13,
+      "part": 2,
+      "title": "A Maze of Twisty Little Cubicles",
+      "puzzleUrl": "https://adventofcode.com/2016/day/13#part2",
+      "status": "solved",
+      "summary": "Count how many distinct open cubicle coordinates (including (1, 1)) can be reached in at most 50 orthogonal steps.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day13/shared/ binding createReachableWithinPolicy(50) into CubicleMazeSolver and CubicleMazeVisualizer (0.70 ms -> 124): zero edits to shared/ or part1/.",
+      "complexity": "O(V) BFS over open cells reachable within 50 steps",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.7,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building createReachableWithinPolicy(50) and wavefront heatmap rendering in CubicleMazeCanvas completed Part 2 directly on main in 0.70 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T15:06:45Z",
+      "verifiedAt": "2026-12-03T15:11:00Z"
     }
   ]
 }
