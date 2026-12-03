@@ -925,6 +925,45 @@
       ],
       "startedAt": "2026-12-03T02:31:16Z",
       "verifiedAt": "2026-12-03T02:33:33Z"
+    },
+    {
+      "year": 2019,
+      "day": 24,
+      "part": 1,
+      "title": "Planet of Discord",
+      "puzzleUrl": "https://adventofcode.com/2019/day/24",
+      "status": "solved",
+      "summary": "Simulate a 5x5 Eris bug cellular automaton minute by minute until a layout repeats, and report the biodiversity rating of that first repeated layout.",
+      "algorithmSummary": "25-bit integer bitmask packing (whose numeric value equals the biodiversity rating) stepped via SWAR popcount over precomputed 4-neighbor masks with Set repeat detection and pre-built recursive 3-layer neighbor tables (RECURSIVE_200_POLICY for zero-churn Part 2) in 2019/day24/shared/ (0.31 ms -> 32,511,025): immutable ErisGrid with zero stored derived state, light-mode ErisGridSvg + ErisVisualizer rendering both flat 5x5 biodiversity weights and recursive multi-depth slices, differentially verified against an independent 2D/3D grid oracle across minutes 0-4, the official repeat example (2,129,920), and the official 10-minute recursive example (99 bugs across depths -5..+5).",
+      "complexity": "O(T) time and O(T) space for T minutes until the first repeated 25-bit layout",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.31,
+      "attemptsCount": 1,
+      "learnings": [
+        "Packing the 5x5 Eris grid into a 25-bit integer mask makes biodiversity rating an O(1) identity and reduces every cell update to one bitwise AND plus branch-free SWAR popcount.",
+        "Precomputing same-level, outer-level, and inner-level 25-bit neighbor masks in 2019/day24/shared/ let Part 2 drop in with 3 production lines and run 200 recursive minutes in 12.77 ms."
+      ],
+      "startedAt": "2026-12-03T02:33:33Z",
+      "verifiedAt": "2026-12-03T02:40:14Z"
+    },
+    {
+      "year": 2019,
+      "day": 24,
+      "part": 2,
+      "title": "Planet of Discord",
+      "puzzleUrl": "https://adventofcode.com/2019/day/24#part2",
+      "status": "solved",
+      "summary": "Simulate 200 minutes of bugs spreading across an infinite stack of recursively folded 5x5 Eris grids and return the total number of bugs across all depths.",
+      "algorithmSummary": "Zero-churn reuse of 2019/day24/shared/ binding RECURSIVE_200_POLICY into PlanetOfDiscordSolver and ErisVisualizer (12.77 ms -> 1,932 bugs): zero edits to shared/ or part1/, double-buffered Int32Array of 25-bit depth masks stepped via precomputed same/outer/inner neighbor masks and SWAR popcount, verified against the official 10-minute recursive milestone (99 bugs across depths -5..+5), 200-minute example (1,922), all-empty extinction (0), and bounded multi-depth traces.",
+      "complexity": "O(M^2) time and O(M) space for M = 200 minutes across up to 2M + 1 depths",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 12.77,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building RECURSIVE_200_POLICY and multi-depth ErisGridSvg rendering in day24/shared/ completed Part 2 directly on main with zero subagent spend and zero shared edits."
+      ],
+      "startedAt": "2026-12-03T02:40:14Z",
+      "verifiedAt": "2026-12-03T02:42:35Z"
     }
   ]
 }
