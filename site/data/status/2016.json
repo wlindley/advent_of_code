@@ -344,6 +344,44 @@
       ],
       "startedAt": "2026-12-03T14:05:38Z",
       "verifiedAt": "2026-12-03T14:08:10Z"
+    },
+    {
+      "year": 2016,
+      "day": 10,
+      "part": 1,
+      "title": "Balance Bots",
+      "puzzleUrl": "https://adventofcode.com/2016/day/10",
+      "status": "solved",
+      "summary": "Simulate microchip routing across factory bots and identify the bot responsible for comparing values 17 and 61.",
+      "algorithmSummary": "Deterministic BFS ready-queue chip-routing simulator paired with polymorphic FactoryQueryPolicy (createComparatorPolicy(17, 61) / pre-built createOutputProductPolicy([0, 1, 2])) in 2016/day10/shared/ (1.20 ms -> 147): FactoryFlowView + BalanceBotsVisualizer playback.",
+      "complexity": "O(V + E) single-pass BFS propagation over V bots/outputs and E chip transfers",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.2,
+      "attemptsCount": 1,
+      "learnings": [
+        "Separating deterministic BFS chip propagation from polymorphic FactoryQueryPolicy (comparator lookup vs output-bin product) kept both parts and playback visualization unified with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-03T14:09:58Z",
+      "verifiedAt": "2026-12-03T14:15:08Z"
+    },
+    {
+      "year": 2016,
+      "day": 10,
+      "part": 2,
+      "title": "Balance Bots",
+      "puzzleUrl": "https://adventofcode.com/2016/day/10#part2",
+      "status": "solved",
+      "summary": "Simulate microchip routing across factory bots until quiescence and multiply the chip values delivered to outputs 0, 1, and 2.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day10/shared/ binding createOutputProductPolicy([0, 1, 2]) into BalanceBotsSolver and BalanceBotsVisualizer (0.68 ms -> 55637): zero edits to shared/ or part1/.",
+      "complexity": "O(V + E) single-pass BFS propagation over V bots/outputs and E chip transfers",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.68,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building createOutputProductPolicy([0, 1, 2]) and highlighting output bins 0, 1, 2 in FactoryFlowView completed Part 2 directly on main in 0.68 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T14:15:08Z",
+      "verifiedAt": "2026-12-03T14:17:40Z"
     }
   ]
 }
