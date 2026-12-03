@@ -307,6 +307,44 @@
       ],
       "startedAt": "2026-12-03T04:01:47Z",
       "verifiedAt": "2026-12-03T04:03:37Z"
+    },
+    {
+      "year": 2018,
+      "day": 9,
+      "part": 1,
+      "title": "Marble Mania",
+      "puzzleUrl": "https://adventofcode.com/2018/day/9",
+      "status": "solved",
+      "summary": "Simulate the circular Elf marble game with multiple-of-23 scoring and 7-counter-clockwise removal, returning the highest Elf score.",
+      "algorithmSummary": "Zero-allocation Int32Array intrusive circular doubly-linked list (next/prev arrays) + Float64Array player scores paired with polymorphic MarblePolicy (STANDARD_MARBLE_POLICY for 1x Part 1, pre-built HUNDRED_X_MARBLE_POLICY for 100x zero-churn Part 2) in 2018/day09/shared/ (1.06 ms -> 390,093): single-pass bounded local-window trace sampling, dual circular/ribbon light-mode MarbleRingSvg + MarbleVisualizer playback, differentially verified across all 6 official AoC examples and 10 seeded specs against a plain-Array splice oracle.",
+      "complexity": "O(M) time and O(M + P) space for M marbles and P players",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.06,
+      "attemptsCount": 1,
+      "learnings": [
+        "Storing circular doubly-linked pointers in flat Int32Array next/prev tables plus Float64Array scores eliminates per-marble object GC and runs 7+ million Part 2 turns in 38.79 ms."
+      ],
+      "startedAt": "2026-12-03T04:03:47Z",
+      "verifiedAt": "2026-12-03T04:09:00Z"
+    },
+    {
+      "year": 2018,
+      "day": 9,
+      "part": 2,
+      "title": "Marble Mania",
+      "puzzleUrl": "https://adventofcode.com/2018/day/9#part2",
+      "status": "solved",
+      "summary": "Play the circular Elf marble game with the last marble worth 100 times more points and determine the new winning Elf score.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day09/shared/ binding HUNDRED_X_MARBLE_POLICY into MarbleManiaSolver and MarbleVisualizer (38.79 ms -> 3,150,377,341): zero edits to shared/ or part1/, executes 100x marble count in O(M) time with zero GC pressure.",
+      "complexity": "O(M) time and O(M + P) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 38.79,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building HUNDRED_X_MARBLE_POLICY and single-pass local-window trace sampling in 2018/day09/shared/ completed Part 2 directly on main in 38.79 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T04:09:00Z",
+      "verifiedAt": "2026-12-03T04:10:59Z"
     }
   ]
 }
