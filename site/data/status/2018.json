@@ -1,5 +1,44 @@
 {
   "year": 2018,
   "totalDays": 25,
-  "parts": []
+  "parts": [
+    {
+      "year": 2018,
+      "day": 1,
+      "part": 1,
+      "title": "Chronal Calibration",
+      "puzzleUrl": "https://adventofcode.com/2018/day/1",
+      "status": "solved",
+      "summary": "Apply a sequence of signed frequency changes starting from 0 and compute the final resulting frequency.",
+      "algorithmSummary": "Immutable FrequencyDrift value object with dynamic netDrift sum and polymorphic CalibrationPolicy (FINAL_FREQUENCY_POLICY for Part 1, pre-built FIRST_REPEAT_POLICY O(N log N) congruence-bucket repeat detector for zero-churn Part 2) in 2018/day01/shared/ (0.48 ms -> 536): light-mode SVG FrequencyChartSvg oscilloscope + CalibrationVisualizer playback, differentially verified across all official Part 1 & Part 2 examples, negative/huge-cycle drifts, and 20 seeded PRNG trials against a brute-force Set oracle.",
+      "complexity": "O(N) Part 1 / O(N log N) Part 2 time, O(N) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.48,
+      "attemptsCount": 1,
+      "learnings": [
+        "Grouping first-cycle prefix sums by euclideanMod(prefix, |netDrift|) finds the exact earliest repeated frequency in O(N log N) time independent of cycle count and provably detects non-repeating drifts."
+      ],
+      "startedAt": "2026-12-03T03:00:53Z",
+      "verifiedAt": "2026-12-03T03:07:18Z"
+    },
+    {
+      "year": 2018,
+      "day": 1,
+      "part": 2,
+      "title": "Chronal Calibration",
+      "puzzleUrl": "https://adventofcode.com/2018/day/1#part2",
+      "status": "solved",
+      "summary": "Repeat the sequence of signed frequency changes cyclically starting from 0 and find the first frequency value reached twice.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day01/shared/ binding FIRST_REPEAT_POLICY into ChronalCalibrationSolver and CalibrationVisualizer (1.26 ms -> 75,108): zero edits to shared/ or part1/, solves cyclic repetition in O(N log N) via congruence buckets modulo |netDrift| using shared/core euclideanMod and O(1)-per-frame sampled oscilloscope replay.",
+      "complexity": "O(N log N) time and O(N) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.26,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building FIRST_REPEAT_POLICY and O(1) sampled repeat traces in 2018/day01/shared/ completed Part 2 directly on main in 1.26 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T03:07:18Z",
+      "verifiedAt": "2026-12-03T03:08:56Z"
+    }
+  ]
 }
