@@ -383,6 +383,44 @@
       ],
       "startedAt": "2026-12-03T04:16:05Z",
       "verifiedAt": "2026-12-03T04:19:31Z"
+    },
+    {
+      "year": 2018,
+      "day": 11,
+      "part": 1,
+      "title": "Chronal Charge",
+      "puzzleUrl": "https://adventofcode.com/2018/day/11",
+      "status": "solved",
+      "summary": "Find the X,Y top-left coordinate of the 3x3 square of fuel cells in a 300x300 power grid with the largest total power.",
+      "algorithmSummary": "Single-pass 300x300 Int8 power grid and Int32 2D summed-area table (O(1) rectangle sum queries) paired with polymorphic ChargePolicy (FIXED_3X3_POLICY for Part 1, pre-built ANY_SIZE_POLICY for zero-churn Part 2) in 2018/day11/shared/ (1.98 ms -> 235,87): HiDPI Canvas 2D FuelGridCanvas reusing shared/viz/canvasTokens + ChargeVisualizer playback with 5x5 local cell readout, differentially verified across all official cell, Part 1 (18 -> 33,45; 42 -> 21,61), and Part 2 (18 -> 90,269,16; 42 -> 232,251,12) examples plus a 12x12 brute-force oracle.",
+      "complexity": "O(N^2) grid & SAT construction and O(N^2) 3x3 peak scan",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.98,
+      "attemptsCount": 1,
+      "learnings": [
+        "Precomputing an Int32 2D summed-area table once per serial number answers every square power query in O(1), unifying the 3x3 scan and the 9M-square variable-size Part 2 search."
+      ],
+      "startedAt": "2026-12-03T04:21:39Z",
+      "verifiedAt": "2026-12-03T04:27:54Z"
+    },
+    {
+      "year": 2018,
+      "day": 11,
+      "part": 2,
+      "title": "Chronal Charge",
+      "puzzleUrl": "https://adventofcode.com/2018/day/11#part2",
+      "status": "solved",
+      "summary": "Find the X,Y,size identifier of the fuel-cell square of any size from 1x1 to 300x300 with the largest total power.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day11/shared/ binding ANY_SIZE_POLICY into ChronalChargeSolver and ChargeVisualizer (26.29 ms -> 234,272,18): zero edits to shared/ or part1/, scans all square sizes 1..300 via O(1) Int32 summed-area lookups with size-vs-peak-power curve playback.",
+      "complexity": "O(N^3) time with O(1) SAT queries and O(N^2) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 26.29,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building ANY_SIZE_POLICY and size-sweep trace playback in 2018/day11/shared/ completed Part 2 directly on main in 26.29 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T04:27:54Z",
+      "verifiedAt": "2026-12-03T04:29:32Z"
     }
   ]
 }
