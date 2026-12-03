@@ -838,6 +838,44 @@
       ],
       "startedAt": "2026-12-03T11:44:15Z",
       "verifiedAt": "2026-12-03T11:46:25Z"
+    },
+    {
+      "year": 2017,
+      "day": 23,
+      "part": 1,
+      "title": "Coprocessor Conflagration",
+      "puzzleUrl": "https://adventofcode.com/2017/day/23",
+      "status": "solved",
+      "summary": "Execute experimental 4-opcode coprocessor assembly in debug mode (a = 0) and count how many mul instructions run before halting.",
+      "algorithmSummary": "BigInt-backed 8-register CoprocessorVm with structural 3-branch peephole composite-loop detection (O(sqrt(b)) trial division with exact post-loop registers and mulCount, zero hardcoded constants) paired with polymorphic CoprocessorPolicy (DEBUG_MUL_COUNT_POLICY / pre-built RELEASE_H_VALUE_POLICY) in 2017/day23/shared/ (7.34 ms -> 9,409): light-mode CoprocessorStageView + CoprocessorVisualizer playback, differentially verified bit-for-bit against raw VM and against a Sieve of Eratosthenes oracle.",
+      "complexity": "O(b^2) Part 1 (~75k VM steps, 7 ms) / O(N * sqrt(C)) Part 2 (~3 ms), O(P) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 7.34,
+      "attemptsCount": 1,
+      "learnings": [
+        "Structurally matching the 16-instruction nested trial-multiplication loop via canonical formatted lines accelerates any Day 23 input (even with permuted registers or different ranges) to O(sqrt(b)) without hardcoding personal input constants."
+      ],
+      "startedAt": "2026-12-03T11:48:03Z",
+      "verifiedAt": "2026-12-03T11:58:01Z"
+    },
+    {
+      "year": 2017,
+      "day": 23,
+      "part": 2,
+      "title": "Coprocessor Conflagration",
+      "puzzleUrl": "https://adventofcode.com/2017/day/23#part2",
+      "status": "solved",
+      "summary": "Disable debug mode (a = 1), accelerate the coprocessor assembly without altering semantics, and determine the final value in register h upon halting.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day23/shared/ binding RELEASE_H_VALUE_POLICY into CoprocessorSolver and CoprocessorVisualizer (2.85 ms -> 913): zero edits to shared/ or part1/.",
+      "complexity": "O(N * sqrt(C)) time for N candidates up to C, O(P) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.85,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building RELEASE_H_VALUE_POLICY and live prime/composite factorization table rendering in 2017/day23/shared/ completed Part 2 directly on main in 2.85 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T11:58:01Z",
+      "verifiedAt": "2026-12-03T12:00:07Z"
     }
   ]
 }
