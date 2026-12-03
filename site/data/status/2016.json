@@ -421,6 +421,44 @@
       ],
       "startedAt": "2026-12-03T14:39:11Z",
       "verifiedAt": "2026-12-03T14:42:13Z"
+    },
+    {
+      "year": 2016,
+      "day": 12,
+      "part": 1,
+      "title": "Leonardo's Monorail",
+      "puzzleUrl": "https://adventofcode.com/2016/day/12",
+      "status": "solved",
+      "summary": "Execute an Assembunny program starting with all four registers at zero and read the final value in register a.",
+      "algorithmSummary": "Extracted reusable year-scoped 2016/shared/assembunny/ VM (supporting cpy/inc/dec/jnz/tgl/out + structural add-loop and mul-acc peephole accelerators) + MonorailSolver({a:0,b:0,c:0,d:0}) in 2016/day12/shared/ (0.66 ms -> 318077): RegisterBankView + MonorailVisualizer playback.",
+      "complexity": "O(S) VM steps with peephole-accelerated inner loops (< 300 steps)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.66,
+      "attemptsCount": 1,
+      "learnings": [
+        "Extracting 2016/shared/assembunny/ upfront with all 6 opcodes (including tgl and out) and sound add-loop/mul-acc peephole folding powers Day 12 in 0.66 ms and eliminates duplication for Days 23 and 25."
+      ],
+      "startedAt": "2026-12-03T14:44:19Z",
+      "verifiedAt": "2026-12-03T14:52:23Z"
+    },
+    {
+      "year": 2016,
+      "day": 12,
+      "part": 2,
+      "title": "Leonardo's Monorail",
+      "puzzleUrl": "https://adventofcode.com/2016/day/12#part2",
+      "status": "solved",
+      "summary": "Execute the Assembunny monorail boot program with ignition register c initialized to 1 and read the final value in register a.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day12/shared/ and 2016/shared/assembunny/ binding { a: 0, b: 0, c: 1, d: 0 } into MonorailSolver and MonorailVisualizer (0.66 ms -> 9227731): zero edits to shared/ or part1/.",
+      "complexity": "O(S) VM steps with peephole-accelerated inner loops (< 350 steps)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.66,
+      "attemptsCount": 1,
+      "learnings": [
+        "Parameterized initialRegisters in MonorailSolver + add-loop/mul-acc peephole acceleration completed Part 2 directly on main in 0.66 ms (collapsing ~30M Fibonacci iterations) with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T14:52:23Z",
+      "verifiedAt": "2026-12-03T14:55:09Z"
     }
   ]
 }
