@@ -70,3 +70,32 @@ export class MinHeap<T> {
     this.items[j] = tmp;
   }
 }
+
+/**
+ * Selects the top `k` items in O(M log k) using a bounded MinHeap ordered worst-first.
+ * Returns a frozen array ordered best-first according to `rankCompare` (< 0 means better).
+ */
+export function selectTopK<T>(
+  entries: Iterable<T>,
+  k: number,
+  rankCompare: (a: T, b: T) => number,
+): readonly T[] {
+  if (!Number.isInteger(k) || k < 1) {
+    throw new RangeError(`k must be a positive integer, got ${k}`);
+  }
+  const heap = new MinHeap<T>((a, b) => rankCompare(b, a));
+  for (const entry of entries) {
+    if (heap.size < k) {
+      heap.push(entry);
+    } else if (rankCompare(entry, heap.peek()!) < 0) {
+      heap.pop();
+      heap.push(entry);
+    }
+  }
+  const bestFirst: T[] = [];
+  while (!heap.isEmpty) {
+    bestFirst.push(heap.pop()!);
+  }
+  bestFirst.reverse();
+  return Object.freeze(bestFirst);
+}
