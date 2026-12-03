@@ -840,6 +840,44 @@
       ],
       "startedAt": "2026-12-03T06:40:53Z",
       "verifiedAt": "2026-12-03T06:42:57Z"
+    },
+    {
+      "year": 2018,
+      "day": 23,
+      "part": 1,
+      "title": "Experimental Emergency Teleportation",
+      "puzzleUrl": "https://adventofcode.com/2018/day/23",
+      "status": "solved",
+      "summary": "Find the nanobot with the largest signal radius and count how many nanobots (including itself) lie within Manhattan distance <= r.",
+      "algorithmSummary": "Overflow-safe 3D L1 geometry + exact power-of-2 octree branch-and-bound backed by shared/core MinHeap and active-bot subset inheritance, paired with polymorphic TeleportationPolicy (STRONGEST_RANGE_POLICY / pre-built OPTIMAL_POINT_POLICY) in 2018/day23/shared/ (2.52 ms -> 580): HiDPI 3-plane orthographic TeleportationCanvas reusing shared/viz/canvasTokens + TeleportationVisualizer playback, differentially verified against an exhaustive 3D integer grid oracle across edge cases and 30 seeded PRNG worlds.",
+      "complexity": "O(N) Part 1 / O(P * N) Part 2 octree branch-and-bound",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.52,
+      "attemptsCount": 1,
+      "learnings": [
+        "Bounding the initial octree cube strictly by [min(0, min_i a_i), max(0, max_i a_i)] is mathematically airtight (moving past it toward 0 improves both origin distance and every bot distance) and avoids 32-bit shift overflow by growing size via size *= 2."
+      ],
+      "startedAt": "2026-12-03T06:46:20Z",
+      "verifiedAt": "2026-12-03T07:00:34Z"
+    },
+    {
+      "year": 2018,
+      "day": 23,
+      "part": 2,
+      "title": "Experimental Emergency Teleportation",
+      "puzzleUrl": "https://adventofcode.com/2018/day/23#part2",
+      "status": "solved",
+      "summary": "Find the 3D integer coordinate in Manhattan range of the largest number of nanobots, breaking ties by shortest distance to (0, 0, 0).",
+      "algorithmSummary": "Zero-churn reuse of 2018/day23/shared/ binding OPTIMAL_POINT_POLICY into TeleportationSolver and TeleportationVisualizer (22.64 ms -> 97,816,347): zero edits to shared/ or part1/, runs exact octree branch-and-bound with shared/core MinHeap ordered by (-activeBots, minOriginDist, boxSize).",
+      "complexity": "O(P * N) exact octree branch-and-bound (~200-500 popped cubes on 1k bots)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 22.64,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building OPTIMAL_POINT_POLICY with active-bot subset inheritance in 2018/day23/shared/ completed Part 2 directly on main in 22.64 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T07:00:34Z",
+      "verifiedAt": "2026-12-03T07:02:48Z"
     }
   ]
 }
