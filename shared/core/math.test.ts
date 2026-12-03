@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bigintIsqrt, bigintLog2, euclideanMod, formatCompactBigInt } from './index';
+import { bigintIsqrt, bigintLog2, euclideanMod, formatCompactBigInt, popcount32 } from './index';
 
 describe('euclideanMod', () => {
   it('computes non-negative remainders for positive and zero dividends', () => {
@@ -83,5 +83,17 @@ describe('formatCompactBigInt', () => {
     expect(formatCompactBigInt(3_200_000_000_000_000n)).toBe('3.2Q');
     expect(formatCompactBigInt(10n ** 18n)).toBe('1.00e18');
     expect(formatCompactBigInt(-(12_345n * 10n ** 1100n))).toBe('-1.23e1104');
+  });
+});
+
+describe('popcount32', () => {
+  it('counts set bits across zero, single bits, 25/26-bit masks, and full 32-bit unsigned masks', () => {
+    expect(popcount32(0)).toBe(0);
+    expect(popcount32(1)).toBe(1);
+    expect(popcount32(0b1010101)).toBe(4);
+    expect(popcount32((1 << 25) - 1)).toBe(25);
+    expect(popcount32((1 << 26) - 1)).toBe(26);
+    expect(popcount32(0xffffffff)).toBe(32);
+    expect(popcount32(-1)).toBe(32);
   });
 });
