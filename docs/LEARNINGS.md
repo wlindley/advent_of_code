@@ -16,7 +16,7 @@ Check here before writing day-local helpers. During parallel year worktrees, tre
 - **`linear.ts`**: `RationalLinearSystem` (incremental exact Gauss-Jordan RREF solver over arbitrary-precision `Rational`s).
 - **`interval.ts`**: immutable `BigInt` `ClosedInterval` and `IntervalUnion` (`contains`, `findContaining`, `totalLength`). *Trap*: `IntervalUnion` coalesces integer-adjacent ranges (`[2,3] ∪ [4,5]`), so use `ClosedInterval` directly for pairwise overlap/containment checks.
 - **`grid.ts`**: immutable `Grid2D<T>`, `DIRS_4`, `DIRS_8`, `GridDelta` (preserves significant spaces by stripping only trailing line endings).
-- **`heap.ts`**: `MinHeap<T>` (binary min-heap with custom comparator for Dijkstra, A*, and priority-queue searches).
+- **`heap.ts`**: `MinHeap<T>` (binary min-heap with custom comparator for Dijkstra, A*, and priority-queue searches) and `selectTopK<T>` (bounded `O(M log k)` best-first top-K selector).
 - **`disjointSet.ts`**: `Int32Array`-backed `DisjointSet` (iterative path compression, union-by-size, `componentCount`, `componentSizes`).
 - **`dag.ts`**: immutable `DirectedGraph<T>` (`relevantSubgraph`, iterative Kahn `topologicalOrder`, `BigInt` `countPaths` with R-scoped cycle detection).
 - **`gf2.ts`**: arbitrary-width `BigInt` `Gf2LinearSystem` (Gauss-Jordan RREF, nullspace basis, Gray-code `minWeightSolution`) and `bitCount`.

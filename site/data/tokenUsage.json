@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-03T01:26:03Z",
-  "subagentsScanned": 931,
+  "generatedAt": "2026-12-03T01:38:15Z",
+  "subagentsScanned": 933,
   "budgetTargetTokens": null,
   "tiers": [
     {
       "tier": "Gemini 4 Neon",
-      "turns": 7322,
-      "inputTokens": 44590078,
-      "cacheReadTokens": 861857983,
-      "outputTokens": 13558590
+      "turns": 7351,
+      "inputTokens": 44712053,
+      "cacheReadTokens": 870226233,
+      "outputTokens": 13597331
     },
     {
       "tier": "Gemini Flash",
-      "turns": 10396,
-      "inputTokens": 37697998,
-      "cacheReadTokens": 494160312,
-      "outputTokens": 9753061
+      "turns": 10409,
+      "inputTokens": 37766561,
+      "cacheReadTokens": 494550204,
+      "outputTokens": 9771695
     }
   ],
   "timeline": [
@@ -3288,12 +3288,48 @@
     },
     {
       "bucketStart": "2026-12-03T01:00:00Z",
+      "scope": "2026",
+      "tier": "Gemini 4 Neon",
+      "turns": 8,
+      "inputTokens": 46176,
+      "cacheReadTokens": 143079,
+      "outputTokens": 18300
+    },
+    {
+      "bucketStart": "2026-12-03T01:00:00Z",
       "scope": "shared",
       "tier": "Gemini 4 Neon",
-      "turns": 75,
-      "inputTokens": 602796,
-      "cacheReadTokens": 15295590,
-      "outputTokens": 84888
+      "turns": 80,
+      "inputTokens": 620576,
+      "cacheReadTokens": 17260061,
+      "outputTokens": 89373
+    },
+    {
+      "bucketStart": "2026-12-03T01:30:00Z",
+      "scope": "2026",
+      "tier": "Gemini 4 Neon",
+      "turns": 1,
+      "inputTokens": 6012,
+      "cacheReadTokens": 39428,
+      "outputTokens": 69
+    },
+    {
+      "bucketStart": "2026-12-03T01:30:00Z",
+      "scope": "2026",
+      "tier": "Gemini Flash",
+      "turns": 13,
+      "inputTokens": 68563,
+      "cacheReadTokens": 389892,
+      "outputTokens": 18634
+    },
+    {
+      "bucketStart": "2026-12-03T01:30:00Z",
+      "scope": "shared",
+      "tier": "Gemini 4 Neon",
+      "turns": 15,
+      "inputTokens": 52007,
+      "cacheReadTokens": 6221272,
+      "outputTokens": 15887
     }
   ]
 }

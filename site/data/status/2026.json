@@ -1,0 +1,46 @@
+{
+  "year": 2026,
+  "totalDays": 12,
+  "parts": [
+    {
+      "year": 2026,
+      "day": 1,
+      "part": 1,
+      "title": "Dusty Shed",
+      "puzzleUrl": "https://adventofcode.com/2026/day/1",
+      "status": "solved",
+      "summary": "Count frequencies of newline-separated container IDs, identify the three most frequent IDs, and return their BigInt product.",
+      "algorithmSummary": "Prototype-safe Map<bigint, number> frequency tally paired with bounded O(N + U log K) MinHeap top-K selection (reusing shared/core MinHeap) and exact BigInt multiplication in 2026/day01/shared/ (1.49 ms across 1,970 lines -> 51,261,734): deterministic tie-breaking, zero stored derived state on ContainerInventory, sampled live leaderboard SVG bar chart + Top-3 equation strip in InventoryVisualizer, differentially verified against an independent full-sort oracle across 50 seeded PRNG inventories, > 2^63 BigInt IDs, tie-breaks, and strict parse/bound guards.",
+      "complexity": "O(N + U log K) time, O(U) space for N crates and U distinct IDs",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.49,
+      "attemptsCount": 1,
+      "learnings": [
+        "Inverting the comparator inside shared/core MinHeap keeps the worst retained entry at the root for O(U log K) top-K selection while remaining trivially reusable for least-common or alternate rankings in Part 2.",
+        "Combining Part 1 analysis and architectural self-review into a single pass cut Neon turns in half and solved 2026 Day 1 Part 1 in 6.6 minutes with 100% V8 coverage on the first try."
+      ],
+      "startedAt": "2026-12-03T01:27:34Z",
+      "verifiedAt": "2026-12-03T01:34:11Z"
+    },
+    {
+      "year": 2026,
+      "day": 1,
+      "part": 2,
+      "title": "Dusty Shed",
+      "puzzleUrl": "https://adventofcode.com/2026/day/1#part2",
+      "status": "solved",
+      "summary": "Count frequencies of newline-separated container IDs, identify the three least common IDs, and return their BigInt product.",
+      "algorithmSummary": "Zero-subagent shared frequency solver binding compareLeastCommon into createFrequencyProductSolver and InventoryLeaderboardVisualizer (1.35 ms across 1,970 lines -> 317,759,715): O(N + U log K) bounded MinHeap top-K selection promoted to shared/core/heap.ts (selectTopK), verified across the official Part 2 example (45 * 78 * 55 = 193,050), tie-breaks, zero IDs, > 2^63 BigInt IDs, and 40 seeded PRNG inventories against an independent full-sort oracle.",
+      "complexity": "O(N + U log K) time, O(U) space for N crates and U distinct IDs",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.35,
+      "attemptsCount": 1,
+      "learnings": [
+        "Parameterizing createFrequencyProductSolver and InventoryLeaderboardVisualizer by FrequencyComparator let Part 2 drop in directly in 3 minutes with zero subagent spend and 100% V8 coverage.",
+        "Promoted generic selectTopK<T> into shared/core/heap.ts immediately after Day 1 so all future top-K / least-K puzzles reuse it directly."
+      ],
+      "startedAt": "2026-12-03T01:34:11Z",
+      "verifiedAt": "2026-12-03T01:37:17Z"
+    }
+  ]
+}
