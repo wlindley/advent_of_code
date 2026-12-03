@@ -63,3 +63,11 @@ export function formatCompactBigInt(value: bigint): string {
   }
   return digits;
 }
+
+/** Branch-free 32-bit SWAR population count (`0..32`) for unsigned 32-bit bitmasks. */
+export function popcount32(mask: number): number {
+  let x = mask >>> 0;
+  x -= (x >>> 1) & 0x55555555;
+  x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
+  return Math.imul((x + (x >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24;
+}

@@ -1,3 +1,5 @@
+import { popcount32 } from '../../../shared/core';
+
 export const GRID_SIZE = 5;
 export const CELL_COUNT = GRID_SIZE * GRID_SIZE;
 export const CENTER_CELL = 12;
@@ -10,13 +12,9 @@ export const EXAMPLE_ERIS_INPUT = '....#\n#..#.\n#..##\n..#..\n#....';
 export const EXAMPLE_PART1_ANSWER = '2129920';
 export const EXAMPLE_PART2_10MIN_BUGS = 99;
 
-/** Branch-free SWAR 25-bit population count. */
+/** Branch-free SWAR 25-bit population count delegating to shared/core popcount32. */
 export function popcount25(mask: number): number {
-  let x = mask & ALL_CELLS_MASK;
-  x -= (x >>> 1) & 0x55555555;
-  x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
-  x = (x + (x >>> 4)) & 0x0f0f0f0f;
-  return Math.imul(x, 0x01010101) >>> 24;
+  return popcount32(mask & ALL_CELLS_MASK);
 }
 
 /** Immutable 5x5 Eris grid wrapping a 25-bit bug mask (equal to its biodiversity rating). */

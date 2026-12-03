@@ -1,3 +1,5 @@
+import { popcount32 } from '../../../shared/core';
+
 export type WireIndex = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 export type WireLetter = 'a' | 'b' | 'c' | 'd' | 'e' | 'f' | 'g';
 export type Digit = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
@@ -26,18 +28,12 @@ function buildCanonicalMaskMap(): ReadonlyMap<number, Digit> {
 export const CANONICAL_MASK_TO_DIGIT: ReadonlyMap<number, Digit> = buildCanonicalMaskMap();
 export const UNIQUE_SEGMENT_COUNTS: ReadonlySet<number> = new Set([2, 3, 4, 7]);
 
-/** Counts active bits in a 7-bit segment mask in `[0, 127]`. */
+/** Counts active bits in a 7-bit segment mask in `[0, 127]` via shared/core popcount32. */
 export function popcount7(mask: number): number {
   if (!Number.isInteger(mask) || mask < 0 || mask > FULL_WIRE_MASK) {
     throw new RangeError(`7-segment mask must be an integer in [0, 127], got ${mask}`);
   }
-  let bits = mask;
-  let count = 0;
-  while (bits !== 0) {
-    bits &= bits - 1;
-    count += 1;
-  }
-  return count;
+  return popcount32(mask);
 }
 
 /** Immutable 7-segment signal pattern backed by a validated 7-bit wire mask. */

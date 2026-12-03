@@ -1,3 +1,5 @@
+import { popcount32 } from '../../../shared/core';
+
 export const QUESTION_COUNT = 26;
 export const CHAR_CODE_A = 97;
 export const ALL_QUESTIONS_MASK = (1 << QUESTION_COUNT) - 1;
@@ -33,12 +35,10 @@ export function hasQuestion(mask: number, index: number): boolean {
   return (mask & (1 << index)) !== 0;
 }
 
-/** Counts set bits in a validated 26-bit question mask using 32-bit SWAR. */
+/** Counts set bits in a validated 26-bit question mask via shared/core popcount32. */
 export function popcount26(mask: number): number {
   assertValidQuestionMask(mask);
-  let x = mask - ((mask >>> 1) & 0x55555555);
-  x = (x & 0x33333333) + ((x >>> 2) & 0x33333333);
-  return Math.imul((x + (x >>> 4)) & 0x0f0f0f0f, 0x01010101) >>> 24;
+  return popcount32(mask);
 }
 
 /** Encodes a non-empty raw answer line of `'a'..'z'` without trimming into a 26-bit mask. */

@@ -41,7 +41,7 @@ export { DIRS_4, DIRS_8, Grid2D, type GridDelta } from './grid';
 export { MinHeap, selectTopK } from './heap';
 export { ClosedInterval, IntervalUnion } from './interval';
 export { RationalLinearSystem } from './linear';
-export { bigintIsqrt, bigintLog2, euclideanMod, formatCompactBigInt } from './math';
+export { bigintIsqrt, bigintLog2, euclideanMod, formatCompactBigInt, popcount32 } from './math';
 export { ceilDiv, floorDiv, gcdBigInt, lcmBigInt, Rational } from './rational';
 export { sampleTraceIndices, validateMaxSteps } from './trace';
 export {
