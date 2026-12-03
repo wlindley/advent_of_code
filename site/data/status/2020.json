@@ -925,6 +925,27 @@
       ],
       "startedAt": "2026-11-27T07:44:20Z",
       "verifiedAt": "2026-11-27T07:52:22Z"
+    },
+    {
+      "year": 2020,
+      "day": 24,
+      "part": 1,
+      "title": "Lobby Layout",
+      "puzzleUrl": "https://adventofcode.com/2020/day/24",
+      "status": "solved",
+      "summary": "Follow delimiter-free hexagonal direction paths (e, se, sw, w, nw, ne) from a central reference tile, flip each landing tile white <-> black, and count the resulting black tiles.",
+      "algorithmSummary": "Pointy-top axial hex (q, r) coordinate model + flat padded double-buffered Uint8Array hex Conway automaton (6-neighbor offsets +/-1, +/-stride, +/-(stride-1) over monotonically expanding envelope with zero inner bounds checks) + polymorphic LobbyPolicy (INITIAL_FLOOR_POLICY for Day 0 Part 1, pre-built LIVING_EXHIBIT_POLICY for 100-day zero-churn Part 2) in 2020/day24/shared/ (1.63 ms across 370 paths -> 330 black tiles): zero stored derived state on HexPath, LobbyPlan, HexFloorSnapshot, and LobbyTraceFrame, HiDPI Canvas 2D HexFloorCanvas + LobbyVisualizer resolving light-mode CSS tokens, differentially verified against an independent sparse Set/Map Conway oracle across official example Days 0..100 (10, 15, 12, 25, 37, 2208) and 15 seeded random layouts.",
+      "complexity": "O(L + W0 * H0) Part 1 / O(L + D * (W0 + 2D) * (H0 + 2D)) Part 2 time, O((W0 + 2D) * (H0 + 2D)) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.63,
+      "attemptsCount": 1,
+      "learnings": [
+        "Padding a flat Uint8Array hex grid by maxDays + 1 and expanding the active envelope monotonically eliminates inner bounds checks and per-day buffer clears while giving free born/surviving/dying diff codes from cur/next buffers.",
+        "Passing days: number into simulateLobbyFloor instead of LobbyPolicy breaks any cycle between engine.ts and policies.ts and keeps the module DAG strictly one-way."
+      ],
+      "startedAt": "2026-11-27T07:52:22Z",
+      "verifiedAt": "2026-12-03T01:07:47Z",
+      "humanWaitSeconds": 493078
     }
   ]
 }

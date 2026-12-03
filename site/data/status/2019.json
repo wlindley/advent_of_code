@@ -825,6 +825,47 @@
       ],
       "startedAt": "2026-11-27T07:33:24Z",
       "verifiedAt": "2026-11-27T07:50:11Z"
+    },
+    {
+      "year": 2019,
+      "day": 21,
+      "part": 2,
+      "title": "Springdroid Adventure",
+      "puzzleUrl": "https://adventofcode.com/2019/day/21#part2",
+      "status": "solved",
+      "summary": "Program a 9-sensor (A..I) Springscript routine in RUN mode so the Intcode springdroid avoids multi-gap landing traps and reports total hull damage.",
+      "algorithmSummary": "Zero-churn reuse of 2019/day21/shared/ binding RUN_POLICY (8-instruction De Morgan script !(A && B && C) && D && (E || H)) into SpringdroidSolver and SpringdroidVisualizer (293.98 ms -> 1,139,205,618 hull damage): zero edits to shared/, part1/, or read-only 2019/shared/intcode/, renders all 9 sensor pins (A..I) and deferred-jump arcs in HullDiagramSvg (1024x210), exhaustively verified across all 512 sensor truth-table inputs, all 512 9-tile hull strips against an independent backward-DP survivability oracle (100% agreement), the canonical Part 2 deferred-jump trap, and the 202-cell example Intcode ROM (114,084).",
+      "complexity": "O(1) script synthesis, O(I) Intcode VM execution",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 293.98,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building RUN_POLICY, DEMO_RUN_HULLS, and 9-sensor layout support in day21/shared/ reduced Part 2's domain solver to 3 lines and solved RUN mode in 293.98 ms with zero shared edits.",
+        "Exhaustively testing RUN_POLICY against an independent backward-DP reachability oracle across all 512 9-tile hull strips proves 100% survivability on every solvable strip."
+      ],
+      "startedAt": "2026-11-27T07:50:11Z",
+      "verifiedAt": "2026-11-27T07:58:45Z"
+    },
+    {
+      "year": 2019,
+      "day": 22,
+      "part": 1,
+      "title": "Slam Shuffle",
+      "puzzleUrl": "https://adventofcode.com/2019/day/22",
+      "status": "solved",
+      "summary": "Compose 100 factory-deck shuffle techniques (deal into new stack, cut N, deal with increment N) on a 10,007-card deck and find the final position of card 2019.",
+      "algorithmSummary": "Modular affine linear group Aff(1, Z/MZ) in arbitrary-precision BigInt (f(x) = (a*x + b) mod M) reusing shared/core extGcdBigInt and gcdBigInt with O(log K) binary exponentiation (pow delegating to powSteps) and polymorphic ShuffleInstruction & ShufflePolicy (TRACK_CARD_2019_POLICY for Part 1, pre-built CARD_AT_2020_POLICY for 119T-card / 101T-shuffle zero-churn Part 2) in 2019/day22/shared/ (0.97 ms -> 6061): zero stored derived state, BigInt-scaled DeckRingSvg + exact 9-slot Local Deck Window in ShuffleVisualizer, verified across all four official 10-card examples, Official Example 4 on 10,007 cards (1219), forward/inverse duality, and Part 2 multi-repetition algebraic self-consistency.",
+      "complexity": "O(L + log K + log M) time, O(L) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.97,
+      "attemptsCount": 1,
+      "learnings": [
+        "Representing every shuffle technique as a polymorphic invertible AffineMap in arbitrary-precision BigInt unifies Part 1 forward tracking and Part 2 101-trillion-shuffle inversion via extGcdBigInt in under 1 ms.",
+        "Exposing windowCenterPosition(map) and trackedCardId(map) on ShufflePolicy keeps the local deck window centered on the tracked slot in both forward (Part 1) and inverse (Part 2) modes without overflowing Number on huge BigInt decks."
+      ],
+      "startedAt": "2026-11-27T07:58:45Z",
+      "verifiedAt": "2026-12-03T01:11:14Z",
+      "humanWaitSeconds": 493120
     }
   ]
 }

@@ -925,6 +925,47 @@
       ],
       "startedAt": "2026-11-27T07:35:53Z",
       "verifiedAt": "2026-11-27T07:47:39Z"
+    },
+    {
+      "year": 2021,
+      "day": 24,
+      "part": 1,
+      "title": "Arithmetic Logic Unit",
+      "puzzleUrl": "https://adventofcode.com/2021/day/24",
+      "status": "solved",
+      "summary": "Analyze the 14-digit MONAD ALU validator program and find the largest 14-digit model number (digits 1..9) that leaves register z = 0.",
+      "algorithmSummary": "Real pure-TS 4-register ALU interpreter (truncating div, strict mod/inp guards, branch-free -0 normalization) + data-driven 18-instruction MONAD template validator + LIFO base-26 stack constraint solver (d_j = d_i + addY_i + addX_j) + polymorphic ModelNumberPolicy (MAX_MODEL_POLICY for Part 1, pre-built MIN_MODEL_POLICY for zero-churn Part 2) with real-ALU z === 0 cross-verification in 2021/day24/shared/ (1.05 ms -> 29989297949519): zero stored derived state on MonadBlock, DigitConstraint, MonadSolution, and MonadTraceFrame, 3-band SVG MonadDiagramSvg + MonadVisualizer rendering paired constraint arches, 14 PUSH/POP block cards, and live base-26 z-stack playback, verified across all 3 official AoC ALU snippets, synthetic 14-block MONAD example (79494999195969 max / 16131119161415 min), extreme |delta| = 8 boundaries, and broken-policy ALU cross-check guards.",
+      "complexity": "O(N) time and O(N) space for N = 252 ALU instructions",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.05,
+      "attemptsCount": 1,
+      "learnings": [
+        "Matching the 15 fixed MONAD instructions per 18-line block via canonical formatted strings and LIFO-pairing push/pop blocks turns 9^14 search into O(N) exact constraint solving with real-ALU z === 0 cross-verification.",
+        "Enforcing 0 <= addY <= 16 on all 14 blocks while avoiding any addX <= 0 assumption on pop blocks keeps the constraint check |push.addY + pop.addX| <= 8 both mathematically tight and general."
+      ],
+      "startedAt": "2026-11-27T07:47:39Z",
+      "verifiedAt": "2026-11-27T08:06:19Z"
+    },
+    {
+      "year": 2021,
+      "day": 24,
+      "part": 2,
+      "title": "Arithmetic Logic Unit",
+      "puzzleUrl": "https://adventofcode.com/2021/day/24#part2",
+      "status": "solved",
+      "summary": "Find the smallest 14-digit model number (digits 1..9) accepted by the 252-instruction MONAD ALU program with final register z = 0.",
+      "algorithmSummary": "Zero-churn reuse of 2021/day24/shared/ binding MIN_MODEL_POLICY into createMonadSolver and MonadVisualizer (0.88 ms -> 19518121316118): zero edits to shared/ or part1/, pairs PUSH and POP blocks via LIFO base-26 constraints and minimizes each pair independently (pushDigit = max(1, 1 - delta)) with unconditional real-ALU z === 0 cross-verification, verified across the synthetic 14-block MONAD example (16131119161415), single-digit decrement and pair-minimality proofs, boundary deltas (+8/-8/0), and full/bounded traces.",
+      "complexity": "O(N) time and O(N) space for N = 252 ALU instructions",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.88,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building MIN_MODEL_POLICY in day24/shared/ reduced Part 2's production code to 4 lines and let it be completed directly on main with zero subagent spend and zero shared edits.",
+        "Testing single-digit decrements through the real ALU plus checking min(d_push, d_pop) === 1 on every LIFO constraint independently proves global minimality."
+      ],
+      "startedAt": "2026-11-27T08:06:19Z",
+      "verifiedAt": "2026-12-03T01:08:44Z",
+      "humanWaitSeconds": 492720
     }
   ]
 }
