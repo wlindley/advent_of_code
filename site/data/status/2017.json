@@ -876,6 +876,44 @@
       ],
       "startedAt": "2026-12-03T11:58:01Z",
       "verifiedAt": "2026-12-03T12:00:07Z"
+    },
+    {
+      "year": 2017,
+      "day": 24,
+      "part": 1,
+      "title": "Electromagnetic Moat",
+      "puzzleUrl": "https://adventofcode.com/2017/day/24",
+      "status": "solved",
+      "summary": "Chain magnetic port components starting from port 0 without reuse to maximize the total bridge strength.",
+      "algorithmSummary": "Backtracking DFS with self-loop dominance (consuming all unused a === b self-loops on first arrival at a port) paired with polymorphic BridgeObjectivePolicy (STRONGEST_BRIDGE_POLICY / pre-built LONGEST_STRONGEST_POLICY) in 2017/day24/shared/ (17.62 ms -> 1,906): light-mode BridgeSpanView + BridgeVisualizer playback, differentially verified against an independent naive backtracking DFS oracle.",
+      "complexity": "O(N!) worst-case backtracking heavily pruned by port connectivity (~169k states in 17 ms), O(N) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 17.62,
+      "attemptsCount": 1,
+      "learnings": [
+        "Separating self-loops (a === b) from regular adjacency buckets and greedily consuming them on first arrival eliminates duplicate-edge bugs and accelerates both strength-optimal and length-optimal bridge DFS to 17 ms."
+      ],
+      "startedAt": "2026-12-03T12:01:38Z",
+      "verifiedAt": "2026-12-03T12:07:21Z"
+    },
+    {
+      "year": 2017,
+      "day": 24,
+      "part": 2,
+      "title": "Electromagnetic Moat",
+      "puzzleUrl": "https://adventofcode.com/2017/day/24#part2",
+      "status": "solved",
+      "summary": "Build the longest possible bridge of magnetic components starting from port 0 and report the strength of the strongest longest bridge.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day24/shared/ binding LONGEST_STRONGEST_POLICY into ElectromagneticMoatSolver and BridgeVisualizer (16.82 ms -> 1,824, length 36): zero edits to shared/ or part1/.",
+      "complexity": "O(N!) worst-case backtracking pruned by port connectivity, O(N) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 16.82,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building LONGEST_STRONGEST_POLICY in 2017/day24/shared/ completed Part 2 directly on main in 16.82 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T12:07:21Z",
+      "verifiedAt": "2026-12-03T12:09:22Z"
     }
   ]
 }
