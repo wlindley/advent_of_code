@@ -39,6 +39,44 @@
       ],
       "startedAt": "2026-12-03T07:44:06Z",
       "verifiedAt": "2026-12-03T07:46:31Z"
+    },
+    {
+      "year": 2017,
+      "day": 2,
+      "part": 1,
+      "title": "Corruption Checksum",
+      "puzzleUrl": "https://adventofcode.com/2017/day/2",
+      "status": "solved",
+      "summary": "Compute the spreadsheet checksum by summing the difference between the largest and smallest value in each row.",
+      "algorithmSummary": "Whitespace-delimited integer grid parser paired with polymorphic RowChecksumPolicy (MIN_MAX_DIFF_POLICY / pre-built EVEN_DIVISOR_POLICY) and CorruptionChecksumSolver in 2017/day02/shared/ (0.32 ms -> 58,975): light-mode SpreadsheetView + ChecksumVisualizer playback highlighting each row's selected pair and running total, verified across official Part 1 (18) and Part 2 (9) examples.",
+      "complexity": "O(R * C) Part 1 / O(R * C^2) Part 2 time, O(R * C) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.32,
+      "attemptsCount": 1,
+      "learnings": [
+        "Encapsulating per-row evaluation behind RowChecksumPolicy with explicit primaryCol/secondaryCol metadata shared both the solver and the spreadsheet highlight visualizer with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-03T07:47:44Z",
+      "verifiedAt": "2026-12-03T07:56:15Z"
+    },
+    {
+      "year": 2017,
+      "day": 2,
+      "part": 2,
+      "title": "Corruption Checksum",
+      "puzzleUrl": "https://adventofcode.com/2017/day/2#part2",
+      "status": "solved",
+      "summary": "Find the unique evenly divisible pair of values in each spreadsheet row, divide the larger by the smaller, and sum all row quotients.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day02/shared/ binding EVEN_DIVISOR_POLICY into CorruptionChecksumSolver and ChecksumVisualizer (0.37 ms -> 308): zero edits to shared/ or part1/.",
+      "complexity": "O(R * C^2) time and O(R * C) space for R rows and C columns",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.37,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building EVEN_DIVISOR_POLICY in 2017/day02/shared/ completed Part 2 directly on main in 0.37 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T07:56:15Z",
+      "verifiedAt": "2026-12-03T07:58:25Z"
     }
   ]
 }
