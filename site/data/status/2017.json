@@ -419,6 +419,44 @@
       ],
       "startedAt": "2026-12-03T09:36:51Z",
       "verifiedAt": "2026-12-03T09:39:18Z"
+    },
+    {
+      "year": 2017,
+      "day": 12,
+      "part": 1,
+      "title": "Digital Plumber",
+      "puzzleUrl": "https://adventofcode.com/2017/day/12",
+      "status": "solved",
+      "summary": "Parse an undirected program-pipe adjacency list and compute how many programs belong to the connected component containing program ID 0.",
+      "algorithmSummary": "Direct reuse of shared/core DisjointSet over compact program indices paired with polymorphic PlumbingMetricPolicy (GROUP_ZERO_SIZE_POLICY / pre-built TOTAL_GROUPS_POLICY) in 2017/day12/shared/ (3.30 ms -> 145): light-mode PipeGroupsView + PlumbingVisualizer playback, differentially verified against an independent BFS oracle on a 25-node random graph.",
+      "complexity": "O(N + E * alpha(N)) time for N programs and E pipe links, O(N + E) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 3.3,
+      "attemptsCount": 1,
+      "learnings": [
+        "Direct reuse of shared/core DisjointSet answers both group-0 size (145) and total component count (207) in one pass with zero custom union-find code."
+      ],
+      "startedAt": "2026-12-03T09:40:50Z",
+      "verifiedAt": "2026-12-03T09:46:36Z"
+    },
+    {
+      "year": 2017,
+      "day": 12,
+      "part": 2,
+      "title": "Digital Plumber",
+      "puzzleUrl": "https://adventofcode.com/2017/day/12#part2",
+      "status": "solved",
+      "summary": "Count the total number of disconnected communication groups formed across all programs and bidirectional pipes.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day12/shared/ binding TOTAL_GROUPS_POLICY into DigitalPlumberSolver and PlumbingVisualizer (3.96 ms -> 207): zero edits to shared/ or part1/.",
+      "complexity": "O(N + E * alpha(N)) time and O(N + E) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 3.96,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building TOTAL_GROUPS_POLICY in 2017/day12/shared/ completed Part 2 directly on main in 3.96 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T09:46:36Z",
+      "verifiedAt": "2026-12-03T09:49:13Z"
     }
   ]
 }
