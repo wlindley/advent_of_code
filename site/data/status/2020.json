@@ -966,6 +966,45 @@
       ],
       "startedAt": "2026-12-03T02:09:50Z",
       "verifiedAt": "2026-12-03T02:11:49Z"
+    },
+    {
+      "year": 2020,
+      "day": 25,
+      "part": 1,
+      "title": "Combo Breaker",
+      "puzzleUrl": "https://adventofcode.com/2020/day/25",
+      "status": "solved",
+      "summary": "Reverse-engineer the RFID card and hotel door Diffie-Hellman loop sizes modulo 20201227 and compute their shared encryption key.",
+      "algorithmSummary": "Shared-table Baby-Step Giant-Step (BSGS) discrete logarithm modulo prime 20201227 (stride 4,495, reusing shared/core modInverseBigInt) + exact BigInt binary modular exponentiation in 2020/day25/shared/ (0.87 ms -> 290,487): immutable HandshakeKeys, bounded 4-phase BSGS trace (baby, giant-card, giant-door, derive), light-mode HandshakeDiagramSvg playback visualizer, verified across the official example (5764801 / 17807724 -> loop 8 / 11 -> 14,897,079), Diffie-Hellman symmetry, loop-size-0 boundary, small-modulus linear oracle, and non-generator unsolvable discrete-log rejection.",
+      "complexity": "O(sqrt(P)) time and O(sqrt(P)) space for P = 20,201,227",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.87,
+      "attemptsCount": 1,
+      "learnings": [
+        "Building the 4,495-entry baby-step table once and searching both RFID card and hotel door public keys against it solves Day 25 in 0.87 ms with zero subagent spend.",
+        "Testing a non-generator base (6 mod 7, order 2) exercises both baby-step duplicate retention and no-discrete-log RangeError rejection for 100% V8 branch coverage."
+      ],
+      "startedAt": "2026-12-03T02:12:04Z",
+      "verifiedAt": "2026-12-03T02:15:34Z"
+    },
+    {
+      "year": 2020,
+      "day": 25,
+      "part": 2,
+      "title": "Combo Breaker",
+      "puzzleUrl": "https://adventofcode.com/2020/day/25#part2",
+      "status": "solved",
+      "summary": "Advent of Code 2020 finale star: pay the 50-star resort deposit using the 49 collected stars plus the reindeer starfish coin to claim the 50th star.",
+      "algorithmSummary": "Thin composition reusing shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer (0.04 ms -> 0): verifies all 49 prerequisite stars and illuminates the 50-star 2020 canopy across Days 1-25.",
+      "complexity": "O(1) verification, O(S) illumination trace",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.04,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer completed the 50th star of Advent of Code 2020 directly on main with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T02:15:34Z",
+      "verifiedAt": "2026-12-03T02:17:17Z"
     }
   ]
 }
