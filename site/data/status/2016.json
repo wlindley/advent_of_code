@@ -39,6 +39,44 @@
       ],
       "startedAt": "2026-12-03T12:29:16Z",
       "verifiedAt": "2026-12-03T12:31:08Z"
+    },
+    {
+      "year": 2016,
+      "day": 2,
+      "part": 1,
+      "title": "Bathroom Security",
+      "puzzleUrl": "https://adventofcode.com/2016/day/2",
+      "status": "solved",
+      "summary": "Follow per-line U/D/L/R steps on a 3x3 numeric keypad starting from 5, ignoring out-of-bounds moves, to record the bathroom code.",
+      "algorithmSummary": "Polymorphic KeypadLayout (STANDARD_KEYPAD / pre-built DIAMOND_KEYPAD) paired with BathroomSecuritySolver in 2016/day02/shared/ (1.17 ms -> 45973): light-mode tactile KeypadView + KeypadVisualizer playback.",
+      "complexity": "O(M) time and O(M) trace snapshot space for M total moves",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.17,
+      "attemptsCount": 1,
+      "learnings": [
+        "Encoding valid keypad buttons as a nullable 2D matrix in KeypadLayout unifies standard 3x3 and diamond 5x5 boundary checks into a single cells[nr]?.[nc] !== null guard with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-03T12:32:39Z",
+      "verifiedAt": "2026-12-03T12:41:08Z"
+    },
+    {
+      "year": 2016,
+      "day": 2,
+      "part": 2,
+      "title": "Bathroom Security",
+      "puzzleUrl": "https://adventofcode.com/2016/day/2#part2",
+      "status": "solved",
+      "summary": "Follow per-line U/D/L/R steps on the 5x5 diamond keypad (1..9, A..D) starting from 5 to record the bathroom code.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day02/shared/ binding DIAMOND_KEYPAD into BathroomSecuritySolver and KeypadVisualizer (0.73 ms -> 27CA4): zero edits to shared/ or part1/.",
+      "complexity": "O(M) time and O(M) trace snapshot space for M total moves",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.73,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building DIAMOND_KEYPAD and diamond-grid rendering in 2016/day02/shared/ completed Part 2 directly on main in 0.73 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T12:41:08Z",
+      "verifiedAt": "2026-12-03T12:43:55Z"
     }
   ]
 }
