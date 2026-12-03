@@ -345,6 +345,44 @@
       ],
       "startedAt": "2026-12-03T04:09:00Z",
       "verifiedAt": "2026-12-03T04:10:59Z"
+    },
+    {
+      "year": 2018,
+      "day": 10,
+      "part": 1,
+      "title": "The Stars Align",
+      "puzzleUrl": "https://adventofcode.com/2018/day/10",
+      "status": "solved",
+      "summary": "Fast-forward moving star points in the sky until they converge into their tightest bounding box and decode the resulting ASCII-art message.",
+      "algorithmSummary": "Closed-form least-squares convergence-time estimate refined by unimodal local bounding-box area search paired with a dedicated 6x10 tall bitmap OCR decoder and polymorphic StarAlignmentPolicy (SKY_MESSAGE_POLICY for Part 1, pre-built ALIGNMENT_TIME_POLICY for zero-churn Part 2) in 2018/day10/shared/ (1.39 ms -> KZHGRJGZ): light-mode StarSkySvg starfield with velocity trails + StarsVisualizer playback around alignment time t*, verified across the official HI example (t=3), synthetic 6x10 multi-letter sky messages, and negative/stationary point edge cases.",
+      "complexity": "O(N + W * H) time and O(N + W * H) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.39,
+      "attemptsCount": 1,
+      "learnings": [
+        "Estimating alignment time analytically via variance-minimization t0 = round(-sum((x_i - meanX)*(vx_i - meanVx)) / sum((vx_i - meanVx)^2)) jumps straight to within a few seconds of t* in O(N) time even for arbitrary large travel times, followed by exact local area minimization."
+      ],
+      "startedAt": "2026-12-03T04:11:10Z",
+      "verifiedAt": "2026-12-03T04:16:05Z"
+    },
+    {
+      "year": 2018,
+      "day": 10,
+      "part": 2,
+      "title": "The Stars Align",
+      "puzzleUrl": "https://adventofcode.com/2018/day/10#part2",
+      "status": "solved",
+      "summary": "Determine the exact number of seconds the Elves would have needed to wait for the moving stars to align and spell the message.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day10/shared/ binding ALIGNMENT_TIME_POLICY into StarAlignmentSolver and StarsVisualizer (1.09 ms -> 10,932s): zero edits to shared/ or part1/, computes exact minimum-area alignment timestamp in O(N) time.",
+      "complexity": "O(N + W * H) time and O(N + W * H) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.09,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building ALIGNMENT_TIME_POLICY in 2018/day10/shared/ completed Part 2 directly on main in 1.09 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T04:16:05Z",
+      "verifiedAt": "2026-12-03T04:19:31Z"
     }
   ]
 }
