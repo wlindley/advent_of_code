@@ -10,6 +10,13 @@ export interface IoChannel {
 }
 
 const MAX_ASCII_CODE = 127;
+const MAX_ASCII_BIGINT = 127n;
+
+/** Output payload combining drained ASCII log text with an optional trailing non-ASCII BigInt value. */
+export interface AsciiValueOutput {
+  readonly asciiLog: string;
+  readonly value: bigint | null;
+}
 
 /** O(1) cursor-indexed FIFO input queue and append-only output buffer. */
 export class BufferedIoChannel implements IoChannel {
@@ -90,5 +97,34 @@ export class CursorIoChannel extends BufferedIoChannel {
       }
       this.pushInput(BigInt(code));
     }
+  }
+
+  drainAscii(): string {
+    const chars: string[] = [];
+    for (const value of this.drainOutputs()) {
+      if (value < 0n || value > MAX_ASCII_BIGINT) {
+        throw new RangeError(`Non-ASCII output value ${value}`);
+      }
+      chars.push(String.fromCharCode(Number(value)));
+    }
+    return chars.join('');
+  }
+
+  drainAsciiWithValue(valueLabel: string): AsciiValueOutput {
+    const chars: string[] = [];
+    let nonAscii: bigint | null = null;
+    for (const value of this.drainOutputs()) {
+      if (value < 0n) {
+        throw new RangeError(`Negative output value ${value}`);
+      }
+      if (value <= MAX_ASCII_BIGINT) {
+        chars.push(String.fromCharCode(Number(value)));
+      } else if (nonAscii !== null) {
+        throw new Error(`Multiple ${valueLabel} values in output`);
+      } else {
+        nonAscii = value;
+      }
+    }
+    return Object.freeze({ asciiLog: chars.join(''), value: nonAscii });
   }
 }
