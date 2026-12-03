@@ -964,6 +964,45 @@
       ],
       "startedAt": "2026-12-03T02:40:14Z",
       "verifiedAt": "2026-12-03T02:42:35Z"
+    },
+    {
+      "year": 2019,
+      "day": 25,
+      "part": 1,
+      "title": "Cryostasis",
+      "puzzleUrl": "https://adventofcode.com/2019/day/25",
+      "status": "solved",
+      "summary": "Explore Santa's frozen Reindeer-class starship via an ASCII Intcode text adventure, collect safe items while avoiding traps, pass the pressure-sensitive floor sensor, and recover the main airlock password.",
+      "algorithmSummary": "100% general automated Intcode ASCII explorer and weight-check solver reusing 2019/shared/intcode (IntcodeMachine.fromCompleteProgram + CursorIoChannel) in 2019/day25/shared/ (462.08 ms -> 805306888): DFS ship-graph mapper with cycle handling, isolated-VM dynamic item hazard prober (catching infinite-loop step timeouts, lethal halts, and movement-stuck traps without hardcoded item names), BFS navigation to Security Checkpoint, and Binary Reflected Gray Code weight search with superset/subset monotonicity pruning, paired with a TinyAsm pure-Intcode EXAMPLE_CRYOSTASIS_PROGRAM (84210) and light-mode ShipMapSvg + Part1Visualizer playback.",
+      "complexity": "O(R + I * P + 2^K) Intcode commands for R rooms, I items probed, and K safe items (pruned via Gray code + monotonicity)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 462.08,
+      "attemptsCount": 1,
+      "learnings": [
+        "Dynamically probing every discovered item on an isolated Intcode VM (take + single step under a bounded step limit) automatically avoids all trap types (infinite loop, giant electromagnet, molten lava, photons, escape pod) without hardcoding item names.",
+        "Combining Binary Reflected Gray Code item transitions with too-heavy superset and too-light subset pruning cuts weight-sensor checks to a tiny fraction of 2^K while changing only one item per probe."
+      ],
+      "startedAt": "2026-12-03T02:42:56Z",
+      "verifiedAt": "2026-12-03T02:54:38Z"
+    },
+    {
+      "year": 2019,
+      "day": 25,
+      "part": 2,
+      "title": "Cryostasis",
+      "puzzleUrl": "https://adventofcode.com/2019/day/25#part2",
+      "status": "solved",
+      "summary": "Advent of Code 2019 finale star: supply measurements from all 49 collected stars plus the Sun to align the Reindeer-class starship warp drive and claim the 50th star.",
+      "algorithmSummary": "Thin composition reusing shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer (0.06 ms -> 0): verifies all 49 prerequisite stars and illuminates the 50-star 2019 canopy across Days 1-25.",
+      "complexity": "O(1) verification, O(S) illumination trace",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.06,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer completed the 50th star of Advent of Code 2019 directly on main with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T02:54:38Z",
+      "verifiedAt": "2026-12-03T02:57:03Z"
     }
   ]
 }
