@@ -647,6 +647,45 @@
       ],
       "startedAt": "2026-12-03T10:47:19Z",
       "verifiedAt": "2026-12-03T10:49:24Z"
+    },
+    {
+      "year": 2017,
+      "day": 18,
+      "part": 1,
+      "title": "Duet",
+      "puzzleUrl": "https://adventofcode.com/2017/day/18",
+      "status": "solved",
+      "summary": "Execute single-VM sound assembly instructions over exact integer registers and report the first frequency recovered by a non-zero rcv.",
+      "algorithmSummary": "BigInt-backed DuetVm with total BinaryArithOp dispatch, null sound sentinel, O(1) cursor-backed FifoQueue, and polymorphic DuetExecutionPolicy (SOUND_RECOVERY_POLICY / pre-built DUAL_CHANNEL_POLICY) in 2017/day18/shared/ (1.14 ms -> 1,187): light-mode DuetStageView + DuetVisualizer playback, verified across 3 KPN schedulers (lockstep, greedy-p0, greedy-p1).",
+      "complexity": "O(T) time and O(P + R + Q) space for T steps, P instructions, R registers, and queue depth Q",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.14,
+      "attemptsCount": 1,
+      "learnings": [
+        "Modeling rcv as an Operand in the shared parser and validating reg-only targets inside DUAL_CHANNEL_POLICY handles Part 1 literal rcv edge cases cleanly while preserving zero-churn Part 2 reuse.",
+        "Cross-checking Part 2 under lockstep, greedy-p0, and greedy-p1 schedulers verifies Kahn Process Network confluence (all 3 yield 5,969 sends in 116,669 steps)."
+      ],
+      "startedAt": "2026-12-03T10:50:58Z",
+      "verifiedAt": "2026-12-03T11:04:34Z"
+    },
+    {
+      "year": 2017,
+      "day": 18,
+      "part": 2,
+      "title": "Duet",
+      "puzzleUrl": "https://adventofcode.com/2017/day/18#part2",
+      "status": "solved",
+      "summary": "Run two concurrent Duet VMs (p = 0 and p = 1) over FIFO message queues and count how many values Program 1 sends before both programs terminate or deadlock.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day18/shared/ binding DUAL_CHANNEL_POLICY into DuetSolver and DuetVisualizer (17.09 ms -> 5,969): zero edits to shared/ or part1/.",
+      "complexity": "O(T) time and O(P + R + Q) space (~116.7k total VM steps in 17 ms)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 17.09,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building DUAL_CHANNEL_POLICY and dual-VM channel inspection in 2017/day18/shared/ completed Part 2 directly on main in 17.09 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T11:04:34Z",
+      "verifiedAt": "2026-12-03T11:06:22Z"
     }
   ]
 }
