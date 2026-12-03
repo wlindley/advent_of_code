@@ -77,6 +77,44 @@
       ],
       "startedAt": "2026-12-03T07:56:15Z",
       "verifiedAt": "2026-12-03T07:58:25Z"
+    },
+    {
+      "year": 2017,
+      "day": 3,
+      "part": 1,
+      "title": "Spiral Memory",
+      "puzzleUrl": "https://adventofcode.com/2017/day/3",
+      "status": "solved",
+      "summary": "Compute the Manhattan distance from a numbered Ulam-spiral memory square back to the central access port at square 1.",
+      "algorithmSummary": "Exact O(1) spiralCoords using shared/core bigintIsqrt for zero-rounding ring determination and closed-form 4-leg projection, paired with polymorphic SpiralPolicy (MANHATTAN_DISTANCE_POLICY / pre-built STRESS_TEST_POLICY reusing DIRS_8) in 2017/day03/shared/ (0.12 ms -> 430): HiDPI Canvas 2D SpiralCanvas reusing shared/viz/canvasTokens + SpiralVisualizer playback, differentially verified against a step-by-step spiral walker over n = 1..500.",
+      "complexity": "O(1) Part 1 / O(log N) Part 2 cells written",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.12,
+      "attemptsCount": 1,
+      "learnings": [
+        "Using shared/core bigintIsqrt(BigInt(n - 1)) computes the exact spiral ring k = floor((isqrt(n - 1) + 1) / 2) in O(1) without floating-point boundary rounding, and works cleanly even past 2^31."
+      ],
+      "startedAt": "2026-12-03T08:00:02Z",
+      "verifiedAt": "2026-12-03T08:09:34Z"
+    },
+    {
+      "year": 2017,
+      "day": 3,
+      "part": 2,
+      "title": "Spiral Memory",
+      "puzzleUrl": "https://adventofcode.com/2017/day/3#part2",
+      "status": "solved",
+      "summary": "Populate the memory spiral by writing the sum of all 8 adjacent written neighbors at each square, finding the first value strictly larger than the puzzle input.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day03/shared/ binding STRESS_TEST_POLICY into SpiralMemorySolver and SpiralVisualizer (0.38 ms -> 312,453): zero edits to shared/ or part1/.",
+      "complexity": "O(log N) cells written (~65 cells for N = 312,051)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.38,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building STRESS_TEST_POLICY with shared/core DIRS_8 neighbor summation in 2017/day03/shared/ completed Part 2 directly on main in 0.38 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T08:09:34Z",
+      "verifiedAt": "2026-12-03T08:11:33Z"
     }
   ]
 }
