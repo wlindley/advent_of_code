@@ -536,6 +536,44 @@
       ],
       "startedAt": "2026-12-03T15:19:39Z",
       "verifiedAt": "2026-12-03T15:23:00Z"
+    },
+    {
+      "year": 2016,
+      "day": 15,
+      "part": 1,
+      "title": "Timing is Everything",
+      "puzzleUrl": "https://adventofcode.com/2016/day/15",
+      "status": "solved",
+      "summary": "Find the earliest integer button-press time when a falling capsule passes through slot 0 of every rotating disc.",
+      "algorithmSummary": "Directly reused shared/core/crt.ts (solveCongruences + modPositiveBigInt) paired with polymorphic SculpturePolicy (STANDARD_SCULPTURE_POLICY / pre-built EXTRA_11_SLOT_DISC_POLICY) in 2016/day15/shared/ (0.33 ms -> 121834): DiscShaftView + SculptureVisualizer playback.",
+      "complexity": "O(N log M) BigInt generalized CRT across N discs with combined modulus M",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.33,
+      "attemptsCount": 1,
+      "learnings": [
+        "Directly reusing shared/core/crt.ts solveCongruences turned each disc's alignment condition t ≡ -(id + startPosition) (mod positions) into an exact < 0.4 ms BigInt solution for both parts."
+      ],
+      "startedAt": "2026-12-03T15:24:48Z",
+      "verifiedAt": "2026-12-03T15:28:57Z"
+    },
+    {
+      "year": 2016,
+      "day": 15,
+      "part": 2,
+      "title": "Timing is Everything",
+      "puzzleUrl": "https://adventofcode.com/2016/day/15#part2",
+      "status": "solved",
+      "summary": "Append a new 11-position disc starting at position 0 below the bottom disc and compute the earliest press time for a clean capsule drop.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day15/shared/ binding EXTRA_11_SLOT_DISC_POLICY into KineticSculptureSolver and SculptureVisualizer (0.35 ms -> 3208099): zero edits to shared/ or part1/.",
+      "complexity": "O(N log M) BigInt generalized CRT across N + 1 discs with combined modulus M",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.35,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building EXTRA_11_SLOT_DISC_POLICY in 2016/day15/shared/ completed Part 2 directly on main in 0.35 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T15:28:57Z",
+      "verifiedAt": "2026-12-03T15:32:55Z"
     }
   ]
 }
