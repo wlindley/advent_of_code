@@ -1,6 +1,6 @@
 # Advent of Code — Learnings & Playbook
 
-High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live), 2025, 2024, 2023, 2022, 2021, 2020, and 2019 (328/328 consecutive first-try stars across completed years, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
+High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live), 2025, 2024, 2023, 2022, 2021, 2020, 2019, and 2018 (384/384 consecutive first-try stars, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
 
 ---
 
@@ -15,15 +15,16 @@ Check here before writing day-local helpers. Work sequentially 1 year at a time 
 - **`rational.ts`**: immutable `BigInt` `Rational`, `gcdBigInt`, `lcmBigInt`, `floorDiv`, `ceilDiv`.
 - **`linear.ts`**: `RationalLinearSystem` (incremental exact Gauss-Jordan RREF solver over arbitrary-precision `Rational`s).
 - **`interval.ts`**: immutable `BigInt` `ClosedInterval` and `IntervalUnion` (`contains`, `findContaining`, `totalLength`). *Trap*: `IntervalUnion` coalesces integer-adjacent ranges (`[2,3] ∪ [4,5]`), so use `ClosedInterval` directly for pairwise overlap/containment checks.
-- **`grid.ts`**: immutable `Grid2D<T>`, `DIRS_4`, `DIRS_8`, `GridDelta` (preserves significant spaces by stripping only trailing line endings).
+- **`grid.ts` & `summedAreaTable.ts`**: immutable `Grid2D<T>`, `DIRS_4`, `DIRS_8`, `GridDelta` (preserves significant spaces by stripping only trailing line endings); `SummedAreaTable2D` (`fromGrid`, `rectSum`, `rectSumUnchecked` for `O(1)` 2D axis-aligned rectangle queries).
 - **`collections.ts` & `heap.ts`**: `countFrequencies<T>` (prototype-safe `Map<T, number>` tally), `MinHeap<T>` (binary min-heap with custom comparator for Dijkstra, A*, and priority-queue searches), and `selectTopK<T>` (bounded `O(M log k)` best-first top-K selector).
 - **`disjointSet.ts`**: `Int32Array`-backed `DisjointSet` (iterative path compression, union-by-size, `componentCount`, `componentSizes`).
 - **`dag.ts`**: immutable `DirectedGraph<T>` (`relevantSubgraph`, iterative Kahn `topologicalOrder`, `BigInt` `countPaths` with R-scoped cycle detection).
 - **`gf2.ts`**: arbitrary-width `BigInt` `Gf2LinearSystem` (Gauss-Jordan RREF, nullspace basis, Gray-code `minWeightSolution`) and `bitCount`.
 - **`trace.ts`**: `validateMaxSteps`, `sampleTraceIndices` (endpoint-preserving uniform sampling).
 
-### `2019/shared/intcode/` (Year-scoped Intcode VM)
-- **`io.ts`**, **`machine.ts`**, **`memory.ts`**, **`sparseMemory.ts`**, **`modes.ts`**, **`opcodes.ts`**, **`program.ts`**: `IntcodeMachine`, `IntcodeProgram`, `SparseIntcodeMemory`, `IoChannel`, `BufferedIoChannel`, and `CursorIoChannel` (`O(1)` input + output drain cursors, `pendingOutputCount`, `takeOutput`, `drainOutputs`, `pushAscii`, `drainAscii`, `drainAsciiWithValue`).
+### `2019/shared/intcode/` & `2018/shared/wristDevice/` (Year-scoped VMs)
+- **`2019/shared/intcode/`**: `IntcodeMachine`, `IntcodeProgram`, `SparseIntcodeMemory`, `IoChannel`, `BufferedIoChannel`, and `CursorIoChannel` (`O(1)` input + output drain cursors, `pendingOutputCount`, `takeOutput`, `drainOutputs`, `pushAscii`, `drainAscii`, `drainAsciiWithValue`).
+- **`2018/shared/wristDevice/`**: 16-opcode register machine (`opcodes.ts`: `OPCODE_NAMES`, `executeOpcode`) and `#ip`-bound symbolic program parser/stepper (`program.ts`: `parseWristProgram`, `stepWristProgram`), shared across 2018 Days 16, 19, and 21.
 
 ### `shared/viz/` (React UI primitives)
 - **`InputRunner`**, **`PlaybackControls`**, **`usePlayback`**, **`PuzzlePartManifest`**, **`VisualizerProps`**, **`FinaleCanopyVisualizer.tsx`** (pairs with `createFinaleSolver` so all Day 25 Part 2 finales are ~6-line domain + ~8-line viz wrappers), and **`canvasTokens.tsx`** (`resolveCanvasTheme`, `parseCssRgb`, `mixRgb`, `prepareHiDpiCanvas` for light-mode HiDPI Canvas 2D visualizers).

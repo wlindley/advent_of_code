@@ -916,6 +916,44 @@
       ],
       "startedAt": "2026-12-03T07:21:10Z",
       "verifiedAt": "2026-12-03T07:23:23Z"
+    },
+    {
+      "year": 2018,
+      "day": 25,
+      "part": 1,
+      "title": "Four-Dimensional Adventure",
+      "puzzleUrl": "https://adventofcode.com/2018/day/25",
+      "status": "solved",
+      "summary": "Cluster four-dimensional integer spacetime points into constellations connected by chains of L1 Manhattan distance <= 3 and count total constellations.",
+      "algorithmSummary": "Pairwise 4D L1 proximity clustering directly reusing shared/core DisjointSet to build a minimal spanning forest and count connected components in 2018/day25/shared/ (9.13 ms -> 388): HiDPI dual-plane orthographic ConstellationCanvas (XY + ZT projections) reusing shared/viz/canvasTokens + ConstellationVisualizer playback, differentially verified against an independent adjacency-BFS oracle across all 4 official examples (2, 4, 3, 8), bridge-point merges, and 25 seeded PRNG 4D point clouds.",
+      "complexity": "O(N^2 * alpha(N)) time, O(N) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 9.13,
+      "attemptsCount": 1,
+      "learnings": [
+        "Direct reuse of shared/core DisjointSet and recording spanning-forest union edges gave both a <10 ms exact solver and an intuitive constellation-merging playback trace with zero custom union-find code."
+      ],
+      "startedAt": "2026-12-03T07:24:50Z",
+      "verifiedAt": "2026-12-03T07:31:40Z"
+    },
+    {
+      "year": 2018,
+      "day": 25,
+      "part": 2,
+      "title": "Four-Dimensional Adventure",
+      "puzzleUrl": "https://adventofcode.com/2018/day/25#part2",
+      "status": "solved",
+      "summary": "Advent of Code 2018 finale star: align the portal with all 49 collected stars to trigger the underflow and claim the 50th star.",
+      "algorithmSummary": "Direct reuse of shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer (verified live on adventofcode.com, completing Advent of Code 2018 at 50/50 first-try stars).",
+      "complexity": "O(1) verification, O(S) illumination trace",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.01,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer completed the 2018 finale in minutes with 100% V8 coverage and 50/50 first-try stars across all 25 days."
+      ],
+      "startedAt": "2026-12-03T07:31:40Z",
+      "verifiedAt": "2026-12-03T07:33:19Z"
     }
   ]
 }
