@@ -457,6 +457,44 @@
       ],
       "startedAt": "2026-12-03T09:46:36Z",
       "verifiedAt": "2026-12-03T09:49:13Z"
+    },
+    {
+      "year": 2017,
+      "day": 13,
+      "part": 1,
+      "title": "Packet Scanners",
+      "puzzleUrl": "https://adventofcode.com/2017/day/13",
+      "status": "solved",
+      "summary": "Simulate a packet entering a multi-layer firewall at picosecond 0 and sum depth * range for every layer whose oscillating scanner catches it at row 0.",
+      "algorithmSummary": "Closed-form scanner triangle wave with period 2 * (range - 1) paired with polymorphic FirewallPolicy (IMMEDIATE_SEVERITY_POLICY / pre-built SAFE_DELAY_POLICY) in 2017/day13/shared/ (0.26 ms -> 748): HiDPI Canvas 2D FirewallCanvas reusing shared/viz/canvasTokens + FirewallVisualizer playback, verified on official examples (24 and delay 10).",
+      "complexity": "O(L) time for L firewall layers, O(L) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.26,
+      "attemptsCount": 1,
+      "learnings": [
+        "Sorting layers by ascending scanner period lets Part 2 reject colliding delays on the first layer check in almost every candidate, finding delay 3,873,662 in 23 ms."
+      ],
+      "startedAt": "2026-12-03T09:50:40Z",
+      "verifiedAt": "2026-12-03T09:59:55Z"
+    },
+    {
+      "year": 2017,
+      "day": 13,
+      "part": 2,
+      "title": "Packet Scanners",
+      "puzzleUrl": "https://adventofcode.com/2017/day/13#part2",
+      "status": "solved",
+      "summary": "Find the fewest picoseconds to delay entering the firewall so the packet crosses every layer without ever being caught (including at depth 0).",
+      "algorithmSummary": "Zero-churn reuse of 2017/day13/shared/ binding SAFE_DELAY_POLICY into PacketScannersSolver and FirewallVisualizer (22.95 ms -> 3,873,662): zero edits to shared/ or part1/.",
+      "complexity": "O(D * L_eff) time for minimum safe delay D and low average checked layers L_eff, O(L) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 22.95,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building SAFE_DELAY_POLICY in 2017/day13/shared/ completed Part 2 directly on main in 22.95 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T09:59:55Z",
+      "verifiedAt": "2026-12-03T10:03:49Z"
     }
   ]
 }
