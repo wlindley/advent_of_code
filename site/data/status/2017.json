@@ -609,6 +609,44 @@
       ],
       "startedAt": "2026-12-03T10:36:55Z",
       "verifiedAt": "2026-12-03T10:38:46Z"
+    },
+    {
+      "year": 2017,
+      "day": 17,
+      "part": 1,
+      "title": "Spinlock",
+      "puzzleUrl": "https://adventofcode.com/2017/day/17",
+      "status": "solved",
+      "summary": "Step forward around a growing circular buffer 2,017 times, inserting each value after the stepped position, and report the element immediately after 2017.",
+      "algorithmSummary": "Circular buffer simulation paired with O(stepSize * log N) non-wrapping batch skip-ahead tracking for index-1 overwrites and polymorphic SpinlockPolicy (AFTER_LAST_POLICY / pre-built AFTER_ZERO_POLICY) in 2017/day17/shared/ (0.38 ms -> 1,025): HiDPI Canvas 2D SpinlockRingCanvas reusing shared/viz/canvasTokens + SpinlockVisualizer playback, differentially verified across stepSize = 1..10.",
+      "complexity": "O(N^2) Part 1 (N=2,017) / O(stepSize * log N) Part 2 (N=50,000,000), O(N) / O(1) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.38,
+      "attemptsCount": 1,
+      "learnings": [
+        "Skipping entire non-wrapping runs via floor((len - pos - 1) / stepSize) collapses 50,000,000 Part 2 insertions to ~6,500 loop iterations and solves in 0.45 ms with zero buffer allocation."
+      ],
+      "startedAt": "2026-12-03T10:40:32Z",
+      "verifiedAt": "2026-12-03T10:47:19Z"
+    },
+    {
+      "year": 2017,
+      "day": 17,
+      "part": 2,
+      "title": "Spinlock",
+      "puzzleUrl": "https://adventofcode.com/2017/day/17#part2",
+      "status": "solved",
+      "summary": "Identify the value standing immediately after 0 in the circular spinlock buffer the moment value 50,000,000 is inserted.",
+      "algorithmSummary": "Zero-churn reuse of 2017/day17/shared/ binding AFTER_ZERO_POLICY into SpinlockSolver and SpinlockVisualizer (0.45 ms -> 37,803,463): zero edits to shared/ or part1/.",
+      "complexity": "O(stepSize * log N) time for N=50,000,000 insertions, O(1) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.45,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building AFTER_ZERO_POLICY and index-1 overwrite event tracing in 2017/day17/shared/ completed Part 2 directly on main in 0.45 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T10:47:19Z",
+      "verifiedAt": "2026-12-03T10:49:24Z"
     }
   ]
 }
