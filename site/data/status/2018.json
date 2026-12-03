@@ -574,6 +574,44 @@
       ],
       "startedAt": "2026-12-03T05:26:50Z",
       "verifiedAt": "2026-12-03T05:28:47Z"
+    },
+    {
+      "year": 2018,
+      "day": 16,
+      "part": 1,
+      "title": "Chronal Classification",
+      "puzzleUrl": "https://adventofcode.com/2018/day/16",
+      "status": "solved",
+      "summary": "Evaluate Before/Instruction/After register samples against all 16 wrist-device opcodes and count how many samples behave like three or more opcodes.",
+      "algorithmSummary": "Extracted reusable 16-opcode 2018/shared/wristDevice/ VM (operand-mode-validated execution + #ip program stepper ready for Days 19 & 21) paired with 16-bit candidate bitmasks, popcount32 singleton peeling, and polymorphic ClassificationPolicy (AMBIGUOUS_SAMPLES_POLICY / pre-built RUN_PROGRAM_POLICY) in 2018/day16/shared/ (6.77 ms -> 580): light-mode 16x16 OpcodeMatrixSvg + ClassificationVisualizer playback, verified across the official sample (addi, mulr, seti -> 1), multi-pass 16-opcode peeling, and conflict/ambiguity error boundaries.",
+      "complexity": "O(S * 16) Part 1 / O(S * 16 + 16^2 + P) Part 2 time",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 6.77,
+      "attemptsCount": 1,
+      "learnings": [
+        "Building 2018/shared/wristDevice/ up front with register-count-agnostic opcode handlers and #ip instruction-pointer support avoids duplicating the 16-opcode ISA across Days 16, 19, and 21."
+      ],
+      "startedAt": "2026-12-03T05:30:33Z",
+      "verifiedAt": "2026-12-03T05:39:40Z"
+    },
+    {
+      "year": 2018,
+      "day": 16,
+      "part": 2,
+      "title": "Chronal Classification",
+      "puzzleUrl": "https://adventofcode.com/2018/day/16#part2",
+      "status": "solved",
+      "summary": "Deduce the unique opcode number for each of the 16 wrist-device instructions, execute the test program from [0, 0, 0, 0], and return register 0.",
+      "algorithmSummary": "Zero-churn reuse of 2018/day16/shared/ binding RUN_PROGRAM_POLICY into ChronalClassificationSolver and ClassificationVisualizer (7.26 ms -> 537): zero edits to shared/ or part1/, intersects 16-bit candidate masks across all samples, peels singletons via shared/core popcount32, and runs the test program on 2018/shared/wristDevice.",
+      "complexity": "O(S * 16 + 16^2 + P) across S samples and P instructions",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 7.26,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building RUN_PROGRAM_POLICY and the 16x16 OpcodeMatrixSvg deduction animation in 2018/day16/shared/ completed Part 2 directly on main in 7.26 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T05:39:40Z",
+      "verifiedAt": "2026-12-03T05:41:34Z"
     }
   ]
 }
