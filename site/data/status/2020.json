@@ -946,6 +946,26 @@
       "startedAt": "2026-11-27T07:52:22Z",
       "verifiedAt": "2026-12-03T01:07:47Z",
       "humanWaitSeconds": 493078
+    },
+    {
+      "year": 2020,
+      "day": 24,
+      "part": 2,
+      "title": "Lobby Layout",
+      "puzzleUrl": "https://adventofcode.com/2020/day/24#part2",
+      "status": "solved",
+      "summary": "Evolve the initial black-and-white hexagonal lobby floor for 100 simultaneous cellular-automaton days and count how many tiles are black.",
+      "algorithmSummary": "Zero-churn reuse of 2020/day24/shared/ binding LIVING_EXHIBIT_POLICY (100 days) into LobbyLayoutSolver and LobbyVisualizer (12.17 ms -> 3,711 black tiles): zero edits to shared/ or part1/, padded double-buffered Uint8Array 6-neighbor axial hexagonal automaton expanding its active envelope monotonically, HiDPI Canvas 2D HexFloorCanvas using shared/viz/canvasTokens, verified across all 20 official Day 0-100 milestones (10 -> 15 -> ... -> 2,208), single-tile extinction (0), bounded trace sampling, and an independent sparse Set<string> hexagonal automaton oracle.",
+      "complexity": "O(D * (W + 2D) * (H + 2D)) time, O((W + 2D) * (H + 2D)) space for D = 100 days",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 12.17,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building LIVING_EXHIBIT_POLICY and HexFloorCanvas in day24/shared/ reduced Part 2's production code to 4 lines and solved 100 hexagonal automaton days in 12.17 ms directly on main with zero subagent spend.",
+        "Extracting shared/viz/canvasTokens.tsx removed duplicated CSS custom-property resolution and HiDPI DPR setup from HexFloorCanvas alongside 2021/day25 and 2021/day20."
+      ],
+      "startedAt": "2026-12-03T02:09:50Z",
+      "verifiedAt": "2026-12-03T02:11:49Z"
     }
   ]
 }
