@@ -343,6 +343,44 @@
       ],
       "startedAt": "2026-12-04T04:41:55Z",
       "verifiedAt": "2026-12-04T04:43:36Z"
+    },
+    {
+      "year": 2015,
+      "day": 10,
+      "part": 1,
+      "title": "Elves Look, Elves Say",
+      "puzzleUrl": "https://adventofcode.com/2015/day/10",
+      "status": "solved",
+      "summary": "Iteratively apply look-and-say run-length encoding 40 times to a decimal seed and report the resulting sequence length.",
+      "algorithmSummary": "Zero-string-churn Uint8Array single-pass run-length encoder with provably bounded 2*N pre-sized output buffers behind parameterized LookAndSaySolver(rounds) in 2015/day10/shared/ (2.77 ms -> 252594): HiDPI Canvas 2D GrowthChartCanvas (log10 length & Conway constant λ convergence) + LookAndSayVisualizer playback.",
+      "complexity": "O(N_total) time (~O(λ^40 * L0)) and O(L_final) typed-array space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.77,
+      "attemptsCount": 1,
+      "learnings": [
+        "Operating directly on Uint8Array bytes with a provably safe 2*N upper-bound output buffer (covering multi-digit run counts >= 10 without reallocation) runs 40 rounds in 2.77 ms and 50 rounds (3.58M digits) in 26.98 ms."
+      ],
+      "startedAt": "2026-12-04T04:45:29Z",
+      "verifiedAt": "2026-12-04T04:51:25Z"
+    },
+    {
+      "year": 2015,
+      "day": 10,
+      "part": 2,
+      "title": "Elves Look, Elves Say",
+      "puzzleUrl": "https://adventofcode.com/2015/day/10#part2",
+      "status": "solved",
+      "summary": "Apply look-and-say run-length encoding 50 times to the decimal seed and report the resulting sequence length.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day10/shared/ binding LookAndSaySolver(50) into Part2Visualizer (26.98 ms -> 3579328): zero edits to shared/ or part1/.",
+      "complexity": "O(N_total) time (~O(λ^50 * L0)) and O(L_final) typed-array space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 26.98,
+      "attemptsCount": 1,
+      "learnings": [
+        "Parameterizing LookAndSaySolver by rounds completed Part 2 directly on main in 26.98 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T04:51:25Z",
+      "verifiedAt": "2026-12-04T04:53:07Z"
     }
   ]
 }
