@@ -915,6 +915,44 @@
       ],
       "startedAt": "2026-12-04T15:40:06Z",
       "verifiedAt": "2026-12-04T15:43:57Z"
+    },
+    {
+      "year": 2015,
+      "day": 25,
+      "part": 1,
+      "title": "Let It Snow",
+      "puzzleUrl": "https://adventofcode.com/2015/day/25",
+      "status": "solved",
+      "summary": "Compute the weather machine copy-protection code at row 3010, column 3019 on the Cantor-diagonalized modular code grid.",
+      "algorithmSummary": "Closed-form BigInt Cantor diagonal indexing directly reusing shared/core/crt.ts modPowBigInt (20151125 * 252533^(index - 1) mod 33554393) in 2015/day25/shared/ (0.25 ms -> 8997277): HiDPI Canvas 2D WeatherMachineCanvas (6x6 Cantor diagonal sweep + binary exponentiation bit ribbon) + WeatherMachineVisualizer playback.",
+      "complexity": "O(log(row + col)) time and O(1) space via modular exponentiation",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.25,
+      "attemptsCount": 1,
+      "learnings": [
+        "Directly reusing shared/core/crt.ts modPowBigInt turns 18.17 million modular multiplications into 25 binary-exponentiation steps solving in 0.25 ms, verified byte-for-byte against an iterative loop."
+      ],
+      "startedAt": "2026-12-04T15:45:12Z",
+      "verifiedAt": "2026-12-04T15:51:39Z"
+    },
+    {
+      "year": 2015,
+      "day": 25,
+      "part": 2,
+      "title": "Let It Snow",
+      "puzzleUrl": "https://adventofcode.com/2015/day/25#part2",
+      "status": "solved",
+      "summary": "Advent of Code 2015 finale star: start Santa's weather machine with all 49 collected stars to claim the 50th star and complete the entire 2015-2026 archive.",
+      "algorithmSummary": "Direct reuse of shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer claiming the 50th star (0.01 ms -> 0).",
+      "complexity": "O(1) verification, O(S) illumination trace",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.01,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing shared/core/finale.ts createFinaleSolver(50) and FinaleCanopyVisualizer completed 2015 at 50/50 first-try stars (536/536 consecutive first-try verified stars across 2015-2026)."
+      ],
+      "startedAt": "2026-12-04T15:51:39Z",
+      "verifiedAt": "2026-12-04T15:52:21Z"
     }
   ]
 }
