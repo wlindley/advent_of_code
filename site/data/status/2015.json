@@ -191,6 +191,44 @@
       ],
       "startedAt": "2026-12-04T04:00:25Z",
       "verifiedAt": "2026-12-04T04:02:45Z"
+    },
+    {
+      "year": 2015,
+      "day": 6,
+      "part": 1,
+      "title": "Probably a Fire Hazard",
+      "puzzleUrl": "https://adventofcode.com/2015/day/6",
+      "status": "solved",
+      "summary": "Execute rectangular turn-on, turn-off, and toggle commands over a 1000x1000 binary holiday light grid and count how many lights end up lit.",
+      "algorithmSummary": "Flat Uint16Array(1,000,000) light grid paired with polymorphic LightControlPolicy (BINARY_LIGHT_POLICY / pre-built BRIGHTNESS_LIGHT_POLICY) using total Record<LightAction, RowMutator> dispatch in 2015/day06/shared/ (13.87 ms -> 569999): HiDPI Canvas 2D LightGridCanvas (100x100 downsampled heatmap) + LightGridVisualizer playback.",
+      "complexity": "O(N * area) time and O(gridSize^2) typed-array space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 13.87,
+      "attemptsCount": 1,
+      "learnings": [
+        "Using a flat Uint16Array(1,000,000) behind polymorphic BINARY_LIGHT_POLICY / BRIGHTNESS_LIGHT_POLICY solved both parts in ~14-21 ms while 10x10 downsampling kept Canvas 2D playback smooth."
+      ],
+      "startedAt": "2026-12-04T04:04:28Z",
+      "verifiedAt": "2026-12-04T04:10:23Z"
+    },
+    {
+      "year": 2015,
+      "day": 6,
+      "part": 2,
+      "title": "Probably a Fire Hazard",
+      "puzzleUrl": "https://adventofcode.com/2015/day/6#part2",
+      "status": "solved",
+      "summary": "Execute rectangular brightness controls (+1 on, -1 min 0 off, +2 toggle) across a 1000x1000 light grid and compute total brightness.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day06/shared/ binding BRIGHTNESS_LIGHT_POLICY into LightGridSolver and LightGridVisualizer (20.78 ms -> 17836115): zero edits to shared/ or part1/.",
+      "complexity": "O(N * area) time and O(gridSize^2) typed-array space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 20.78,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building BRIGHTNESS_LIGHT_POLICY in 2015/day06/shared/ completed Part 2 directly on main in 20.78 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T04:10:23Z",
+      "verifiedAt": "2026-12-04T04:12:31Z"
     }
   ]
 }
