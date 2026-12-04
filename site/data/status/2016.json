@@ -840,6 +840,44 @@
       ],
       "startedAt": "2026-12-04T02:33:11Z",
       "verifiedAt": "2026-12-04T02:35:03Z"
+    },
+    {
+      "year": 2016,
+      "day": 23,
+      "part": 1,
+      "title": "Safe Cracking",
+      "puzzleUrl": "https://adventofcode.com/2016/day/23",
+      "status": "solved",
+      "summary": "Execute a self-modifying Assembunny program with tgl instructions starting from 7 eggs in register a and output the safe value in register a.",
+      "algorithmSummary": "Directly reused 2016/shared/assembunny/ VM (with tgl instruction mutation and sound add-loop/mul-acc peephole folding) behind SafeCrackingSolver(7) in 2016/day23/shared/ (0.68 ms -> 14065): SafeProgramView (live toggled listing + register bank) + SafeCrackingVisualizer playback.",
+      "complexity": "O(S) VM steps with peephole-accelerated inner loops (54 steps for 7! + 95^2)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.68,
+      "attemptsCount": 1,
+      "learnings": [
+        "Extracting 2016/shared/assembunny/ with full tgl semantics and sound mul-acc/add-loop peephole folding on Day 12 paid off cleanly: Day 23 required zero VM edits and ran both 7! and 12! in under 0.7 ms."
+      ],
+      "startedAt": "2026-12-04T02:36:33Z",
+      "verifiedAt": "2026-12-04T02:42:27Z"
+    },
+    {
+      "year": 2016,
+      "day": 23,
+      "part": 2,
+      "title": "Safe Cracking",
+      "puzzleUrl": "https://adventofcode.com/2016/day/23#part2",
+      "status": "solved",
+      "summary": "Execute the self-modifying Assembunny safe-cracking program starting from 12 eggs in register a and output the resulting safe value.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day23/shared/ and 2016/shared/assembunny/ binding SafeCrackingSolver(12) into SafeCrackingVisualizer (0.67 ms -> 479010625): zero edits to shared/ or part1/.",
+      "complexity": "O(S) VM steps with peephole-accelerated inner loops (104 steps for 12! + 95^2)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.67,
+      "attemptsCount": 1,
+      "learnings": [
+        "Peephole mul-acc folding collapsed ~479M increment cycles into 104 VM steps (0.67 ms), completing Part 2 directly on main with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T02:42:27Z",
+      "verifiedAt": "2026-12-04T02:44:35Z"
     }
   ]
 }
