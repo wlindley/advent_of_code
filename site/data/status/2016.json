@@ -726,6 +726,44 @@
       ],
       "startedAt": "2026-12-04T01:53:16Z",
       "verifiedAt": "2026-12-04T01:55:22Z"
+    },
+    {
+      "year": 2016,
+      "day": 20,
+      "part": 1,
+      "title": "Firewall Rules",
+      "puzzleUrl": "https://adventofcode.com/2016/day/20",
+      "status": "solved",
+      "summary": "Find the lowest non-negative 32-bit IPv4 address not blocked by any inclusive range in the firewall blacklist.",
+      "algorithmSummary": "Directly reused shared/core/interval.ts (ClosedInterval, IntervalUnion) + shared/core/trace.ts behind polymorphic FirewallPolicy (LOWEST_ALLOWED_IP_POLICY / pre-built ALLOWED_IP_COUNT_POLICY) in 2016/day20/shared/ (1.38 ms -> 17348574): HiDPI Canvas 2D FirewallRangeCanvas with dotted-quad IPv4 pin labels + FirewallVisualizer playback.",
+      "complexity": "O(N log N) time and O(N) space for N blacklist ranges",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.38,
+      "attemptsCount": 1,
+      "learnings": [
+        "Directly reusing shared/core/interval.ts (ClosedInterval + IntervalUnion, which already coalesces adjacent touching integer ranges) reduced both Part 1 and Part 2 domain logic to a few lines of exact BigInt math."
+      ],
+      "startedAt": "2026-12-04T01:56:53Z",
+      "verifiedAt": "2026-12-04T02:04:53Z"
+    },
+    {
+      "year": 2016,
+      "day": 20,
+      "part": 2,
+      "title": "Firewall Rules",
+      "puzzleUrl": "https://adventofcode.com/2016/day/20#part2",
+      "status": "solved",
+      "summary": "Count how many total 32-bit IPv4 addresses in [0, 4294967295] remain unblocked by the firewall blacklist.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day20/shared/ binding ALLOWED_IP_COUNT_POLICY ((maxIp + 1) - union.totalLength via shared IntervalUnion) into FirewallSolver and FirewallVisualizer (0.94 ms -> 104): zero edits to shared/ or part1/.",
+      "complexity": "O(N log N) time and O(N) space for N blacklist ranges",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.94,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building ALLOWED_IP_COUNT_POLICY on IntervalUnion.totalLength completed Part 2 directly on main in 0.94 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T02:04:53Z",
+      "verifiedAt": "2026-12-04T02:06:57Z"
     }
   ]
 }
