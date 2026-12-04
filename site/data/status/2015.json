@@ -609,6 +609,44 @@
       ],
       "startedAt": "2026-12-04T06:07:52Z",
       "verifiedAt": "2026-12-04T06:09:30Z"
+    },
+    {
+      "year": 2015,
+      "day": 17,
+      "part": 1,
+      "title": "No Such Thing as Too Much",
+      "puzzleUrl": "https://adventofcode.com/2015/day/17",
+      "status": "solved",
+      "summary": "Count how many combinations of eggnog containers can hold exactly 150 liters when filled completely.",
+      "algorithmSummary": "2D 0/1 subset-sum DP table dp[k][v] over container cardinality k and volume v behind polymorphic ALL_COMBINATIONS_POLICY / pre-built MIN_CONTAINERS_POLICY in 2015/day17/shared/ (0.96 ms -> 1638): HiDPI Canvas 2D EggnogDpCanvas (cardinality histogram + volume reachability sparkline) + EggnogVisualizer playback.",
+      "complexity": "O(N^2 * T) time and O(N * T) space for N containers and target volume T = 150",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.96,
+      "attemptsCount": 1,
+      "learnings": [
+        "Tracking container cardinality k alongside volume v in a flat Float64Array DP table solves both total combinations (Part 1) and minimum-cardinality count (Part 2) in < 1 ms with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T06:11:12Z",
+      "verifiedAt": "2026-12-04T06:17:11Z"
+    },
+    {
+      "year": 2015,
+      "day": 17,
+      "part": 2,
+      "title": "No Such Thing as Too Much",
+      "puzzleUrl": "https://adventofcode.com/2015/day/17#part2",
+      "status": "solved",
+      "summary": "Find the minimum number of containers needed to hold 150 liters of eggnog and count how many combinations use that minimum count.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day17/shared/ binding MIN_CONTAINERS_POLICY into EggnogContainerSolver and EggnogVisualizer (0.88 ms -> 17): zero edits to shared/ or part1/.",
+      "complexity": "O(N^2 * T) time and O(N * T) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.88,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building MIN_CONTAINERS_POLICY completed Part 2 directly on main in 0.88 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T06:17:11Z",
+      "verifiedAt": "2026-12-04T06:18:40Z"
     }
   ]
 }
