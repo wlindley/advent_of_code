@@ -611,7 +611,8 @@
         "Parameterizing DragonChecksumSolver by diskLength completed Part 2 directly on main in 5.53 ms (zero 35 MB buffer allocation) with zero subagent spend."
       ],
       "startedAt": "2026-12-03T15:45:26Z",
-      "verifiedAt": "2026-12-04T01:24:36Z"
+      "verifiedAt": "2026-12-04T01:24:36Z",
+      "humanWaitSeconds": 34519
     },
     {
       "year": 2016,

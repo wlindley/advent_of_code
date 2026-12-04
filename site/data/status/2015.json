@@ -855,7 +855,8 @@
         "Using BigInt registers prevents overflow on Collatz peaks (reaching 1.57B in Part 2) while total Record<Opcode, Handler> dispatch and polymorphic RegisterInitPolicy completed both parts in < 0.5 ms with zero Part 2 churn."
       ],
       "startedAt": "2026-12-04T07:27:46Z",
-      "verifiedAt": "2026-12-04T14:44:34Z"
+      "verifiedAt": "2026-12-04T14:44:34Z",
+      "humanWaitSeconds": 25778
     },
     {
       "year": 2015,
