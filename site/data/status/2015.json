@@ -571,6 +571,44 @@
       ],
       "startedAt": "2026-12-04T05:58:03Z",
       "verifiedAt": "2026-12-04T05:59:35Z"
+    },
+    {
+      "year": 2015,
+      "day": 16,
+      "part": 1,
+      "title": "Aunt Sue",
+      "puzzleUrl": "https://adventofcode.com/2015/day/16",
+      "status": "solved",
+      "summary": "Identify which of 500 Aunt Sues matches the exact 10-compound MFCSAM gift analysis reading.",
+      "algorithmSummary": "Polymorphic MfcsamPolicy (EXACT_MFCSAM_POLICY / pre-built RETROENCABULATOR_MFCSAM_POLICY) with total OPERATOR_TESTS ('=', '>', '<') dispatch table in 2015/day16/shared/ (1.75 ms -> 103): MfcsamTapeView + MfcsamVisualizer playback.",
+      "complexity": "O(N * F) time and space for N Aunt Sues and F remembered facts per Sue",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.75,
+      "attemptsCount": 1,
+      "learnings": [
+        "Modeling per-compound comparison operators behind polymorphic MfcsamPolicy and a total Record<ComparisonOp, Predicate> table unified exact matching (Part 1) and retroencabulator range inequalities (Part 2) with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T06:01:42Z",
+      "verifiedAt": "2026-12-04T06:07:52Z"
+    },
+    {
+      "year": 2015,
+      "day": 16,
+      "part": 2,
+      "title": "Aunt Sue",
+      "puzzleUrl": "https://adventofcode.com/2015/day/16#part2",
+      "status": "solved",
+      "summary": "Identify the Aunt Sue matching retroencabulator-corrected MFCSAM ranges (cats/trees strictly greater, pomeranians/goldfish strictly fewer).",
+      "algorithmSummary": "Zero-churn reuse of 2015/day16/shared/ binding RETROENCABULATOR_MFCSAM_POLICY into AuntSueSolver and MfcsamVisualizer (2.79 ms -> 405): zero edits to shared/ or part1/.",
+      "complexity": "O(N * F) time and space for N Aunt Sues and F remembered facts per Sue",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.79,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building RETROENCABULATOR_MFCSAM_POLICY completed Part 2 directly on main in 2.79 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T06:07:52Z",
+      "verifiedAt": "2026-12-04T06:09:30Z"
     }
   ]
 }
