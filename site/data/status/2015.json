@@ -647,6 +647,44 @@
       ],
       "startedAt": "2026-12-04T06:17:11Z",
       "verifiedAt": "2026-12-04T06:18:40Z"
+    },
+    {
+      "year": 2015,
+      "day": 18,
+      "part": 1,
+      "title": "Like a GIF For Your Yard",
+      "puzzleUrl": "https://adventofcode.com/2015/day/18",
+      "status": "solved",
+      "summary": "Simulate 100 steps of Conway's Game of Life (B3/S23) on a 100x100 yard light grid and count how many lights end up on.",
+      "algorithmSummary": "1-cell zero-padded Uint8Array ping-pong simulation with branch-free 8-neighbor summation behind polymorphic STANDARD_CORNER_POLICY / pre-built STUCK_CORNERS_POLICY in 2015/day18/shared/ (7.39 ms -> 821): HiDPI Canvas 2D YardLifeCanvas + YardLifeVisualizer playback.",
+      "complexity": "O(G * W * H) time and O(W * H) typed-array space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 7.39,
+      "attemptsCount": 1,
+      "learnings": [
+        "Using a 1-cell zero-padded Uint8Array ping-pong buffer removes all boundary checks from the 8-neighbor kernel while polymorphic CornerPolicy unified standard Life and stuck-corners Life with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T06:20:51Z",
+      "verifiedAt": "2026-12-04T06:27:32Z"
+    },
+    {
+      "year": 2015,
+      "day": 18,
+      "part": 2,
+      "title": "Like a GIF For Your Yard",
+      "puzzleUrl": "https://adventofcode.com/2015/day/18#part2",
+      "status": "solved",
+      "summary": "Simulate 100 steps of Conway's Game of Life on the 100x100 yard light grid with all four corner lights permanently stuck on.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day18/shared/ binding STUCK_CORNERS_POLICY into YardLifeSolver and YardLifeVisualizer (7.58 ms -> 886): zero edits to shared/ or part1/.",
+      "complexity": "O(G * W * H) time and O(W * H) typed-array space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 7.58,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building STUCK_CORNERS_POLICY (enforcing all four corners ON before generation 0 and after every step) completed Part 2 directly on main in 7.58 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T06:27:32Z",
+      "verifiedAt": "2026-12-04T06:29:15Z"
     }
   ]
 }
