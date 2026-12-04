@@ -267,6 +267,44 @@
       ],
       "startedAt": "2026-12-04T04:23:19Z",
       "verifiedAt": "2026-12-04T04:25:22Z"
+    },
+    {
+      "year": 2015,
+      "day": 8,
+      "part": 1,
+      "title": "Matchsticks",
+      "puzzleUrl": "https://adventofcode.com/2015/day/8",
+      "status": "solved",
+      "summary": "Compute the total difference between code-representation characters and in-memory decoded characters across double-quoted string literals.",
+      "algorithmSummary": "Immutable StringLiteral tokenizer (single-source-of-truth derived getters for codeLength, memoryLength, encodedLength, decodeDelta, encodeDelta) paired with polymorphic DECODE_OVERHEAD_POLICY / pre-built ENCODE_OVERHEAD_POLICY in 2015/day08/shared/ (1.32 ms -> 1350): TokenRibbonView + MatchsticksVisualizer playback.",
+      "complexity": "O(N) time and space in total input characters",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.32,
+      "attemptsCount": 1,
+      "learnings": [
+        "Tokenizing each literal once into an immutable StringLiteral with derived getters powered both decode-overhead (Part 1) and encode-overhead (Part 2) policies plus color-coded token pills with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T04:27:19Z",
+      "verifiedAt": "2026-12-04T04:32:04Z"
+    },
+    {
+      "year": 2015,
+      "day": 8,
+      "part": 2,
+      "title": "Matchsticks",
+      "puzzleUrl": "https://adventofcode.com/2015/day/8#part2",
+      "status": "solved",
+      "summary": "Re-encode each string literal as a new double-quoted string and compute total newly encoded characters minus original code characters.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day08/shared/ binding ENCODE_OVERHEAD_POLICY into MatchsticksSolver and MatchsticksVisualizer (1.56 ms -> 2085): zero edits to shared/ or part1/.",
+      "complexity": "O(N) time and space in total input characters",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.56,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building ENCODE_OVERHEAD_POLICY on StringLiteral completed Part 2 directly on main in 1.56 ms with zero subagent spend (500th consecutive first-try verified star)."
+      ],
+      "startedAt": "2026-12-04T04:32:04Z",
+      "verifiedAt": "2026-12-04T04:33:47Z"
     }
   ]
 }
