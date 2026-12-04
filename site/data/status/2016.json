@@ -650,6 +650,44 @@
       ],
       "startedAt": "2026-12-04T01:30:10Z",
       "verifiedAt": "2026-12-04T01:34:02Z"
+    },
+    {
+      "year": 2016,
+      "day": 18,
+      "part": 1,
+      "title": "Like a Rogue",
+      "puzzleUrl": "https://adventofcode.com/2016/day/18",
+      "status": "solved",
+      "summary": "Evolve a row of safe (.) and trap (^) floor tiles across 40 rows using the 3-neighbor trap rules and count all safe tiles.",
+      "algorithmSummary": "Reused shared/core popcount32 & trace helpers + packed Uint32Array Rule 90 (left !== right) bit-shift automaton with cross-word carry and zero-allocation double buffering in 2016/day18/shared/ (0.20 ms -> 1982): HiDPI Canvas 2D TrapFloorCanvas + TrapFloorVisualizer playback.",
+      "complexity": "O(R * ceil(W / 32)) time and O(ceil(W / 32)) space for R rows of width W",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.2,
+      "attemptsCount": 1,
+      "learnings": [
+        "Recognizing that the four 3-tile trap patterns reduce algebraically to Rule 90 (left !== right) and packing rows into Uint32Array words with shared/core popcount32 solves 400,000 x 100 tiles in 6.14 ms with zero per-row allocations."
+      ],
+      "startedAt": "2026-12-04T01:35:47Z",
+      "verifiedAt": "2026-12-04T01:42:27Z"
+    },
+    {
+      "year": 2016,
+      "day": 18,
+      "part": 2,
+      "title": "Like a Rogue",
+      "puzzleUrl": "https://adventofcode.com/2016/day/18#part2",
+      "status": "solved",
+      "summary": "Count the total number of safe floor tiles across 400,000 rows of the Rule 90 trap-floor automaton.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day18/shared/ binding rowCount = 400,000 into TrapFloorSolver and TrapFloorVisualizer (6.14 ms -> 20005203): zero edits to shared/ or part1/.",
+      "complexity": "O(R * ceil(W / 32)) time and O(ceil(W / 32)) space for R = 400,000 rows of width W",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 6.14,
+      "attemptsCount": 1,
+      "learnings": [
+        "Parameterizing TrapFloorSolver by rowCount with a 40-row rolling canvas window for sampled traces completed Part 2 directly on main in 6.14 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T01:42:27Z",
+      "verifiedAt": "2026-12-04T01:44:44Z"
     }
   ]
 }
