@@ -419,6 +419,44 @@
       ],
       "startedAt": "2026-12-04T05:01:44Z",
       "verifiedAt": "2026-12-04T05:04:00Z"
+    },
+    {
+      "year": 2015,
+      "day": 12,
+      "part": 1,
+      "title": "JSAbacusFramework.io",
+      "puzzleUrl": "https://adventofcode.com/2015/day/12",
+      "status": "solved",
+      "summary": "Parse a JSON accounting document and sum every numeric value across all nested arrays and objects.",
+      "algorithmSummary": "Iterative stack-safe JSON AST traversal in document order parameterized by polymorphic ObjectFilterPolicy (INCLUDE_ALL_OBJECTS_POLICY / pre-built IGNORE_RED_OBJECTS_POLICY) in 2015/day12/shared/ (1.30 ms -> 191164): HiDPI Canvas 2D LedgerCanvas + AbacusVisualizer playback.",
+      "complexity": "O(N) time over N JSON nodes and O(D) stack space for nesting depth D",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.3,
+      "attemptsCount": 1,
+      "learnings": [
+        "Using an explicit DFS stack with polymorphic ObjectFilterPolicy kept both Parts 1 and 2 stack-safe, left-to-right ordered, and unified with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T05:20:59Z",
+      "verifiedAt": "2026-12-04T05:27:30Z"
+    },
+    {
+      "year": 2015,
+      "day": 12,
+      "part": 2,
+      "title": "JSAbacusFramework.io",
+      "puzzleUrl": "https://adventofcode.com/2015/day/12#part2",
+      "status": "solved",
+      "summary": "Sum every numeric value in the JSON accounting document while ignoring any object (and all of its children) having property value 'red'.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day12/shared/ binding IGNORE_RED_OBJECTS_POLICY into AccountingLedgerSolver and AbacusVisualizer (0.83 ms -> 87842): zero edits to shared/ or part1/.",
+      "complexity": "O(N) time over N JSON nodes and O(D) stack space for nesting depth D",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.83,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building IGNORE_RED_OBJECTS_POLICY (checking Object.values(obj).includes('red') while preserving arrays and property keys) completed Part 2 directly on main in 0.83 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T05:27:30Z",
+      "verifiedAt": "2026-12-04T05:29:25Z"
     }
   ]
 }
