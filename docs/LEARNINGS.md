@@ -1,6 +1,6 @@
 # Advent of Code — Learnings & Playbook
 
-High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live), 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, and 2016 (484/484 consecutive first-try stars, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
+High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live, 8/8 released), 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, and 2015 (536/536 consecutive first-try stars, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
 
 ---
 
@@ -22,6 +22,7 @@ Check here before writing day-local helpers. Work sequentially 1 year at a time 
 - **`gf2.ts`**: arbitrary-width `BigInt` `Gf2LinearSystem` (Gauss-Jordan RREF, nullspace basis, Gray-code `minWeightSolution`) and `bitCount`.
 - **`trace.ts`**: `validateMaxSteps`, `sampleTraceIndices` (endpoint-preserving uniform sampling).
 - **`md5.ts`**: pure-TS RFC 1321 MD5 (`md5Hex`, `md5Bytes`, `md5AsciiSingleBlock`, `md5WordsToHex`, `md5WordsToAsciiHex`, ~6.1M single-block hashes/sec, browser + Node + Worker safe without `node:crypto`).
+- **`tsp.ts`**: generic `O(N^2 · 2^N)` Held-Karp bitmask DP (`solveHeldKarp`, `MAX_HELD_KARP_NODES`) supporting `min`/`max` goals, open paths vs closed cycles, signed edge weights, and optional `fixedStart` — shared across 2016 Day 24, 2015 Day 9, and 2015 Day 13.
 
 ### Year-Scoped Shared Modules (`2019/shared/intcode/`, `2018/shared/wristDevice/`, `2017/shared/knotHash/`, `2016/shared/assembunny/`)
 - **`2019/shared/intcode/`**: `IntcodeMachine`, `IntcodeProgram`, `SparseIntcodeMemory`, `IoChannel`, `BufferedIoChannel`, and `CursorIoChannel` (`O(1)` input + output drain cursors, `pendingOutputCount`, `takeOutput`, `drainOutputs`, `pushAscii`, `drainAscii`, `drainAsciiWithValue`).
@@ -88,6 +89,7 @@ Check here before writing day-local helpers. Work sequentially 1 year at a time 
   - **Offline connectivity**: Record earliest-block timestamps in an `Int32Array` and run reverse-time `DisjointSet` percolation (`firstFall[idx] === k`) for near-linear cut finding.
   - **Bitmask & separable sweeps**: Block-strided SOS Max-DP cuts disjoint 2-agent subset pairing from `O(3^K)` to `O(K · 2^K)`. Separable 1D edge-cut sweeps (`prefix * (G - prefix) * width`) replace `O(G^2)` pairwise Manhattan sums.
   - **Canonical-pair BFS & Bipartite Zero-Stale-Pop A\***: Unpruned canonical-pair BFS avoids unsound "never move down to empty floors" heuristics while staying exact and fast; breaking consistent-heuristic A\* ties by `(f, g)` on bipartite state graphs guarantees zero stale heap pops (and zero unreachable V8 coverage branches).
+  - **Exact Grammars, Witness Partitioning & Settled-Set Dijkstra**: Right-binarized sparse weighted CYK DP with suffix interning and cycle-safe Bellman-Ford unit closure solves arbitrary CFGs exactly with verified derivation replay (2015 Day 19); updating branch-and-bound bounds only after constructing a verified `(k - 1)`-way complement witness prevents unsound pruning on adversarial infeasible subsets (2015 Day 24); settled-set `MinHeap` Dijkstra with terminal victory nodes guarantees global minimum cost across multi-phase turn transitions with zero stale-pop V8 coverage traps (2015 Day 22); zero-clear generation-stamped `Int32Array` residue probing verifies barcode periodicity across 20k-char inputs in ~3.6 ms (2026 Day 4).
 - **Cycle fast-forwarding & periodicity**:
   - Key rho-cycle states strictly by a sound bisimulation invariant (full board fingerprint, top-down reachable cavity, or exact `(ip, regs, expectedBit)` for deterministic output streams)—never scalar metrics or arbitrary prefix heuristics.
   - Use `solveCongruences` (multi-hit `BigInt` CRT) with max-prefix anchor checks for simultaneous periodic hits; verify `second - first === first` before folding zero-phase `lcmBigInt`; validate polynomial extrapolations against an extra `k = 3` sample to catch delayed stabilization.
@@ -104,7 +106,7 @@ Check here before writing day-local helpers. Work sequentially 1 year at a time 
   - *Intervals & Geometry*: two-pointer interval split vs per-item brute-force + backward endpoint pullback; scanline parity vs Shoelace+Pick's + 2×-expanded BFS; coordinate-free 3D cube net folding vs 3D `[0..S-1]^3` voxel-sticker walker.
   - *Graphs & DP*: SOS Max-DP vs `O(3^K)` submask / raw minute-by-minute DP; tight-edge backward BFS vs per-directed-state bidirectional Dijkstra; contracted CSR DFS vs uncontracted raw-grid DFS; min-cut / Stoer-Wagner vs Edmonds-Karp max-flow / randomized contraction; flat-grid diffusion / blizzard BFS vs `Set<string>` simulator; cycle fast-forwarding vs un-accelerated multi-period linearity (`f(μ + kλ + r) === f(μ + r) + kΔ`).
 - **Adversarial & fuzz fixtures**: Pair official examples with 20–100 seeded PRNG cases plus explicit boundary fixtures: `> 2^53` and odd-low-bit `> 2^63` BigInts, negative coordinates, duplicates, unreachable/cyclic inputs, and all symmetry/pinch quadrants.
-- **CI Vitest V8 RPC budget**: Never let a single synchronous brute-force test (e.g., 64 stretched MD5 keys) block a Vitest worker for `> 15–20 s` under V8 coverage on 2-core CI runners, or Vitest's internal 60s `onTaskUpdate` RPC ping will time out; test full coverage via smaller parameterized limits (`k = 1` key / small `N`) while keeping full-scale CLI verification separate.
+- **CI Vitest V8 RPC & timing budget**: Never let a single synchronous brute-force test (e.g., 64 stretched MD5 keys) block a Vitest worker for `> 15–20 s` under V8 coverage on 2-core CI runners, or Vitest's internal 60s `onTaskUpdate` RPC ping will time out; test full coverage via smaller parameterized limits (`k = 1` key / small `N`) while keeping full-scale CLI verification separate. Likewise, avoid tight wall-clock timing assertions (`< 200 ms`) in unit tests—use generous CI-safe upper bounds (`< 2000 ms`) so V8 instrumentation jitter never flakes deploys.
 
 ---
 
