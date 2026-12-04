@@ -574,6 +574,44 @@
       ],
       "startedAt": "2026-12-03T15:28:57Z",
       "verifiedAt": "2026-12-03T15:32:55Z"
+    },
+    {
+      "year": 2016,
+      "day": 16,
+      "part": 1,
+      "title": "Dragon Checksum",
+      "puzzleUrl": "https://adventofcode.com/2016/day/16",
+      "status": "solved",
+      "summary": "Expand a binary seed using modified dragon curves to fill a 272-bit disk, then repeatedly pair-XNOR reduce until an odd-length checksum remains.",
+      "algorithmSummary": "O(N / L) chunk-streaming block-parity dragon checksum factoring N = oddLen * 2^k with O(1) paperfolding separator bit formula in 2016/day16/shared/ (0.27 ms -> 10010110010011110): ChecksumBlockView + DragonChecksumVisualizer playback.",
+      "complexity": "O(N / L) time and O(L) memory for disk length N and seed length L",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.27,
+      "attemptsCount": 1,
+      "learnings": [
+        "Factoring diskLength = oddLen * 2^k turns k rounds of pairwise XNOR into a single block-parity check per 2^k-bit block, while decomposing the dragon curve into alternating seed/revInvSeed chunks + O(1) paperfolding bits solves 35.65M bits in ~5 ms and O(L) memory."
+      ],
+      "startedAt": "2026-12-03T15:37:45Z",
+      "verifiedAt": "2026-12-03T15:45:26Z"
+    },
+    {
+      "year": 2016,
+      "day": 16,
+      "part": 2,
+      "title": "Dragon Checksum",
+      "puzzleUrl": "https://adventofcode.com/2016/day/16#part2",
+      "status": "solved",
+      "summary": "Expand a binary seed using modified dragon curves to fill a 35,651,584-bit disk and compute its final odd-length checksum.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day16/shared/ binding diskLength = 35,651,584 into DragonChecksumSolver and DragonChecksumVisualizer (5.53 ms -> 01101011101100011): zero edits to shared/ or part1/.",
+      "complexity": "O(N / L) time and O(L) memory for disk length N = 35,651,584 and seed length L",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 5.53,
+      "attemptsCount": 1,
+      "learnings": [
+        "Parameterizing DragonChecksumSolver by diskLength completed Part 2 directly on main in 5.53 ms (zero 35 MB buffer allocation) with zero subagent spend."
+      ],
+      "startedAt": "2026-12-03T15:45:26Z",
+      "verifiedAt": "2026-12-04T01:24:36Z"
     }
   ]
 }
