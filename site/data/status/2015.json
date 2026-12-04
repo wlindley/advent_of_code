@@ -1,5 +1,44 @@
 {
   "year": 2015,
   "totalDays": 25,
-  "parts": []
+  "parts": [
+    {
+      "year": 2015,
+      "day": 1,
+      "part": 1,
+      "title": "Not Quite Lisp",
+      "puzzleUrl": "https://adventofcode.com/2015/day/1",
+      "status": "solved",
+      "summary": "Follow '(' (+1 floor) and ')' (-1 floor) instructions starting from floor 0 and report the final floor.",
+      "algorithmSummary": "Linear parenthesis accumulator paired with polymorphic ElevatorPolicy (FINAL_FLOOR_POLICY / pre-built FIRST_BASEMENT_POLICY) reusing shared/core trace helpers in 2015/day01/shared/ (0.30 ms -> 232): HiDPI Canvas 2D ElevatorChartCanvas + ElevatorVisualizer playback.",
+      "complexity": "O(N) time and O(1) solve space for N instructions",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.3,
+      "attemptsCount": 1,
+      "learnings": [
+        "Separating final-floor accumulation from first-basement crossing behind polymorphic ElevatorPolicy kept both parts and the floor-elevation Canvas 2D profile unified with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T03:11:17Z",
+      "verifiedAt": "2026-12-04T03:19:35Z"
+    },
+    {
+      "year": 2015,
+      "day": 1,
+      "part": 2,
+      "title": "Not Quite Lisp",
+      "puzzleUrl": "https://adventofcode.com/2015/day/1#part2",
+      "status": "solved",
+      "summary": "Find the 1-indexed position of the first parenthesis instruction that causes Santa to enter the basement (floor -1).",
+      "algorithmSummary": "Zero-churn reuse of 2015/day01/shared/ binding FIRST_BASEMENT_POLICY into ElevatorSolver and ElevatorVisualizer (0.20 ms -> 1783): zero edits to shared/ or part1/.",
+      "complexity": "O(N) worst-case time and O(1) solve space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.2,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building FIRST_BASEMENT_POLICY (stopping trace playback right at the first floor === -1 crossing) completed Part 2 directly on main in 0.20 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T03:19:35Z",
+      "verifiedAt": "2026-12-04T03:21:53Z"
+    }
+  ]
 }
