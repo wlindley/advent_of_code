@@ -916,6 +916,44 @@
       ],
       "startedAt": "2026-12-04T02:53:14Z",
       "verifiedAt": "2026-12-04T02:55:19Z"
+    },
+    {
+      "year": 2016,
+      "day": 25,
+      "part": 1,
+      "title": "Clock Signal",
+      "puzzleUrl": "https://adventofcode.com/2016/day/25",
+      "status": "solved",
+      "summary": "Find the lowest positive integer for register a that causes the rooftop antenna's Assembunny program to emit an infinite alternating 0, 1, 0, 1, ... clock signal.",
+      "algorithmSummary": "Directly reused 2016/shared/assembunny/ VM (extending onOutput to expose live (registers, ip)) behind ClockSignalSolver with exact deterministic (ip, a, b, c, d, expectedBit) state-cycle periodicity proofs in 2016/day25/shared/ (257.37 ms -> 198): HiDPI Canvas 2D ClockOscilloscopeCanvas + ClockSignalVisualizer playback.",
+      "complexity": "O(A * S) candidate VM search up to winning a = 198 with early first-mismatch cutoff and exact state-cycle certificate (period 12)",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 257.37,
+      "attemptsCount": 1,
+      "learnings": [
+        "Exposing live (registers, ip) on Assembunny's onOutput callback lets ClockSignalSolver mathematically prove infinite alternating periodicity upon exact (ip, a, b, c, d, expectedBit) repetition without relying on an arbitrary prefix length heuristic."
+      ],
+      "startedAt": "2026-12-04T02:56:56Z",
+      "verifiedAt": "2026-12-04T03:04:32Z"
+    },
+    {
+      "year": 2016,
+      "day": 25,
+      "part": 2,
+      "title": "Clock Signal",
+      "puzzleUrl": "https://adventofcode.com/2016/day/25#part2",
+      "status": "solved",
+      "summary": "Advent of Code 2016 finale star: transmit the clock-synchronized star signal from EBHQ with all 49 collected stars to claim the 50th star.",
+      "algorithmSummary": "Reused shared/core createFinaleSolver(50) and shared/viz FinaleCanopyVisualizer to verify all 49 prerequisite stars and complete Advent of Code 2016 (0.05 ms -> 0).",
+      "complexity": "O(1) verification, O(S) illumination trace",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.05,
+      "attemptsCount": 1,
+      "learnings": [
+        "Completed Advent of Code 2016 with 50/50 first-try verified stars (0 wrong submissions), 100% V8 test coverage, and zero-churn Part 2 reuse across all 25 days."
+      ],
+      "startedAt": "2026-12-04T03:04:32Z",
+      "verifiedAt": "2026-12-04T03:06:14Z"
     }
   ]
 }
