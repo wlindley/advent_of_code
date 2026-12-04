@@ -115,6 +115,44 @@
       ],
       "startedAt": "2026-12-04T03:40:57Z",
       "verifiedAt": "2026-12-04T03:42:52Z"
+    },
+    {
+      "year": 2015,
+      "day": 4,
+      "part": 1,
+      "title": "The Ideal Stocking Stuffer",
+      "puzzleUrl": "https://adventofcode.com/2015/day/4",
+      "status": "solved",
+      "summary": "Find the lowest positive integer nonce whose MD5(secretKey + nonce) hex digest begins with at least five zeros.",
+      "algorithmSummary": "Directly reused shared/core/md5.ts (md5AsciiSingleBlock + md5WordsToHex) with an in-place 55-byte ASCII decimal odometer and little-endian word0 bitmask checks in 2015/day04/shared/ (32.78 ms -> 117946): MinerDigestView + AdventCoinVisualizer playback.",
+      "complexity": "O(N) single-block MD5 hashes (expected ~16^5) and O(1) memory",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 32.78,
+      "attemptsCount": 1,
+      "learnings": [
+        "Directly reusing shared/core/md5.ts md5AsciiSingleBlock with an in-place ASCII decimal odometer and ZERO_PREFIX_MASKS mines 5-zero nonces in 32.78 ms and 6-zero nonces (3.94M hashes) in 681.15 ms."
+      ],
+      "startedAt": "2026-12-04T03:44:20Z",
+      "verifiedAt": "2026-12-04T03:50:19Z"
+    },
+    {
+      "year": 2015,
+      "day": 4,
+      "part": 2,
+      "title": "The Ideal Stocking Stuffer",
+      "puzzleUrl": "https://adventofcode.com/2015/day/4#part2",
+      "status": "solved",
+      "summary": "Find the lowest positive integer nonce whose MD5(secretKey + nonce) hex digest begins with at least six zeros.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day04/shared/ and shared/core/md5.ts binding AdventCoinSolver(6) into AdventCoinVisualizer (681.15 ms -> 3938038): zero edits to shared/ or part1/.",
+      "complexity": "O(N) single-block MD5 hashes (expected ~16^6) and O(1) memory",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 681.15,
+      "attemptsCount": 1,
+      "learnings": [
+        "Parameterizing AdventCoinSolver by targetZeros and selecting a fast 6-zero manifest example ('am' -> '39605', ~34 ms under V8 coverage) kept CI fast while solving the personal 3.94M-hash input in 681.15 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T03:50:19Z",
+      "verifiedAt": "2026-12-04T03:52:39Z"
     }
   ]
 }
