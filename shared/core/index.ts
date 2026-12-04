@@ -53,6 +53,13 @@ export { ceilDiv, floorDiv, gcdBigInt, lcmBigInt, Rational } from './rational';
 export { SummedAreaTable2D } from './summedAreaTable';
 export { sampleTraceIndices, validateMaxSteps } from './trace';
 export {
+  MAX_HELD_KARP_NODES,
+  solveHeldKarp,
+  type HeldKarpGoal,
+  type HeldKarpOptions,
+  type HeldKarpResult,
+} from './tsp';
+export {
   executeSolver,
   formatDayFolder,
   formatPartKey,
