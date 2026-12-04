@@ -66,17 +66,20 @@ describe('Assembunny VM', () => {
       'out a',
       'out 1',
     ].join('\n'));
-    const emitted: number[] = [];
+    const emitted: Array<{ val: number; ip: number; a: number }> = [];
     const stopped = runAssembunny(
       toggledInvalid,
       makeOptions({
-        onOutput: (val) => {
-          emitted.push(val);
+        onOutput: (val, regs, ip) => {
+          emitted.push({ val, ip, a: regs.a });
           return val === 0;
         },
       }),
     );
-    expect(emitted).toEqual([0, 1]);
+    expect(emitted).toEqual([
+      { val: 0, ip: 9, a: 0 },
+      { val: 1, ip: 10, a: 0 },
+    ]);
     expect(stopped.halted).toBe(false);
     expect(stopped.outputs).toEqual([0, 1]);
 
