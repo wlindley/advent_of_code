@@ -77,6 +77,44 @@
       ],
       "startedAt": "2026-12-04T03:28:52Z",
       "verifiedAt": "2026-12-04T03:31:30Z"
+    },
+    {
+      "year": 2015,
+      "day": 3,
+      "part": 1,
+      "title": "Perfectly Spherical Houses in a Vacuum",
+      "puzzleUrl": "https://adventofcode.com/2015/day/3",
+      "status": "solved",
+      "summary": "Count distinct houses receiving at least one present as Santa follows ^v<> moves on an infinite 2D grid.",
+      "algorithmSummary": "Parameterized DeliverySolver(courierCount) reusing shared/core trace helpers with total ^v<> delta table and visited-house coordinate tracking in 2015/day03/shared/ (2.24 ms -> 2592): HiDPI Canvas 2D DeliveryGridCanvas + DeliveryVisualizer playback.",
+      "complexity": "O(N) time and O(N) visited houses for N directional moves",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.24,
+      "attemptsCount": 1,
+      "learnings": [
+        "Parameterizing DeliverySolver by courierCount and recording per-house courier bitmasks (visitedByMask) unified solo Santa and Santa+Robo-Santa color-coded grid playback with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T03:33:01Z",
+      "verifiedAt": "2026-12-04T03:40:57Z"
+    },
+    {
+      "year": 2015,
+      "day": 3,
+      "part": 2,
+      "title": "Perfectly Spherical Houses in a Vacuum",
+      "puzzleUrl": "https://adventofcode.com/2015/day/3#part2",
+      "status": "solved",
+      "summary": "Count distinct houses receiving at least one present when Santa and Robo-Santa start at (0, 0) and alternate moves.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day03/shared/ binding DeliverySolver(2) into DeliveryVisualizer (2.10 ms -> 2360): zero edits to shared/ or part1/.",
+      "complexity": "O(N) time and O(N) visited houses for N directional moves",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.1,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-supporting courierCount = 2 in DeliverySolver and courier-mask tinting in DeliveryGridCanvas completed Part 2 directly on main in 2.10 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T03:40:57Z",
+      "verifiedAt": "2026-12-04T03:42:52Z"
     }
   ]
 }
