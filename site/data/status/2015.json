@@ -229,6 +229,44 @@
       ],
       "startedAt": "2026-12-04T04:10:23Z",
       "verifiedAt": "2026-12-04T04:12:31Z"
+    },
+    {
+      "year": 2015,
+      "day": 7,
+      "part": 1,
+      "title": "Some Assembly Required",
+      "puzzleUrl": "https://adventofcode.com/2015/day/7",
+      "status": "solved",
+      "summary": "Emulate a 16-bit bitwise logic gate circuit (AND, OR, LSHIFT, RSHIFT, NOT, assign) and determine the final signal on wire a.",
+      "algorithmSummary": "Polymorphic frozen gates (AssignGate, NotGate, BinaryGate) topologically sorted by directly reusing shared/core/dag.ts DirectedGraph.topologicalOrder() behind DirectCircuitPolicy / pre-built FeedbackOverridePolicy in 2015/day07/shared/ (1.69 ms -> 956): HiDPI Canvas 2D CircuitCanvas + CircuitVisualizer playback.",
+      "complexity": "O(V + E) time and space for V wires and E gate dependencies",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.69,
+      "attemptsCount": 1,
+      "learnings": [
+        "Directly reusing shared/core/dag.ts DirectedGraph.topologicalOrder() provided O(V + E) cycle-checked topological circuit evaluation with zero custom Kahn boilerplate, while immutable LogicCircuit.withOverride kept Part 2 pure."
+      ],
+      "startedAt": "2026-12-04T04:18:01Z",
+      "verifiedAt": "2026-12-04T04:23:19Z"
+    },
+    {
+      "year": 2015,
+      "day": 7,
+      "part": 2,
+      "title": "Some Assembly Required",
+      "puzzleUrl": "https://adventofcode.com/2015/day/7#part2",
+      "status": "solved",
+      "summary": "Override wire b with the Part 1 signal from wire a, reset all other wires, and determine the new signal on wire a.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day07/shared/ binding FeedbackOverridePolicy('b') into CircuitSolver and CircuitVisualizer (2.71 ms -> 40149): zero edits to shared/ or part1/.",
+      "complexity": "O(V + E) time and space across two topological passes",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.71,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building FeedbackOverridePolicy('b') and immutable LogicCircuit.withOverride completed Part 2 directly on main in 2.71 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T04:23:19Z",
+      "verifiedAt": "2026-12-04T04:25:22Z"
     }
   ]
 }
