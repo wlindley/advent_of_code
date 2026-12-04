@@ -612,6 +612,44 @@
       ],
       "startedAt": "2026-12-03T15:45:26Z",
       "verifiedAt": "2026-12-04T01:24:36Z"
+    },
+    {
+      "year": 2016,
+      "day": 17,
+      "part": 1,
+      "title": "Two Steps Forward",
+      "puzzleUrl": "https://adventofcode.com/2016/day/17",
+      "status": "solved",
+      "summary": "Navigate a 4x4 Easter Bunny vault from (0, 0) to (3, 3) where open U/D/L/R doors depend on the first four hex characters of MD5(passcode + path), finding the shortest path.",
+      "algorithmSummary": "Reused shared/core/md5.ts (md5Hex) + shared/core/trace.ts behind polymorphic VaultPolicy (SHORTEST_PATH_POLICY / pre-built LONGEST_PATH_LENGTH_POLICY) in 2016/day17/shared/ (0.76 ms -> DRLRDDURDR): VaultRoomView + VaultGridVisualizer playback.",
+      "complexity": "O(S) BFS/DFS over reachable dynamic-door states S up to the shortest (P1) or all non-vault-reentering (P2) paths",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.76,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reusing shared/core/md5.ts md5Hex with a polymorphic VaultPolicy (BFS shortest path vs full DFS longest path without traversing through (3, 3)) kept both parts and 4x4 MD5 door visualization unified with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T01:25:00Z",
+      "verifiedAt": "2026-12-04T01:30:10Z"
+    },
+    {
+      "year": 2016,
+      "day": 17,
+      "part": 2,
+      "title": "Two Steps Forward",
+      "puzzleUrl": "https://adventofcode.com/2016/day/17#part2",
+      "status": "solved",
+      "summary": "Find the length of the longest valid path from (0, 0) to the vault at (3, 3) that stops immediately upon reaching the vault.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day17/shared/ binding LONGEST_PATH_LENGTH_POLICY into VaultMazeSolver and VaultGridVisualizer (78.59 ms -> 500): zero edits to shared/ or part1/.",
+      "complexity": "O(S) exhaustive DFS over all reachable non-terminating MD5-gated paths S",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 78.59,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building LONGEST_PATH_LENGTH_POLICY (stopping branches immediately at (3, 3) and tracking milestone longest paths for trace playback) completed Part 2 directly on main in 78.59 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T01:30:10Z",
+      "verifiedAt": "2026-12-04T01:34:02Z"
     }
   ]
 }
