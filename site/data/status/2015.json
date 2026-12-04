@@ -761,6 +761,44 @@
       ],
       "startedAt": "2026-12-04T06:58:31Z",
       "verifiedAt": "2026-12-04T07:00:15Z"
+    },
+    {
+      "year": 2015,
+      "day": 21,
+      "part": 1,
+      "title": "RPG Simulator 20XX",
+      "puzzleUrl": "https://adventofcode.com/2015/day/21",
+      "status": "solved",
+      "summary": "Find the least amount of gold you can spend on 1 weapon, 0-1 armor, and 0-2 distinct rings from the RPG item shop and still defeat the boss.",
+      "algorithmSummary": "Immutable shop catalog enumerating all 660 legal loadouts with O(1) ceiling-division combat outcome math behind polymorphic CHEAPEST_WIN_POLICY / pre-built COSTLIEST_LOSS_POLICY in 2015/day21/shared/ (0.65 ms -> 111): HiDPI Canvas 2D LoadoutScatterCanvas + RpgShopVisualizer playback.",
+      "complexity": "O(W * A * R^2) time (~660 loadouts) and O(L) space for L evaluated loadouts",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.65,
+      "attemptsCount": 1,
+      "learnings": [
+        "Modeling item-shop loadout optimization with polymorphic CHEAPEST_WIN_POLICY / COSTLIEST_LOSS_POLICY and exact ceiling-division turn math solves both parts in < 0.7 ms with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T07:02:10Z",
+      "verifiedAt": "2026-12-04T07:08:20Z"
+    },
+    {
+      "year": 2015,
+      "day": 21,
+      "part": 2,
+      "title": "RPG Simulator 20XX",
+      "puzzleUrl": "https://adventofcode.com/2015/day/21#part2",
+      "status": "solved",
+      "summary": "Find the most amount of gold you can spend on a legal item shop loadout and still lose the fight against the boss.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day21/shared/ binding COSTLIEST_LOSS_POLICY into RpgShopSolver and RpgShopVisualizer (0.58 ms -> 188): zero edits to shared/ or part1/.",
+      "complexity": "O(W * A * R^2) time (~660 loadouts) and O(L) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.58,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building COSTLIEST_LOSS_POLICY completed Part 2 directly on main in 0.58 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T07:08:20Z",
+      "verifiedAt": "2026-12-04T07:11:12Z"
     }
   ]
 }
