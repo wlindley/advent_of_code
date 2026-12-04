@@ -878,6 +878,44 @@
       ],
       "startedAt": "2026-12-04T02:42:27Z",
       "verifiedAt": "2026-12-04T02:44:35Z"
+    },
+    {
+      "year": 2016,
+      "day": 24,
+      "part": 1,
+      "title": "Air Duct Spelunking",
+      "puzzleUrl": "https://adventofcode.com/2016/day/24",
+      "status": "solved",
+      "summary": "Find the fewest orthogonal steps starting at digit 0 to visit every marked point of interest in the HVAC air-duct maze.",
+      "algorithmSummary": "Reused shared/core DIRS_4 for pairwise POI BFS distance & path extraction + exact bitmask Held-Karp TSP DP paired with polymorphic DuctTourPolicy (OPEN_TOUR_POLICY / pre-built RETURN_TO_ORIGIN_POLICY) in 2016/day24/shared/ (6.54 ms -> 430): HiDPI Canvas 2D DuctMazeCanvas + DuctSpelunkingVisualizer playback.",
+      "complexity": "O(K * R * C + K^2 * 2^K) time and O(R * C + K * 2^K) space for K POIs on an R x C grid",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 6.54,
+      "attemptsCount": 1,
+      "learnings": [
+        "Decoupling pairwise 4-neighbor BFS pathfinding from bitmask Held-Karp TSP (differentially verified against brute-force permutations) unified open-tour Part 1 and closed-cycle Part 2 with full cell-by-cell maze playback."
+      ],
+      "startedAt": "2026-12-04T02:46:11Z",
+      "verifiedAt": "2026-12-04T02:53:14Z"
+    },
+    {
+      "year": 2016,
+      "day": 24,
+      "part": 2,
+      "title": "Air Duct Spelunking",
+      "puzzleUrl": "https://adventofcode.com/2016/day/24#part2",
+      "status": "solved",
+      "summary": "Find the fewest orthogonal steps starting at digit 0 to visit every marked point of interest in the HVAC air-duct maze and return to 0.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day24/shared/ binding RETURN_TO_ORIGIN_POLICY into DuctSpelunkingSolver and DuctSpelunkingVisualizer (6.78 ms -> 700): zero edits to shared/ or part1/.",
+      "complexity": "O(K * R * C + K^2 * 2^K) time and O(R * C + K * 2^K) space for K POIs on an R x C grid",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 6.78,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building RETURN_TO_ORIGIN_POLICY in solveHeldKarpTour completed Part 2 directly on main in 6.78 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T02:53:14Z",
+      "verifiedAt": "2026-12-04T02:55:19Z"
     }
   ]
 }
