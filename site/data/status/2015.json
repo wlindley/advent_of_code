@@ -305,6 +305,44 @@
       ],
       "startedAt": "2026-12-04T04:32:04Z",
       "verifiedAt": "2026-12-04T04:33:47Z"
+    },
+    {
+      "year": 2015,
+      "day": 9,
+      "part": 1,
+      "title": "All in a Single Night",
+      "puzzleUrl": "https://adventofcode.com/2015/day/9",
+      "status": "solved",
+      "summary": "Find the shortest open Hamiltonian path visiting every city in a complete weighted undirected graph exactly once.",
+      "algorithmSummary": "Immutable complete DistanceGraph paired with Held-Karp O(N^2 * 2^N) bitmask DP parameterized by polymorphic RouteObjective (SHORTEST_ROUTE_OBJECTIVE / pre-built LONGEST_ROUTE_OBJECTIVE) with exact path reconstruction in 2015/day09/shared/ (1.37 ms -> 207): HiDPI Canvas 2D RouteGraphCanvas + RouteVisualizer playback.",
+      "complexity": "O(N^2 * 2^N) time and O(N * 2^N) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.37,
+      "attemptsCount": 1,
+      "learnings": [
+        "Parameterizing Held-Karp bitmask DP by polymorphic RouteObjective (identity + isBetter comparator) unified shortest-route (Part 1) and longest-route (Part 2) solving plus circular-layout graph playback with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T04:35:44Z",
+      "verifiedAt": "2026-12-04T04:41:55Z"
+    },
+    {
+      "year": 2015,
+      "day": 9,
+      "part": 2,
+      "title": "All in a Single Night",
+      "puzzleUrl": "https://adventofcode.com/2015/day/9#part2",
+      "status": "solved",
+      "summary": "Find the longest open Hamiltonian path visiting every city in a complete weighted undirected graph exactly once.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day09/shared/ binding LONGEST_ROUTE_OBJECTIVE into RouteSolver and RouteVisualizer (1.12 ms -> 804): zero edits to shared/ or part1/.",
+      "complexity": "O(N^2 * 2^N) time and O(N * 2^N) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.12,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building LONGEST_ROUTE_OBJECTIVE in 2015/day09/shared/ completed Part 2 directly on main in 1.12 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T04:41:55Z",
+      "verifiedAt": "2026-12-04T04:43:36Z"
     }
   ]
 }
