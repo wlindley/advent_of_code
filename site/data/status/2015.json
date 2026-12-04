@@ -533,6 +533,44 @@
       ],
       "startedAt": "2026-12-04T05:48:27Z",
       "verifiedAt": "2026-12-04T05:50:15Z"
+    },
+    {
+      "year": 2015,
+      "day": 15,
+      "part": 1,
+      "title": "Science for Hungry People",
+      "puzzleUrl": "https://adventofcode.com/2015/day/15",
+      "status": "solved",
+      "summary": "Find the highest-scoring cookie recipe using exactly 100 teaspoons distributed across the kitchen ingredients.",
+      "algorithmSummary": "Immutable Ingredient value object paired with recursive weak-composition simplex search carrying incremental linear sums behind polymorphic ANY_CALORIES_POLICY / pre-built EXACT_500_CALORIES_POLICY in 2015/day15/shared/ (5.77 ms across 176,851 compositions -> 21367368): HiDPI Canvas 2D RecipeCanvas + CookieRecipeVisualizer playback.",
+      "complexity": "O(C(T + K - 1, K - 1)) time and O(K) working space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 5.77,
+      "attemptsCount": 1,
+      "learnings": [
+        "Maintaining incremental property totals during weak-composition traversal evaluates all 176,851 four-ingredient recipes in ~5 ms while polymorphic CaloriePolicy unified both parts with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T05:51:46Z",
+      "verifiedAt": "2026-12-04T05:58:03Z"
+    },
+    {
+      "year": 2015,
+      "day": 15,
+      "part": 2,
+      "title": "Science for Hungry People",
+      "puzzleUrl": "https://adventofcode.com/2015/day/15#part2",
+      "status": "solved",
+      "summary": "Find the highest-scoring 100-teaspoon cookie recipe with exactly 500 total calories.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day15/shared/ binding EXACT_500_CALORIES_POLICY into CookieRecipeSolver and CookieRecipeVisualizer (5.05 ms -> 1766400): zero edits to shared/ or part1/.",
+      "complexity": "O(C(T + K - 1, K - 1)) time and O(K) working space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 5.05,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building EXACT_500_CALORIES_POLICY completed Part 2 directly on main in 5.05 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T05:58:03Z",
+      "verifiedAt": "2026-12-04T05:59:35Z"
     }
   ]
 }
