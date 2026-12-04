@@ -688,6 +688,44 @@
       ],
       "startedAt": "2026-12-04T01:42:27Z",
       "verifiedAt": "2026-12-04T01:44:44Z"
+    },
+    {
+      "year": 2016,
+      "day": 19,
+      "part": 1,
+      "title": "An Elephant Named Joseph",
+      "puzzleUrl": "https://adventofcode.com/2016/day/19",
+      "status": "solved",
+      "summary": "Find the winning Elf in a White Elephant circle when each remaining Elf steals all presents from the next Elf clockwise.",
+      "algorithmSummary": "Polymorphic JosephusPolicy (STEAL_LEFT_POLICY / pre-built STEAL_ACROSS_POLICY) solving in O(log N) via highest power-of-2 p <= N (2(N - p) + 1), differentially verified against circle simulation for N = 1..200 in 2016/day19/shared/ (0.08 ms -> 1834471): HiDPI Canvas 2D JosephusCircleCanvas (exact simulation for N <= 48, radial reduction for large N) + JosephusVisualizer playback.",
+      "complexity": "O(log N) time and O(1) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.08,
+      "attemptsCount": 1,
+      "learnings": [
+        "Differential testing both closed-form Josephus recurrences (base-2 for steal-left, base-3 for steal-across) against exact array-splice simulation across N = 1..200 guarantees zero off-by-one boundary defects while solving 3M+ Elves in < 0.1 ms."
+      ],
+      "startedAt": "2026-12-04T01:46:24Z",
+      "verifiedAt": "2026-12-04T01:53:16Z"
+    },
+    {
+      "year": 2016,
+      "day": 19,
+      "part": 2,
+      "title": "An Elephant Named Joseph",
+      "puzzleUrl": "https://adventofcode.com/2016/day/19#part2",
+      "status": "solved",
+      "summary": "Find the winning Elf when each remaining Elf steals all presents from the Elf directly across the circle (breaking ties to the left).",
+      "algorithmSummary": "Zero-churn reuse of 2016/day19/shared/ binding STEAL_ACROSS_POLICY (highest power-of-3 p < N: N - p when N <= 2p, else 2N - 3p) into JosephusSolver and JosephusVisualizer (0.07 ms -> 1420064): zero edits to shared/ or part1/.",
+      "complexity": "O(log N) time and O(1) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.07,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building STEAL_ACROSS_POLICY and opposite-chord circle rendering in 2016/day19/shared/ completed Part 2 directly on main in 0.07 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T01:53:16Z",
+      "verifiedAt": "2026-12-04T01:55:22Z"
     }
   ]
 }
