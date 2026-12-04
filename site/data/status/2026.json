@@ -119,6 +119,44 @@
       ],
       "startedAt": "2026-12-03T05:09:26Z",
       "verifiedAt": "2026-12-03T05:12:26Z"
+    },
+    {
+      "year": 2026,
+      "day": 4,
+      "part": 1,
+      "title": "Perilous Pier",
+      "puzzleUrl": "https://adventofcode.com/2026/day/4",
+      "status": "solved",
+      "summary": "Find the shortest cyclic 6-color printer instruction sequence reproducing each damaged barcode (with '?' wildcards) and return the sum across all barcodes.",
+      "algorithmSummary": "Immutable DamagedBarcode paired with zero-clear Int32Array stamp-array known-position residue-conflict probing (findMinimumPeriod) in 2026/day04/shared/ (2.82 ms across 4,057 barcodes -> 7,936): rainbow BarcodeStripView + BarcodeVisualizer playback, verified across all 6 official examples (3+2+5+4+1+1 = 16).",
+      "complexity": "O(sum_b p_b * K_b) worst-case (O(sum_b p_b) typical with early conflict exit), O(max L) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 2.82,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-extracting known (non-'?') indices into compact Int32Array/Uint8Array buffers and using a monotonic period stamp array eliminates per-period buffer clearing and solves both 4,057 individual barcodes (2.82 ms) and the joined 20,000-character giant barcode (3.65 ms)."
+      ],
+      "startedAt": "2026-12-04T05:02:00Z",
+      "verifiedAt": "2026-12-04T05:12:28Z"
+    },
+    {
+      "year": 2026,
+      "day": 4,
+      "part": 2,
+      "title": "Perilous Pier",
+      "puzzleUrl": "https://adventofcode.com/2026/day/4#part2",
+      "status": "solved",
+      "summary": "Strip all newlines from the document to form one single giant damaged barcode and find the minimum cyclic instruction length reproducing all known colors.",
+      "algorithmSummary": "Concatenated GiantBarcodeSolver reusing periodScan.ts known-position stamp probing with exact (residue, firstIndex, secondIndex) conflict diagnostics in 2026/day04/shared/ (3.65 ms across 20,000 chars / 6,661 known -> 1,532): HiDPI Canvas 2D PeriodFoldCanvas (2D period-folded matrix centering on conflicting columns) + Part2Visualizer playback, differentially verified across 30 seeded barcodes and the official 70-char example (16).",
+      "complexity": "O(p_min * K) worst-case (O(p_min) typical with O(1) early conflict exit), O(L) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 3.65,
+      "attemptsCount": 1,
+      "learnings": [
+        "Splitting periodScan.ts below barcode.ts preserved an acyclic shared module DAG while giving Part 2 exact conflict-pair tracing for the 2D period-folded matrix canvas without touching any Part 1 tests."
+      ],
+      "startedAt": "2026-12-04T05:12:28Z",
+      "verifiedAt": "2026-12-04T05:19:15Z"
     }
   ]
 }
