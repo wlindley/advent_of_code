@@ -802,6 +802,44 @@
       ],
       "startedAt": "2026-12-04T02:16:27Z",
       "verifiedAt": "2026-12-04T02:18:25Z"
+    },
+    {
+      "year": 2016,
+      "day": 22,
+      "part": 1,
+      "title": "Grid Computing",
+      "puzzleUrl": "https://adventofcode.com/2016/day/22",
+      "status": "solved",
+      "summary": "Count ordered pairs of distinct storage cluster nodes (A, B) where A is non-empty and its used data fits into B's available capacity.",
+      "algorithmSummary": "O(N log N) sorted Int32Array avail binary-search paired with polymorphic GridClusterPolicy (VIABLE_PAIRS_POLICY / pre-built GOAL_TRANSFER_STEPS_POLICY using exact Bipartite Zero-Stale-Pop Joint A* via shared MinHeap & DIRS_4) in 2016/day22/shared/ (1.44 ms -> 1003): HiDPI Canvas 2D GridClusterCanvas + GridClusterVisualizer playback.",
+      "complexity": "O(N log N) time and O(N) typed-array space for N storage nodes",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.44,
+      "attemptsCount": 1,
+      "learnings": [
+        "Sorting all node avail capacities into an Int32Array and binary-searching lowerBound(avail, used) computes all viable pairs in O(N log N) while subtracting self-matches when avail >= used."
+      ],
+      "startedAt": "2026-12-04T02:19:59Z",
+      "verifiedAt": "2026-12-04T02:33:11Z"
+    },
+    {
+      "year": 2016,
+      "day": 22,
+      "part": 2,
+      "title": "Grid Computing",
+      "puzzleUrl": "https://adventofcode.com/2016/day/22#part2",
+      "status": "solved",
+      "summary": "Find the minimum number of adjacent node data moves required to transfer goal data from (maxX, 0) to (0, 0) around immovable full nodes.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day22/shared/ binding GOAL_TRANSFER_STEPS_POLICY (Bipartite Zero-Stale-Pop Joint A* with exact obstacle-free 2D slidingTileHeuristic over (goalIdx, emptyIdx)) into GridClusterSolver and GridClusterVisualizer (3.20 ms -> 192): zero edits to shared/ or part1/.",
+      "complexity": "O(E log E) Joint A* search (~500 pops on 35x29), O(V^2) flat Int32Array state tables",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 3.2,
+      "attemptsCount": 1,
+      "learnings": [
+        "Naive dE + 5*(dG - 1) is inadmissible around 90-degree corners (which cost 3 steps, not 5); deriving the exact obstacle-free 2D consistent heuristic + bipartite (f, g) tie-breaking proves zero stale heap pops and solves arbitrary wall layouts in 3.20 ms with 100% V8 branch coverage."
+      ],
+      "startedAt": "2026-12-04T02:33:11Z",
+      "verifiedAt": "2026-12-04T02:35:03Z"
     }
   ]
 }
