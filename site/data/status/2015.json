@@ -381,6 +381,44 @@
       ],
       "startedAt": "2026-12-04T04:51:25Z",
       "verifiedAt": "2026-12-04T04:53:07Z"
+    },
+    {
+      "year": 2015,
+      "day": 11,
+      "part": 1,
+      "title": "Corporate Policy",
+      "puzzleUrl": "https://adventofcode.com/2015/day/11",
+      "status": "solved",
+      "summary": "Increment Santa's 8-letter base-26 password until it contains an increasing 3-letter straight, avoids i/o/l, and contains at least two different non-overlapping pairs.",
+      "algorithmSummary": "Uint8Array(8) base-26 odometer with O(1) eager leftmost i/o/l subtree jumping and single-pass policy auditing behind parameterized PasswordExpirationSolver(rotations) in 2015/day11/shared/ (40.25 ms -> hepxxyzz): PasswordOdometerView + PasswordVisualizer playback.",
+      "complexity": "O(C) checked candidates (exponentially pruning i/o/l subtrees) and O(1) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 40.25,
+      "attemptsCount": 1,
+      "learnings": [
+        "Skipping the leftmost forbidden letter (i/o/l) by incrementing that slot and zeroing all trailing slots eliminates millions of invalid combinations in O(1), while parameterizing PasswordExpirationSolver by rotations kept Part 2 zero-churn."
+      ],
+      "startedAt": "2026-12-04T04:55:09Z",
+      "verifiedAt": "2026-12-04T05:01:44Z"
+    },
+    {
+      "year": 2015,
+      "day": 11,
+      "part": 2,
+      "title": "Corporate Policy",
+      "puzzleUrl": "https://adventofcode.com/2015/day/11#part2",
+      "status": "solved",
+      "summary": "Find the next valid 8-letter password after Santa's Part 1 password expires again (two policy-compliant rotations).",
+      "algorithmSummary": "Zero-churn reuse of 2015/day11/shared/ binding PasswordExpirationSolver(2) into Part2Visualizer (137.78 ms -> heqaabcc): zero edits to shared/ or part1/.",
+      "complexity": "O(C) checked candidates (exponentially pruning i/o/l subtrees) and O(1) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 137.78,
+      "attemptsCount": 1,
+      "learnings": [
+        "Parameterizing PasswordExpirationSolver(2) completed Part 2 directly on main in 137.78 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T05:01:44Z",
+      "verifiedAt": "2026-12-04T05:04:00Z"
     }
   ]
 }
