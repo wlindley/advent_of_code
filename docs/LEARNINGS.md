@@ -1,6 +1,6 @@
 # Advent of Code — Learnings & Playbook
 
-High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live), 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, and 2017 (434/434 consecutive first-try stars, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
+High-signal engineering, algorithmic, testing, and visualization rules distilled from **2026 (live), 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, and 2016 (484/484 consecutive first-try stars, 0 wrong submissions, 100% V8 coverage)**. Consult during puzzle analysis and design review before coding each part.
 
 ---
 
@@ -21,11 +21,13 @@ Check here before writing day-local helpers. Work sequentially 1 year at a time 
 - **`dag.ts`**: immutable `DirectedGraph<T>` (`relevantSubgraph`, iterative Kahn `topologicalOrder`, `BigInt` `countPaths` with R-scoped cycle detection).
 - **`gf2.ts`**: arbitrary-width `BigInt` `Gf2LinearSystem` (Gauss-Jordan RREF, nullspace basis, Gray-code `minWeightSolution`) and `bitCount`.
 - **`trace.ts`**: `validateMaxSteps`, `sampleTraceIndices` (endpoint-preserving uniform sampling).
+- **`md5.ts`**: pure-TS RFC 1321 MD5 (`md5Hex`, `md5Bytes`, `md5AsciiSingleBlock`, `md5WordsToHex`, `md5WordsToAsciiHex`, ~6.1M single-block hashes/sec, browser + Node + Worker safe without `node:crypto`).
 
-### Year-Scoped Shared Modules (`2019/shared/intcode/`, `2018/shared/wristDevice/`, `2017/shared/knotHash/`)
+### Year-Scoped Shared Modules (`2019/shared/intcode/`, `2018/shared/wristDevice/`, `2017/shared/knotHash/`, `2016/shared/assembunny/`)
 - **`2019/shared/intcode/`**: `IntcodeMachine`, `IntcodeProgram`, `SparseIntcodeMemory`, `IoChannel`, `BufferedIoChannel`, and `CursorIoChannel` (`O(1)` input + output drain cursors, `pendingOutputCount`, `takeOutput`, `drainOutputs`, `pushAscii`, `drainAscii`, `drainAsciiWithValue`).
 - **`2018/shared/wristDevice/`**: 16-opcode register machine (`opcodes.ts`: `OPCODE_NAMES`, `executeOpcode`) and `#ip`-bound symbolic program parser/stepper (`program.ts`: `parseWristProgram`, `stepWristProgram`), shared across 2018 Days 16, 19, and 21.
 - **`2017/shared/knotHash/`**: 256-mark circular span-reversal engine (`applyKnotStep`, `runKnotRounds`), ASCII length encoder (`asciiToKnotLengths`), 16×16 XOR dense hash (`computeDenseHash`, `knotHashBytes`, `knotHashHex`), shared across 2017 Days 10 and 14.
+- **`2016/shared/assembunny/`**: 6-opcode VM (`cpy`, `inc`, `dec`, `jnz`, `tgl`, `out`) with sound `add-loop`/`mul-acc` peephole folding and `(value, registers, ip)` `onOutput` hook, shared across 2016 Days 12, 23, and 25.
 
 ### `shared/viz/` (React UI primitives)
 - **`InputRunner`**, **`PlaybackControls`**, **`usePlayback`**, **`PuzzlePartManifest`**, **`VisualizerProps`**, **`FinaleCanopyVisualizer.tsx`** (pairs with `createFinaleSolver` so all Day 25 Part 2 finales are ~6-line domain + ~8-line viz wrappers), and **`canvasTokens.tsx`** (`resolveCanvasTheme`, `parseCssRgb`, `mixRgb`, `prepareHiDpiCanvas` for light-mode HiDPI Canvas 2D visualizers).
@@ -85,8 +87,9 @@ Check here before writing day-local helpers. Work sequentially 1 year at a time 
   - **Forward-star undirected flow graphs**: Store undirected edges in flat `Int32Array` `head`/`to`/`next` arrays as paired half-edges `(2e, 2e + 1)` for `O(1)` reverse lookup via `he ^ 1` (`cap[he] -= 1; cap[he ^ 1] += 1; cur = to[he ^ 1]`); pair with reverse-BFS target probes and capped unit-capacity Edmonds-Karp (`flow < k + 1`) for millisecond min-cuts and edge-disjoint path extraction.
   - **Offline connectivity**: Record earliest-block timestamps in an `Int32Array` and run reverse-time `DisjointSet` percolation (`firstFall[idx] === k`) for near-linear cut finding.
   - **Bitmask & separable sweeps**: Block-strided SOS Max-DP cuts disjoint 2-agent subset pairing from `O(3^K)` to `O(K · 2^K)`. Separable 1D edge-cut sweeps (`prefix * (G - prefix) * width`) replace `O(G^2)` pairwise Manhattan sums.
+  - **Canonical-pair BFS & Bipartite Zero-Stale-Pop A\***: Unpruned canonical-pair BFS avoids unsound "never move down to empty floors" heuristics while staying exact and fast; breaking consistent-heuristic A\* ties by `(f, g)` on bipartite state graphs guarantees zero stale heap pops (and zero unreachable V8 coverage branches).
 - **Cycle fast-forwarding & periodicity**:
-  - Key rho-cycle states strictly by a sound bisimulation invariant (full board fingerprint or top-down reachable cavity)—never scalar metrics like load/score, which collide early.
+  - Key rho-cycle states strictly by a sound bisimulation invariant (full board fingerprint, top-down reachable cavity, or exact `(ip, regs, expectedBit)` for deterministic output streams)—never scalar metrics or arbitrary prefix heuristics.
   - Use `solveCongruences` (multi-hit `BigInt` CRT) with max-prefix anchor checks for simultaneous periodic hits; verify `second - first === first` before folding zero-phase `lcmBigInt`; validate polynomial extrapolations against an extra `k = 3` sample to catch delayed stabilization.
 - **Geometry & parsing idioms**:
   - Use Shoelace + Pick's theorem or north-port scanline parity instead of rasterizing huge loops; point+gap coordinate compression + 2D prefix sums for large orthogonal polygons; 4-quadrant convex/concave corner counting for polygon sides (immune to diagonal pinches).
@@ -101,6 +104,7 @@ Check here before writing day-local helpers. Work sequentially 1 year at a time 
   - *Intervals & Geometry*: two-pointer interval split vs per-item brute-force + backward endpoint pullback; scanline parity vs Shoelace+Pick's + 2×-expanded BFS; coordinate-free 3D cube net folding vs 3D `[0..S-1]^3` voxel-sticker walker.
   - *Graphs & DP*: SOS Max-DP vs `O(3^K)` submask / raw minute-by-minute DP; tight-edge backward BFS vs per-directed-state bidirectional Dijkstra; contracted CSR DFS vs uncontracted raw-grid DFS; min-cut / Stoer-Wagner vs Edmonds-Karp max-flow / randomized contraction; flat-grid diffusion / blizzard BFS vs `Set<string>` simulator; cycle fast-forwarding vs un-accelerated multi-period linearity (`f(μ + kλ + r) === f(μ + r) + kΔ`).
 - **Adversarial & fuzz fixtures**: Pair official examples with 20–100 seeded PRNG cases plus explicit boundary fixtures: `> 2^53` and odd-low-bit `> 2^63` BigInts, negative coordinates, duplicates, unreachable/cyclic inputs, and all symmetry/pinch quadrants.
+- **CI Vitest V8 RPC budget**: Never let a single synchronous brute-force test (e.g., 64 stretched MD5 keys) block a Vitest worker for `> 15–20 s` under V8 coverage on 2-core CI runners, or Vitest's internal 60s `onTaskUpdate` RPC ping will time out; test full coverage via smaller parameterized limits (`k = 1` key / small `N`) while keeping full-scale CLI verification separate.
 
 ---
 
