@@ -723,6 +723,44 @@
       ],
       "startedAt": "2026-12-04T06:48:37Z",
       "verifiedAt": "2026-12-04T06:50:15Z"
+    },
+    {
+      "year": 2015,
+      "day": 20,
+      "part": 1,
+      "title": "Infinite Elves and Infinite Houses",
+      "puzzleUrl": "https://adventofcode.com/2015/day/20",
+      "status": "solved",
+      "summary": "Find the lowest house number receiving at least 36,000,000 presents when each elf n delivers 10n presents to every multiple of n.",
+      "algorithmSummary": "Progressive-doubling harmonic divisor-sum sieve over Uint32Array behind polymorphic UNLIMITED_DELIVERY_POLICY / pre-built LIMITED_50_DELIVERY_POLICY in 2015/day20/shared/ (31.00 ms -> 831600): HiDPI Canvas 2D DivisorWaveCanvas + HouseDeliveryVisualizer playback.",
+      "complexity": "O(H log H) time and O(H) typed-array space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 31.0,
+      "attemptsCount": 1,
+      "learnings": [
+        "Using a progressive-doubling harmonic sieve avoids over-allocating up to target/10 and solves both Part 1 (831600 in 31.00 ms) and Part 2 (884520 in 18.42 ms) with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T06:52:44Z",
+      "verifiedAt": "2026-12-04T06:58:31Z"
+    },
+    {
+      "year": 2015,
+      "day": 20,
+      "part": 2,
+      "title": "Infinite Elves and Infinite Houses",
+      "puzzleUrl": "https://adventofcode.com/2015/day/20#part2",
+      "status": "solved",
+      "summary": "Find the lowest house number receiving at least 36,000,000 presents when each elf delivers 11n presents to at most 50 houses.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day20/shared/ binding LIMITED_50_DELIVERY_POLICY into ElfDeliverySolver and HouseDeliveryVisualizer (18.42 ms -> 884520): zero edits to shared/ or part1/.",
+      "complexity": "O(H) time (at most 50 updates per elf) and O(H) typed-array space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 18.42,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building LIMITED_50_DELIVERY_POLICY completed Part 2 directly on main in 18.42 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T06:58:31Z",
+      "verifiedAt": "2026-12-04T07:00:15Z"
     }
   ]
 }
