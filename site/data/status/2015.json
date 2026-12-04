@@ -876,6 +876,45 @@
       ],
       "startedAt": "2026-12-04T14:44:34Z",
       "verifiedAt": "2026-12-04T14:46:59Z"
+    },
+    {
+      "year": 2015,
+      "day": 24,
+      "part": 1,
+      "title": "It Hangs in the Balance",
+      "puzzleUrl": "https://adventofcode.com/2015/day/24",
+      "status": "solved",
+      "summary": "Partition all package weights into three equal-weight sleigh compartments minimizing Group 1 package count first and BigInt quantum entanglement second.",
+      "algorithmSummary": "Cardinality-first descending branch-and-bound with Float64Array prefix-sum bounds, exact BigInt QE pruning, and witness-constructing Int32Array 2-way subset-sum DP behind polymorphic THREE_GROUP_POLICY / pre-built FOUR_GROUP_POLICY in 2015/day24/shared/ (1.16 ms -> 10439961859): HiDPI Canvas 2D SleighBalanceCanvas + SleighBalanceVisualizer playback.",
+      "complexity": "Pruned k-combination search over Group 1 plus O(|R| * target) witness DP",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.16,
+      "attemptsCount": 1,
+      "learnings": [
+        "Updating bestQe only after constructing a verified (k - 1)-way complement witness guarantees 100% exactness even on adversarial infeasible min-QE subsets while solving both 3-group (1.16 ms) and 4-group (0.22 ms) sleigh balancing in ~1 ms."
+      ],
+      "startedAt": "2026-12-04T14:46:23Z",
+      "verifiedAt": "2026-12-04T15:40:06Z",
+      "humanWaitSeconds": 2147
+    },
+    {
+      "year": 2015,
+      "day": 24,
+      "part": 2,
+      "title": "It Hangs in the Balance",
+      "puzzleUrl": "https://adventofcode.com/2015/day/24#part2",
+      "status": "solved",
+      "summary": "Partition all package weights into four equal-weight compartments (adding the trunk) minimizing Group 1 package count and BigInt quantum entanglement.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day24/shared/ binding FOUR_GROUP_POLICY into SleighBalanceSolver and SleighBalanceVisualizer (0.22 ms -> 72050269): zero edits to shared/ or part1/.",
+      "complexity": "Pruned k-combination search over Group 1 plus exact witness-constructing 3-way partitioner over 2-way DP",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.22,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building FOUR_GROUP_POLICY with exact 3-way witness backtracking completed Part 2 directly on main in 0.22 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T15:40:06Z",
+      "verifiedAt": "2026-12-04T15:43:57Z"
     }
   ]
 }
