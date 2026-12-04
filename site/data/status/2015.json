@@ -39,6 +39,44 @@
       ],
       "startedAt": "2026-12-04T03:19:35Z",
       "verifiedAt": "2026-12-04T03:21:53Z"
+    },
+    {
+      "year": 2015,
+      "day": 2,
+      "part": 1,
+      "title": "I Was Told There Would Be No Math",
+      "puzzleUrl": "https://adventofcode.com/2015/day/2",
+      "status": "solved",
+      "summary": "Calculate total wrapping paper required across rectangular presents (surface area plus smallest face area slack).",
+      "algorithmSummary": "Immutable GiftBox value object (single-source-of-truth getters for surfaceArea, smallestSideArea, wrappingPaperArea, smallestPerimeter, volume, ribbonLength) paired with polymorphic GiftOrderPolicy in 2015/day02/shared/ (0.87 ms -> 1588178): isometric 3D GiftBoxView SVG + GiftOrderVisualizer playback.",
+      "complexity": "O(N) time and O(N) parsed GiftBox records",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.87,
+      "attemptsCount": 1,
+      "learnings": [
+        "Encapsulating box geometry as derived getters on an immutable GiftBox behind polymorphic WRAPPING_PAPER_POLICY / RIBBON_LENGTH_POLICY unified both parts and 3D SVG rendering with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T03:23:31Z",
+      "verifiedAt": "2026-12-04T03:28:52Z"
+    },
+    {
+      "year": 2015,
+      "day": 2,
+      "part": 2,
+      "title": "I Was Told There Would Be No Math",
+      "puzzleUrl": "https://adventofcode.com/2015/day/2#part2",
+      "status": "solved",
+      "summary": "Calculate total feet of ribbon required across rectangular presents (smallest face perimeter plus bow length equal to box volume).",
+      "algorithmSummary": "Zero-churn reuse of 2015/day02/shared/ binding RIBBON_LENGTH_POLICY into GiftOrderSolver and GiftOrderVisualizer (0.97 ms -> 3783758): zero edits to shared/ or part1/.",
+      "complexity": "O(N) time and O(N) parsed GiftBox records",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.97,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building RIBBON_LENGTH_POLICY and ribbon-band SVG overlays in 2015/day02/shared/ completed Part 2 directly on main in 0.97 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T03:28:52Z",
+      "verifiedAt": "2026-12-04T03:31:30Z"
     }
   ]
 }
