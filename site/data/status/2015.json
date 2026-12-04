@@ -685,6 +685,44 @@
       ],
       "startedAt": "2026-12-04T06:27:32Z",
       "verifiedAt": "2026-12-04T06:29:15Z"
+    },
+    {
+      "year": 2015,
+      "day": 19,
+      "part": 1,
+      "title": "Medicine for Rudolph",
+      "puzzleUrl": "https://adventofcode.com/2015/day/19",
+      "status": "solved",
+      "summary": "Apply every single-occurrence replacement rule to the medicine molecule and count how many distinct molecules can be produced in one step.",
+      "algorithmSummary": "Raw substring scanning with 1-char overlap advance and Set deduplication paired with Exact Sparse Right-Binarized Weighted CYK DP in 2015/day19/shared/ (0.51 ms -> 509): MoleculeRibbon + CalibrationVisualizer / SynthesisVisualizer playback.",
+      "complexity": "O(R * N * M) time and O(U * N) space for Part 1; Sparse Weighted CYK for Part 2",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.51,
+      "attemptsCount": 1,
+      "learnings": [
+        "Right-binarizing the CFG with suffix interning (collapsing 43 rules to 34 symbols) and active-split sparse CYK indexing solves arbitrary CFGs exactly in ~30-41 ms while reconstructing a verified step-by-step forward derivation from 'e'."
+      ],
+      "startedAt": "2026-12-04T06:31:43Z",
+      "verifiedAt": "2026-12-04T06:48:37Z"
+    },
+    {
+      "year": 2015,
+      "day": 19,
+      "part": 2,
+      "title": "Medicine for Rudolph",
+      "puzzleUrl": "https://adventofcode.com/2015/day/19#part2",
+      "status": "solved",
+      "summary": "Find the fewest replacement steps needed to synthesize the medicine molecule starting from a single electron 'e'.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day19/shared/ binding SYNTHESIS_STRATEGY (Exact Sparse Right-Binarized Weighted CYK DP with cycle-safe Bellman-Ford unit closure and stack-safe forward derivation replay) into MedicineSolver and SynthesisVisualizer (41.46 ms -> 195): zero edits to shared/ or part1/.",
+      "complexity": "O(N^3 * |G|) worst-case (~O(N * K_bal) sparse active-split typical), O(N^2 * S) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 41.46,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building Exact Sparse Weighted CYK + forward derivation reconstruction completed Part 2 directly on main in 41.46 ms with zero subagent spend, matching the Rn/Ar/Y structural formula (195) AND solving general unit-rule CFGs (HOH -> 3, HOHOHO -> 6)."
+      ],
+      "startedAt": "2026-12-04T06:48:37Z",
+      "verifiedAt": "2026-12-04T06:50:15Z"
     }
   ]
 }
