@@ -1,5 +1,6 @@
 import {
   sampleTraceIndices,
+  solveHeldKarp,
   validateMaxSteps,
   type PuzzleSolver,
   type TraceOptions,
@@ -27,74 +28,6 @@ export const LONGEST_ROUTE_OBJECTIVE: RouteObjective = Object.freeze({
   isBetter: (candidate: number, current: number) => candidate > current,
 });
 
-function relaxFromCity(
-  mask: number,
-  last: number,
-  graph: DistanceGraph,
-  objective: RouteObjective,
-  dp: Float64Array,
-  parent: Int8Array,
-): void {
-  const n = graph.cityCount;
-  const curDist = dp[mask * n + last]!;
-  for (let next = 0; next < n; next += 1) {
-    if ((mask & (1 << next)) !== 0) continue;
-    const nextIdx = (mask | (1 << next)) * n + next;
-    const candidate = curDist + graph.distance(last, next);
-    if (objective.isBetter(candidate, dp[nextIdx]!)) {
-      dp[nextIdx] = candidate;
-      parent[nextIdx] = last;
-    }
-  }
-}
-
-function relaxMask(
-  mask: number,
-  graph: DistanceGraph,
-  objective: RouteObjective,
-  dp: Float64Array,
-  parent: Int8Array,
-): number {
-  let evaluated = 0;
-  for (let last = 0; last < graph.cityCount; last += 1) {
-    if ((mask & (1 << last)) === 0) continue;
-    evaluated += 1;
-    relaxFromCity(mask, last, graph, objective, dp, parent);
-  }
-  return evaluated;
-}
-
-function findBestEndingCity(
-  dp: Float64Array,
-  n: number,
-  fullMask: number,
-  objective: RouteObjective,
-): { readonly bestLast: number; readonly totalDistance: number } {
-  let bestLast = 0;
-  let totalDistance = dp[fullMask * n]!;
-  for (let last = 1; last < n; last += 1) {
-    const candidate = dp[fullMask * n + last]!;
-    if (objective.isBetter(candidate, totalDistance)) {
-      totalDistance = candidate;
-      bestLast = last;
-    }
-  }
-  return { bestLast, totalDistance };
-}
-
-function reconstructCityIndices(parent: Int8Array, n: number, fullMask: number, bestLast: number): readonly number[] {
-  const indices = new Array<number>(n);
-  let mask = fullMask;
-  let curr = bestLast;
-  for (let pos = n - 1; pos >= 0; pos -= 1) {
-    indices[pos] = curr;
-    const prev = parent[mask * n + curr]!;
-    mask ^= 1 << curr;
-    curr = prev;
-  }
-  return Object.freeze(indices);
-}
-
 function buildRouteLegs(graph: DistanceGraph, cityIndices: readonly number[]): readonly RouteLeg[] {
   const legs: RouteLeg[] = [];
   let cumulativeDistance = 0;
@@ -119,23 +52,22 @@ function buildRouteLegs(graph: DistanceGraph, cityIndices: readonly number[]): r
 
 /** Exact Held-Karp bitmask DP solver for open Hamiltonian paths on complete graphs. */
 export function solveHamiltonianPath(graph: DistanceGraph, objective: RouteObjective): RouteSolution {
-  const n = graph.cityCount;
-  const totalMasks = 1 << n;
-  const dp = new Float64Array(totalMasks * n).fill(objective.identity);
-  const parent = new Int8Array(totalMasks * n).fill(-1);
-  for (let i = 0; i < n; i += 1) dp[(1 << i) * n + i] = 0;
-
-  let dpStatesEvaluated = 0;
-  for (let mask = 1; mask < totalMasks; mask += 1) {
-    dpStatesEvaluated += relaxMask(mask, graph, objective, dp, parent);
-  }
-
-  const fullMask = totalMasks - 1;
-  const { bestLast, totalDistance } = findBestEndingCity(dp, n, fullMask, objective);
-  const cityIndices = reconstructCityIndices(parent, n, fullMask, bestLast);
-  const cities = Object.freeze(cityIndices.map((idx) => graph.cities[idx]!));
-  const legs = buildRouteLegs(graph, cityIndices);
-  return Object.freeze({ objective, totalDistance, cityIndices, cities, legs, dpStatesEvaluated });
+  const result = solveHeldKarp({
+    nodeCount: graph.cityCount,
+    weight: (from, to) => graph.distance(from, to),
+    goal: objective.mode === 'part1' ? 'min' : 'max',
+    closedCycle: false,
+  });
+  const cities = Object.freeze(result.order.map((idx) => graph.cities[idx]!));
+  const legs = buildRouteLegs(graph, result.order);
+  return Object.freeze({
+    objective,
+    totalDistance: result.totalWeight,
+    cityIndices: result.order,
+    cities,
+    legs,
+    dpStatesEvaluated: result.statesEvaluated,
+  });
 }
 
 /** Builds bounded step-by-step playback frames along the optimal route. */
