@@ -799,6 +799,44 @@
       ],
       "startedAt": "2026-12-04T07:08:20Z",
       "verifiedAt": "2026-12-04T07:11:12Z"
+    },
+    {
+      "year": 2015,
+      "day": 22,
+      "part": 1,
+      "title": "Wizard Simulator 20XX",
+      "puzzleUrl": "https://adventofcode.com/2015/day/22",
+      "status": "solved",
+      "summary": "Find the least amount of mana a wizard can spend on five instant and timed-effect spells to defeat the boss in alternating turn-based combat.",
+      "algorithmSummary": "Exact settled-set Dijkstra directly reusing shared/core/heap.ts MinHeap over canonical 6-tuple combat states with independent turn-by-turn replay verification behind polymorphic NORMAL_POLICY / pre-built HARD_POLICY in 2015/day22/shared/ (6.89 ms, 1,507 states -> 953): HiDPI Canvas 2D WizardBattleCanvas + WizardBattleVisualizer playback.",
+      "complexity": "O(S log S) explored states via MinHeap and O(T) bounded trace replay",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 6.89,
+      "attemptsCount": 1,
+      "learnings": [
+        "Normalizing search nodes to post-opening player decision states and pushing terminal victory transitions onto shared/core/heap.ts MinHeap guarantees global minimum mana across all three victory timings (instant cast, boss-turn Poison, next-player-turn Poison) in ~7 ms."
+      ],
+      "startedAt": "2026-12-04T07:12:03Z",
+      "verifiedAt": "2026-12-04T07:25:40Z"
+    },
+    {
+      "year": 2015,
+      "day": 22,
+      "part": 2,
+      "title": "Wizard Simulator 20XX",
+      "puzzleUrl": "https://adventofcode.com/2015/day/22#part2",
+      "status": "solved",
+      "summary": "Find the least amount of mana to defeat the boss on Hard difficulty, losing 1 hit point at the start of every player turn before effects apply.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day22/shared/ binding HARD_POLICY into WizardSimulatorSolver and WizardBattleVisualizer (7.37 ms, 2,156 states -> 1289): zero edits to shared/ or part1/.",
+      "complexity": "O(S log S) explored states via MinHeap and O(T) bounded trace replay",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 7.37,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building HARD_POLICY (applying -1 HP at the start of each player turn before effects tick) completed Part 2 directly on main in 7.37 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T07:25:40Z",
+      "verifiedAt": "2026-12-04T07:28:02Z"
     }
   ]
 }
