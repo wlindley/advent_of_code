@@ -764,6 +764,44 @@
       ],
       "startedAt": "2026-12-04T02:04:53Z",
       "verifiedAt": "2026-12-04T02:06:57Z"
+    },
+    {
+      "year": 2016,
+      "day": 21,
+      "part": 1,
+      "title": "Scrambled Letters and Hash",
+      "puzzleUrl": "https://adventofcode.com/2016/day/21",
+      "status": "solved",
+      "summary": "Execute swap, rotate, reverse, and move scrambling operations sequentially on 'abcdefgh' to produce the scrambled password.",
+      "algorithmSummary": "Polymorphic invertible ScrambleOperation classes (SwapPositionOp, SwapLetterOp, RotateStepsOp, RotateByLetterOp, ReverseSpanOp, MovePositionOp) reusing shared/core euclideanMod & trace helpers in 2016/day21/shared/ (0.70 ms -> bdfhgeca): PasswordTilesView + ScramblerVisualizer playback.",
+      "complexity": "O(K * L) time and O(L) space for K instructions and password length L",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.7,
+      "attemptsCount": 1,
+      "learnings": [
+        "Modeling each scrambling instruction as a polymorphic ScrambleOperation with both apply() and invert() (using unique preimage resolution for RotateByLetterOp instead of a hardcoded 8-element lookup table) kept forward scrambling and reverse unscrambling unified with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T02:08:27Z",
+      "verifiedAt": "2026-12-04T02:16:27Z"
+    },
+    {
+      "year": 2016,
+      "day": 21,
+      "part": 2,
+      "title": "Scrambled Letters and Hash",
+      "puzzleUrl": "https://adventofcode.com/2016/day/21#part2",
+      "status": "solved",
+      "summary": "Invert the scrambling operations in reverse order to recover the original password from 'fbgdceah'.",
+      "algorithmSummary": "Zero-churn reuse of 2016/day21/shared/ binding ScramblerSolver('fbgdceah', 'reverse') into ScramblerVisualizer (0.79 ms -> gdfcabeh): zero edits to shared/ or part1/.",
+      "complexity": "O(K * L) time and O(L) space for K instructions and password length L",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.79,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building exact invert() on every ScrambleOperation and verifying forward(reverse(x)) === x completed Part 2 directly on main in 0.79 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T02:16:27Z",
+      "verifiedAt": "2026-12-04T02:18:25Z"
     }
   ]
 }
