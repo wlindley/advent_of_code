@@ -457,6 +457,44 @@
       ],
       "startedAt": "2026-12-04T05:27:30Z",
       "verifiedAt": "2026-12-04T05:29:25Z"
+    },
+    {
+      "year": 2015,
+      "day": 13,
+      "part": 1,
+      "title": "Knights of the Dinner Table",
+      "puzzleUrl": "https://adventofcode.com/2015/day/13",
+      "status": "solved",
+      "summary": "Seat all invited guests around a circular banquet table to maximize total mutual neighbor happiness.",
+      "algorithmSummary": "Immutable directed SeatingGraph directly reusing newly extracted shared/core/tsp.ts solveHeldKarp (closedCycle: true, goal: 'max') behind polymorphic GUESTS_ONLY_POLICY / INCLUDE_HOST_POLICY in 2015/day13/shared/ (1.07 ms -> 664): HiDPI Canvas 2D DinnerTableCanvas + DinnerTableVisualizer playback.",
+      "complexity": "O(N^2 * 2^N) time and O(N * 2^N) space via shared Held-Karp bitmask DP",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.07,
+      "attemptsCount": 1,
+      "learnings": [
+        "Extracting generic solveHeldKarp into shared/core/tsp.ts eliminated 138 lines across 2016/day24 and 2015/day09 and powered 2015/day13 circular seating directly with signed mutual weights."
+      ],
+      "startedAt": "2026-12-04T05:33:16Z",
+      "verifiedAt": "2026-12-04T05:39:34Z"
+    },
+    {
+      "year": 2015,
+      "day": 13,
+      "part": 2,
+      "title": "Knights of the Dinner Table",
+      "puzzleUrl": "https://adventofcode.com/2015/day/13#part2",
+      "status": "solved",
+      "summary": "Add yourself ('Me') with zero happiness change to/from every guest and find the optimal circular banquet seating.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day13/shared/ binding INCLUDE_HOST_POLICY (SeatingGraph.withNeutralGuest('Me')) into DinnerTableSolver and DinnerTableVisualizer (1.35 ms -> 640): zero edits to shared/ or part1/.",
+      "complexity": "O(N^2 * 2^N) time and O(N * 2^N) space via shared Held-Karp bitmask DP",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.35,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building SeatingGraph.withNeutralGuest('Me') and INCLUDE_HOST_POLICY completed Part 2 directly on main in 1.35 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T05:39:34Z",
+      "verifiedAt": "2026-12-04T05:41:20Z"
     }
   ]
 }
