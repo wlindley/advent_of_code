@@ -495,6 +495,44 @@
       ],
       "startedAt": "2026-12-04T05:39:34Z",
       "verifiedAt": "2026-12-04T05:41:20Z"
+    },
+    {
+      "year": 2015,
+      "day": 14,
+      "part": 1,
+      "title": "Reindeer Olympics",
+      "puzzleUrl": "https://adventofcode.com/2015/day/14",
+      "status": "solved",
+      "summary": "Calculate the farthest distance traveled by any reindeer after 2503 seconds of alternating flight and rest.",
+      "algorithmSummary": "Immutable Reindeer kinematics value object with O(1) closed-form cycle math (distanceAt) behind polymorphic DISTANCE_SCORING_POLICY / pre-built LEAD_POINTS_SCORING_POLICY in 2015/day14/shared/ (0.39 ms -> 2655): HiDPI Canvas 2D multi-lane RaceTrackCanvas + ReindeerRaceVisualizer playback.",
+      "complexity": "O(N) closed-form solve time and O(1) space for Part 1; O(N * T) simulation for Part 2",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.39,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pairing O(1) closed-form cycle distance for Part 1 with a shared second-by-second lead-points simulator for Part 2 and visualization kept ReindeerRaceVisualizer unified with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T05:43:17Z",
+      "verifiedAt": "2026-12-04T05:48:27Z"
+    },
+    {
+      "year": 2015,
+      "day": 14,
+      "part": 2,
+      "title": "Reindeer Olympics",
+      "puzzleUrl": "https://adventofcode.com/2015/day/14#part2",
+      "status": "solved",
+      "summary": "Award one point per second to every reindeer currently tied for the lead distance and find the winning point total after 2503 seconds.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day14/shared/ binding LEAD_POINTS_SCORING_POLICY into ReindeerRaceSolver and ReindeerRaceVisualizer (1.31 ms -> 1059): zero edits to shared/ or part1/.",
+      "complexity": "O(N * T) time and O(N) typed-array space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.31,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building LEAD_POINTS_SCORING_POLICY with tie-inclusive per-second leader scoring completed Part 2 directly on main in 1.31 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T05:48:27Z",
+      "verifiedAt": "2026-12-04T05:50:15Z"
     }
   ]
 }
