@@ -4,6 +4,7 @@ import { tryPeepholeStep } from './peephole';
 import {
   REGISTER_INDEX,
   type AssembunnyInstruction,
+  type AssembunnyOutputCallback,
   type AssembunnyRunOptions,
   type AssembunnyRunResult,
   type AssembunnyTraceFrame,
@@ -44,7 +45,7 @@ function stepSingleInstruction(
   ip: number,
   regs: number[],
   outputs: number[],
-  onOutput: ((value: number) => boolean) | null,
+  onOutput: AssembunnyOutputCallback | null,
 ): StepOutcome {
   const inst = code[ip]!;
   if (inst.op === 'cpy' || inst.op === 'inc' || inst.op === 'dec') {
@@ -62,7 +63,7 @@ function stepSingleInstruction(
   }
   const value = resolveOperand(inst.arg1, regs);
   outputs.push(value);
-  return { nextIp: ip + 1, stopEarly: onOutput !== null && !onOutput(value) };
+  return { nextIp: ip + 1, stopEarly: onOutput !== null && !onOutput(value, toRegisterState(regs), ip) };
 }
 
 function createTraceFrame(

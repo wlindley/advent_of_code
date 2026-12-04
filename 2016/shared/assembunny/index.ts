@@ -4,6 +4,7 @@ export {
   REGISTER_INDEX,
   REGISTER_NAMES,
   type AssembunnyInstruction,
+  type AssembunnyOutputCallback,
   type AssembunnyRunOptions,
   type AssembunnyRunResult,
   type AssembunnyTraceFrame,

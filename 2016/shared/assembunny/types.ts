@@ -28,11 +28,17 @@ export interface RegisterState {
   readonly d: number;
 }
 
+export type AssembunnyOutputCallback = (
+  value: number,
+  registers: RegisterState,
+  ip: number,
+) => boolean;
+
 export interface AssembunnyRunOptions {
   readonly initialRegisters: RegisterState;
   readonly maxSteps: number;
   readonly enablePeephole: boolean;
-  readonly onOutput: ((value: number) => boolean) | null;
+  readonly onOutput: AssembunnyOutputCallback | null;
 }
 
 export interface AssembunnyTraceFrame {
