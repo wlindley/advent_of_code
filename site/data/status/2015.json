@@ -837,6 +837,44 @@
       ],
       "startedAt": "2026-12-04T07:25:40Z",
       "verifiedAt": "2026-12-04T07:28:02Z"
+    },
+    {
+      "year": 2015,
+      "day": 23,
+      "part": 1,
+      "title": "Opening the Turing Lock",
+      "puzzleUrl": "https://adventofcode.com/2015/day/23",
+      "status": "solved",
+      "summary": "Execute a 6-opcode two-register (a, b) assembly program starting from a = 0, b = 0 and find the final value of register b.",
+      "algorithmSummary": "Direct BigInt register-machine interpreter with total opcode dispatch (hlf, tpl, inc, jmp, jie, jio-if-one) and execution-step guard behind polymorphic ZERO_INIT_POLICY / pre-built ONE_INIT_POLICY in 2015/day23/shared/ (0.41 ms, 1,072 steps -> 184): HiDPI Canvas 2D TuringLockCanvas (log-scale Collatz hailstone trajectory) + TuringLockVisualizer playback.",
+      "complexity": "O(S) executed instructions in O(P) program memory",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.41,
+      "attemptsCount": 1,
+      "learnings": [
+        "Using BigInt registers prevents overflow on Collatz peaks (reaching 1.57B in Part 2) while total Record<Opcode, Handler> dispatch and polymorphic RegisterInitPolicy completed both parts in < 0.5 ms with zero Part 2 churn."
+      ],
+      "startedAt": "2026-12-04T07:27:46Z",
+      "verifiedAt": "2026-12-04T14:44:34Z"
+    },
+    {
+      "year": 2015,
+      "day": 23,
+      "part": 2,
+      "title": "Opening the Turing Lock",
+      "puzzleUrl": "https://adventofcode.com/2015/day/23#part2",
+      "status": "solved",
+      "summary": "Execute the same two-register assembly program starting with register a = 1 and b = 0, and find the final value of register b.",
+      "algorithmSummary": "Zero-churn reuse of 2015/day23/shared/ binding ONE_INIT_POLICY into TuringLockSolver and TuringLockVisualizer (0.23 ms, 1,345 steps -> 231): zero edits to shared/ or part1/.",
+      "complexity": "O(S) executed instructions in O(P) program memory",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.23,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-building ONE_INIT_POLICY completed Part 2 directly on main in 0.23 ms with zero subagent spend."
+      ],
+      "startedAt": "2026-12-04T14:44:34Z",
+      "verifiedAt": "2026-12-04T14:46:59Z"
     }
   ]
 }
