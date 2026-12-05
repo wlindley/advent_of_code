@@ -157,6 +157,45 @@
       ],
       "startedAt": "2026-12-04T05:12:28Z",
       "verifiedAt": "2026-12-04T05:19:15Z"
+    },
+    {
+      "year": 2026,
+      "day": 5,
+      "part": 1,
+      "title": "Rhythmic Factory",
+      "puzzleUrl": "https://adventofcode.com/2026/day/5",
+      "status": "solved",
+      "summary": "Find every distinct number reachable on a fancy microwave starting from 0 in at most three button presses and return their exact sum.",
+      "algorithmSummary": "Polymorphic frozen BigInt MicrowaveButton operations ([A], [*A], [/A], [A->B], [oct], [bksp]) paired with deduplicated level-by-level BFS (exploreReachable -> ReachableCatalog) and policy-driven MicrowaveReachabilitySolver in 2026/day05/shared/ (1.21 ms across 9 buttons -> 86 distinct values summing to 21,813): interactive keypad, depth-layer bar chart, and shortest-recipe playback in MicrowaveVisualizer, differentially verified across the official 6-button example (22 values -> 4,268) and 40 seeded button sets against an independent brute-force sequence oracle.",
+      "complexity": "O(V * B) time, O(V) space for V reachable values and B buttons",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.21,
+      "attemptsCount": 1,
+      "learnings": [
+        "Dispatching microwave operations via frozen polymorphic MicrowaveButton classes eliminated type-tag switches while preserving exact BigInt arithmetic across arbitrary digit widths.",
+        "Deduplicating BFS frontiers by first discovery depth lets ReachableCatalog reconstruct verified shortest button recipes while expanding each reachable number at most once."
+      ],
+      "startedAt": "2026-12-05T05:29:52Z",
+      "verifiedAt": "2026-12-05T05:34:58Z"
+    },
+    {
+      "year": 2026,
+      "day": 5,
+      "part": 2,
+      "title": "Rhythmic Factory",
+      "puzzleUrl": "https://adventofcode.com/2026/day/5#part2",
+      "status": "solved",
+      "summary": "Find every distinct number reachable in any number of presses on a 4-digit-capped fancy microwave (overflowing presses do nothing) and return their exact sum.",
+      "algorithmSummary": "Fixed-point BFS over the finite 0..9999 display graph (exploreBoundedReachable + BoundedMicrowaveSolver in 2026/day05/shared/, zero edits to part1/) skipping transitions exceeding 9,999 (40.15 ms -> 8,912 distinct values across 13 press layers summing to 41,811,222): HiDPI Canvas 2D 100x100 reachability depth heatmap (DisplayMatrixCanvas reusing shared/viz/canvasTokens) + keypad recipe playback in Part2Visualizer, verified across the official 4-digit example (8,040 values -> 35,332,647) and 25 seeded button sets against an independent fixed-point closure oracle.",
+      "complexity": "O(V * B) time, O(V) space for V <= 10,000 display states and B buttons",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 40.15,
+      "attemptsCount": 1,
+      "learnings": [
+        "Separating bounded-display fixed-point BFS into 2026/day05/shared/bounded.ts while sharing sampleCatalogTrace and MicrowaveChrome kept Part 1 untouched and preserved 100% V8 branch coverage across all 11 Day 5 TypeScript modules."
+      ],
+      "startedAt": "2026-12-05T05:34:58Z",
+      "verifiedAt": "2026-12-05T05:38:03Z"
     }
   ]
 }
