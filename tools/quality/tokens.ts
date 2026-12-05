@@ -1,7 +1,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
-import type { TokenUsageBucket } from '../../site/data/tokenUsage';
+import type { TokenUsageBucket, TokenUsageReport } from '../../site/data/tokenUsage';
+import { mergeTokenUsageReports } from './tokenMerge';
 import {
   aggregateTokenUsage,
   detectConversationScope,
@@ -21,10 +22,15 @@ const rootDir = resolve(process.cwd());
 const configPath = join(rootDir, 'site', 'data', 'tokenConfig.json');
 const config = JSON.parse(readFileSync(configPath, 'utf8')) as TokenConfig;
 const brainDir = join(homedir(), '.gemini', 'antigravity', 'brain');
-const rootSet = new Set(config.rootConversationIds);
+const activeConversationId = process.env.ANTIGRAVITY_CONVERSATION_ID?.trim();
+const rootIds = [...config.rootConversationIds];
+if (activeConversationId && !rootIds.includes(activeConversationId)) {
+  rootIds.push(activeConversationId);
+}
+const rootSet = new Set(rootIds);
 
 const visited = new Set<string>();
-const queue = [...config.rootConversationIds];
+const queue = [...rootIds];
 const allChunks: TranscriptUsageChunk[] = [];
 const allBuckets: TokenUsageBucket[] = [];
 
@@ -43,8 +49,8 @@ for (let head = 0; head < queue.length; head += 1) {
   }
 }
 
-const subagentsScanned = Math.max(0, visited.size - config.rootConversationIds.length);
-const report = aggregateTokenUsage(
+const subagentsScanned = Math.max(0, visited.size - rootIds.length);
+const freshReport = aggregateTokenUsage(
   allChunks,
   subagentsScanned,
   config.budgetTargetTokens,
@@ -52,7 +58,11 @@ const report = aggregateTokenUsage(
   allBuckets,
 );
 const outputPath = join(rootDir, 'site', 'data', 'tokenUsage.json');
+const existingReport = existsSync(outputPath)
+  ? (JSON.parse(readFileSync(outputPath, 'utf8')) as TokenUsageReport)
+  : null;
+const report = mergeTokenUsageReports(existingReport, freshReport);
 writeFileSync(outputPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 console.log(
-  `Wrote ${outputPath}: ${visited.size} conversations (${subagentsScanned} subagents, ${report.timeline?.length ?? 0} timeline buckets)`,
+  `Wrote ${outputPath}: ${visited.size} local conversations scanned (${report.subagentsScanned} subagents, ${report.timeline?.length ?? 0} timeline buckets)`,
 );
