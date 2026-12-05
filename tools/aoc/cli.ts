@@ -1,9 +1,11 @@
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { executeSolver, formatDayFolder, type PuzzlePart, type PuzzleSolver } from '../../shared/core';
 import { AocClient } from './client';
 import { nodeClock, nodeFileStore, nodeHttpTransport } from './nodeAdapters';
+import { resolveSessionPath } from './sessionPath';
 
 function parseIntArg(value: string | undefined, label: string): number {
   const parsed = Number(value);
@@ -21,8 +23,9 @@ async function main(): Promise<void> {
   const [command, ...rest] = process.argv.slice(2);
   const refresh = rest.includes('--refresh');
   const args = rest.filter((arg) => arg !== '--refresh');
+  const sessionPath = resolveSessionPath(process.cwd(), process.env.AOC_SESSION_PATH, existsSync);
   const client = new AocClient(
-    { sessionPath: resolve('.aoc-session'), cacheDir: resolve('.aoc-cache') },
+    { sessionPath, cacheDir: resolve('.aoc-cache') },
     nodeHttpTransport,
     nodeFileStore,
     nodeClock,
