@@ -196,6 +196,44 @@
       ],
       "startedAt": "2026-12-05T05:34:58Z",
       "verifiedAt": "2026-12-05T05:38:03Z"
+    },
+    {
+      "year": 2026,
+      "day": 6,
+      "part": 1,
+      "title": "Obscured Airfield",
+      "puzzleUrl": "https://adventofcode.com/2026/day/6",
+      "status": "solved",
+      "summary": "Untangle an undirected orthogonal wiring manual into an N x N square grid of airfield lights and return the ID of the light in the exact center.",
+      "algorithmSummary": "Deterministic O(V) square-grid embedding (unfoldSquareGrid -> UnfoldedLightGrid) in 2026/day06/shared/ anchoring on the lexicographically smallest degree-2 corner, tracing the top edge via degree <= 3 neighbors, completing every remaining row by unique common-neighbor square completion, and verifying all 2N(N-1) orthogonal edges (12.09 ms across 41x41 = 1,681 lights and 3,280 wires -> center 1487): HiDPI Canvas 2D AirfieldCanvas + AirfieldVisualizer reusing shared/viz/canvasTokens, verified across the official 3x3 example (6) and 30 seeded shuffled grids (3x3..11x11) against an independent 4-corner BFS eccentricity oracle.",
+      "complexity": "O(V) time, O(V) space for V = N^2 lights",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 12.09,
+      "attemptsCount": 1,
+      "learnings": [
+        "Reconstructing the full immutable N x N UnfoldedLightGrid up front with polymorphic AirfieldGridPolicy (evaluate + highlightCoords) let Part 2 drop in as a pure dihedral calibration policy with zero edits to shared/ or part1/."
+      ],
+      "startedAt": "2026-12-06T05:02:14Z",
+      "verifiedAt": "2026-12-06T05:06:14Z"
+    },
+    {
+      "year": 2026,
+      "day": 6,
+      "part": 2,
+      "title": "Obscured Airfield",
+      "puzzleUrl": "https://adventofcode.com/2026/day/6#part2",
+      "status": "solved",
+      "summary": "Orient the unfolded airfield grid using three known anchor light coordinates (lights 1, 2, and 3) and return the world x,y coordinates of light 2026.",
+      "algorithmSummary": "Zero-churn Part 2 policy (PART2_ORIENTATION_POLICY in 2026/day06/part2/domain/orientation.ts) reusing UnfoldedLightGrid and AirfieldVisualizer with zero edits to shared/ or part1/: solves the unique dihedral D4 rotation/reflection plus exact BigInt translation aligning the three non-collinear anchor lights and projects target light 2026 to world coordinates (14.64 ms -> 42,55), verified across the official 3x3 example (12,22), all 8 D4 symmetries with > 2^53 BigInt offsets, synthetic 41x41 calibration, and collinear/incompatible anchor rejections.",
+      "complexity": "O(V) time, O(V) space for V = N^2 lights",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 14.64,
+      "attemptsCount": 1,
+      "learnings": [
+        "Testing all 8 signed permutation matrices of the dihedral group D4 with exact BigInt translation offsets guarantees unique orientation recovery invariant to which corner or edge direction unfoldSquareGrid chose."
+      ],
+      "startedAt": "2026-12-06T05:06:14Z",
+      "verifiedAt": "2026-12-06T05:08:44Z"
     }
   ]
 }
