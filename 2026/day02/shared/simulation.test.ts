@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { WaypointColor } from './colors';
 import { WaypointProgram } from './program';
 import {
   DEFAULT_MAX_TRACE_STEPS,
@@ -6,10 +7,10 @@ import {
   traceRobot,
   type MotionRule,
 } from './simulation';
-import { CANONICAL_RAINBOW_TRACK } from './track';
+import { CANONICAL_RAINBOW_TRACK, type WaypointTrack } from './track';
 
 const stepForwardOneRule: MotionRule = Object.freeze({
-  step(position, target, track) {
+  step(position: bigint, target: WaypointColor, track: WaypointTrack) {
     const distance = track.forwardDistanceFrom(position, target);
     return Object.freeze({
       nextPosition: position + BigInt(distance),

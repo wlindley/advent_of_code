@@ -23,19 +23,22 @@ export interface GridIsometry {
   readonly ty: bigint;
 }
 
-const DIHEDRAL_MATRICES: readonly (readonly [bigint, bigint, bigint, bigint])[] = Object.freeze([
-  Object.freeze([1n, 0n, 0n, 1n]),
-  Object.freeze([1n, 0n, 0n, -1n]),
-  Object.freeze([-1n, 0n, 0n, 1n]),
-  Object.freeze([-1n, 0n, 0n, -1n]),
-  Object.freeze([0n, 1n, 1n, 0n]),
-  Object.freeze([0n, 1n, -1n, 0n]),
-  Object.freeze([0n, -1n, 1n, 0n]),
-  Object.freeze([0n, -1n, -1n, 0n]),
+type DihedralMatrix = readonly [bigint, bigint, bigint, bigint];
+type AnchorTriple = readonly [GridAnchor, GridAnchor, GridAnchor];
+
+const DIHEDRAL_MATRICES: readonly DihedralMatrix[] = Object.freeze([
+  Object.freeze<DihedralMatrix>([1n, 0n, 0n, 1n]),
+  Object.freeze<DihedralMatrix>([1n, 0n, 0n, -1n]),
+  Object.freeze<DihedralMatrix>([-1n, 0n, 0n, 1n]),
+  Object.freeze<DihedralMatrix>([-1n, 0n, 0n, -1n]),
+  Object.freeze<DihedralMatrix>([0n, 1n, 1n, 0n]),
+  Object.freeze<DihedralMatrix>([0n, 1n, -1n, 0n]),
+  Object.freeze<DihedralMatrix>([0n, -1n, 1n, 0n]),
+  Object.freeze<DihedralMatrix>([0n, -1n, -1n, 0n]),
 ]);
 
 export const EXAMPLE_CALIBRATION: GridCalibration = Object.freeze({
-  anchors: Object.freeze([
+  anchors: Object.freeze<AnchorTriple>([
     Object.freeze({ id: '1', x: 11n, y: 20n }),
     Object.freeze({ id: '2', x: 10n, y: 22n }),
     Object.freeze({ id: '3', x: 12n, y: 20n }),
@@ -44,7 +47,7 @@ export const EXAMPLE_CALIBRATION: GridCalibration = Object.freeze({
 });
 
 export const PUZZLE_CALIBRATION: GridCalibration = Object.freeze({
-  anchors: Object.freeze([
+  anchors: Object.freeze<AnchorTriple>([
     Object.freeze({ id: '1', x: 47n, y: 30n }),
     Object.freeze({ id: '2', x: 29n, y: 59n }),
     Object.freeze({ id: '3', x: 56n, y: 35n }),

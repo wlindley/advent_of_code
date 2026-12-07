@@ -6,6 +6,7 @@ import {
   DEFAULT_MAX_TRACE_STEPS,
   type AirfieldGridPolicy,
 } from './solver';
+import type { UnfoldedLightGrid } from './unfold';
 
 const EXAMPLE_INPUT = [
   '7-8',
@@ -49,9 +50,9 @@ describe('2026 day06 shared airfield grid solver', () => {
   it('supports polymorphic AirfieldGridPolicy queries and highlights', () => {
     const cornerSumPolicy: AirfieldGridPolicy = Object.freeze({
       metricLabel: 'Corner Sum',
-      evaluate: (grid) =>
-        grid.corners.reduce((acc, id) => acc + BigInt(id), 0n).toString(),
-      highlightCoords: (grid) => {
+      evaluate: (grid: UnfoldedLightGrid) =>
+        grid.corners.reduce((acc: bigint, id: string) => acc + BigInt(id), 0n).toString(),
+      highlightCoords: (grid: UnfoldedLightGrid) => {
         const last = grid.side - 1;
         return Object.freeze([
           { row: 0, col: 0 },

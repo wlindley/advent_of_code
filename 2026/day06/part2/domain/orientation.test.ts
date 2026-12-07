@@ -61,7 +61,7 @@ describe('2026 day06 part2 grid orientation', () => {
       const [ex7, ey7] = mapPoint(p7.row, p7.col);
 
       const calibration: GridCalibration = Object.freeze({
-        anchors: Object.freeze([
+        anchors: Object.freeze<GridCalibration['anchors']>([
           Object.freeze({ id: '1', x: x1, y: y1 }),
           Object.freeze({ id: '2', x: x2, y: y2 }),
           Object.freeze({ id: '3', x: x3, y: y3 }),

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { executeSolver } from '../../../shared/core';
+import type { ReachableCatalog } from './catalog';
 import {
   DEFAULT_MAX_TRACE_STEPS,
   MicrowaveReachabilitySolver,
@@ -50,7 +51,7 @@ describe('2026 day05 shared microwave reachability solver', () => {
       maxPresses: 2,
       initialValue: 0n,
       summaryLabel: 'Reachable Count',
-      summarize: (catalog) => BigInt(catalog.size),
+      summarize: (catalog: ReachableCatalog) => BigInt(catalog.size),
     });
     const solver = new MicrowaveReachabilitySolver(countPolicy);
     expect(executeSolver(solver, EXAMPLE_INPUT).answer).toBe('6');
