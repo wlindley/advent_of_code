@@ -234,6 +234,44 @@
       ],
       "startedAt": "2026-12-06T05:06:14Z",
       "verifiedAt": "2026-12-06T05:08:44Z"
+    },
+    {
+      "year": 2026,
+      "day": 7,
+      "part": 1,
+      "title": "Lava Flows",
+      "puzzleUrl": "https://adventofcode.com/2026/day/7",
+      "status": "solved",
+      "summary": "Follow absolute, offset, and midpoint location instructions while ignoring unrelated entries to find the exact 2D coordinates of SHOVEL.",
+      "algorithmSummary": "Polymorphic BigInt LocationInstruction rules (at, offset, between) with structural LocationManual parsing and iterative post-order dependency DAG evaluation (resolveTargetForward) in 2026/day07/shared/ (5.48 ms across 153 reachable nodes out of 827 instructions): HiDPI Canvas 2D LocationCanvas + LocationVisualizer reusing shared/viz/canvasTokens, verified across the official example (10185,13797), deep 401-node chains, diamond DAGs, and 40 seeded manuals against an independent RationalLinearSystem oracle.",
+      "complexity": "O(V) time, O(V) space for V reachable locations",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 5.48,
+      "attemptsCount": 1,
+      "learnings": [
+        "Keeping LocationManual parsing purely structural (preserving duplicate LHS rules and unresolved RHS names outside SHOVEL's DAG) enabled zero-churn reuse for Part 2's coupled constraint component."
+      ],
+      "startedAt": "2026-12-07T07:25:34Z",
+      "verifiedAt": "2026-12-07T07:32:13Z"
+    },
+    {
+      "year": 2026,
+      "day": 7,
+      "part": 2,
+      "title": "Lava Flows",
+      "puzzleUrl": "https://adventofcode.com/2026/day/7#part2",
+      "status": "solved",
+      "summary": "Solve the coupled system of absolute, offset, and midpoint location instructions across the manual to determine the exact coordinates of X.",
+      "algorithmSummary": "Zero-churn Part 2 policy (X_LOCATION_POLICY in 2026/day07/part2/domain/) reusing LocationSolver and LocationVisualizer with zero edits to shared/ or part1/: extracts the target's undirected connected component and runs exact sparse Rational Gauss-Jordan RREF with column-to-row indexing (28.00 ms across 776 component nodes / rank 827), differentially verified against dense RationalLinearSystem across 30 seeded coupled systems and dual-prime modular RREF residual checks.",
+      "complexity": "O(V + E * nnz) time for sparse linear RREF, O(V + E) space",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 28.0,
+      "attemptsCount": 1,
+      "learnings": [
+        "Encoding sparse Rational rows via a total Record<InstructionKind, ...> table and indexing non-pivot columns in colToRows solves 600+ coupled variables in ~28 ms while keeping every file under 130 lines and 100% V8 covered."
+      ],
+      "startedAt": "2026-12-07T07:32:13Z",
+      "verifiedAt": "2026-12-07T07:39:31Z"
     }
   ]
 }
