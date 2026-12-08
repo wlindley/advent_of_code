@@ -272,6 +272,44 @@
       ],
       "startedAt": "2026-12-07T07:32:13Z",
       "verifiedAt": "2026-12-07T07:39:31Z"
+    },
+    {
+      "year": 2026,
+      "day": 8,
+      "part": 1,
+      "title": "Word Pass",
+      "puzzleUrl": "https://adventofcode.com/2026/day/8",
+      "status": "solved",
+      "summary": "Iteratively extend a seed word by copying and reversing N letters starting at position N on each step N, and extract the requested password slice.",
+      "algorithmSummary": "Closed-form O(log log p) exact BigInt backward index tracing (ReverseSliceRule using shared/core bigintIsqrt) in 2026/day08/shared/ mapping every target position back to its seed index without string materialization (1.00 ms across 16 password letters): HiDPI Canvas 2D WordPassCanvas + WordPassVisualizer reusing shared/viz/canvasTokens, verified across all 71 characters of the official example (dceacbed) and 25 seeded random seeds up to position 2,000 against a literal forward extender.",
+      "complexity": "O(K * log log(start + K)) time and space for password length K",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.0,
+      "attemptsCount": 1,
+      "learnings": [
+        "Inverting the triangular band N = (bigintIsqrt(8d - 7) + 1) / 2 in exact BigInt lets every character trace back to the seed in a handful of hops with zero string allocations, seamlessly preparing Part 2 arbitrary BigInt offsets."
+      ],
+      "startedAt": "2026-12-08T06:00:20Z",
+      "verifiedAt": "2026-12-08T06:02:41Z"
+    },
+    {
+      "year": 2026,
+      "day": 8,
+      "part": 2,
+      "title": "Word Pass",
+      "puzzleUrl": "https://adventofcode.com/2026/day/8#part2",
+      "status": "solved",
+      "summary": "Shift the Password start position forward by 100,000,000,000,000 and extract the resulting password slice.",
+      "algorithmSummary": "Zero-churn Part 2 policy (PART2_PASSWORD_POLICY in 2026/day08/part2/domain/) shifting passwordStart by +10^14 before running ReverseSliceRule and WordPassVisualizer with zero edits to shared/ or part1/ (1.43 ms across 16 password letters): verified across the official shifted example (edebcaac) and cross-checked against an independent triangular binary-search oracle.",
+      "complexity": "O(K * log log(10^14 + start + K)) time and space for password length K",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.43,
+      "attemptsCount": 1,
+      "learnings": [
+        "Pre-parameterizing WordPassPolicy with a spec transform and BigInt ExtensionRule reduced Part 2 to a thin wrapper requiring zero modifications to 2026/day08/shared/ or part1/."
+      ],
+      "startedAt": "2026-12-08T06:02:41Z",
+      "verifiedAt": "2026-12-08T06:04:23Z"
     }
   ]
 }
