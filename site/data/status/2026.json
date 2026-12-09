@@ -310,6 +310,44 @@
       ],
       "startedAt": "2026-12-08T06:02:41Z",
       "verifiedAt": "2026-12-08T06:04:23Z"
+    },
+    {
+      "year": 2026,
+      "day": 9,
+      "part": 1,
+      "title": "Peaceful Parlor",
+      "puzzleUrl": "https://adventofcode.com/2026/day/9",
+      "status": "solved",
+      "summary": "Deduce the shapes of damaged two-way PCB traces on a grid mainboard and compute total print time in microseconds.",
+      "algorithmSummary": "O(H * W) wave-based local degree-2 edge constraint propagation (BoardConstraints and propagateLocalDegrees in 2026/day09/shared/) mapping flat Int8Array horizontal and vertical edge states and computing exact BigInt print time (74.41 ms across a 140x140 board): HiDPI Canvas 2D MainboardCanvas and MainboardVisualizer reusing shared/viz/canvasTokens, verified across all three official examples (50104, 290521, 1853455) and 25 seeded boards against an independent naive fixed-point oracle.",
+      "complexity": "O(H * W) time and space for an H x W mainboard",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 74.41,
+      "attemptsCount": 1,
+      "learnings": [
+        "Emitting wave snapshots directly inside MainboardSolver parameterized by MainboardDeductionPolicy kept Part 1 local degree propagation decoupled so Part 2 could swap in global single-loop constraints with zero edits to shared/ or part1/."
+      ],
+      "startedAt": "2026-12-09T05:11:05Z",
+      "verifiedAt": "2026-12-09T05:19:33Z"
+    },
+    {
+      "year": 2026,
+      "day": 9,
+      "part": 2,
+      "title": "Peaceful Parlor",
+      "puzzleUrl": "https://adventofcode.com/2026/day/9#part2",
+      "status": "solved",
+      "summary": "Repair every remaining damaged trace on the mainboard so all traces form a single connected closed circuit, and compute total print time in microseconds.",
+      "algorithmSummary": "Zero-churn Part 2 policy (SINGLE_LOOP_POLICY in 2026/day09/part2/domain/) reusing MainboardSolver and MainboardVisualizer with zero edits to shared/ or part1/: extends O(H * W) wave-based degree-2 propagation with O(1) chain-endpoint and chain-size tracking (SingleLoopState) to block premature subloop chords (67.92 ms across 19,016 trace tiles), verified across the official examples (662985, 2663193), transposed boards, an independent naive cycle-walking oracle, and a full Hamiltonian loop verifier.",
+      "complexity": "O(H * W) time and space for an H x W mainboard",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 67.92,
+      "attemptsCount": 1,
+      "learnings": [
+        "Tracking chain endpoints and vertex counts in flat Int32Array buffers blocks premature subloop chords in O(1) per forced edge, turning global Hamiltonian loop reconstruction into linear O(H * W) wave propagation without backtracking or flow passes."
+      ],
+      "startedAt": "2026-12-09T05:19:33Z",
+      "verifiedAt": "2026-12-09T05:27:04Z"
     }
   ]
 }
