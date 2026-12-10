@@ -348,6 +348,44 @@
       ],
       "startedAt": "2026-12-09T05:19:33Z",
       "verifiedAt": "2026-12-09T05:27:04Z"
+    },
+    {
+      "year": 2026,
+      "day": 10,
+      "part": 1,
+      "title": "Icy Expanse",
+      "puzzleUrl": "https://adventofcode.com/2026/day/10",
+      "status": "solved",
+      "summary": "Find the minimum number of single-robot directional moves per isolated ice-maze region to place every robot in a shelter, and multiply those counts together.",
+      "algorithmSummary": "BFS all-pairs robot-to-shelter shortest distances paired with Hungarian min-cost bipartite matching and exact goal-swap collision-free frame synthesis (IceExpanseSolver + INDIVIDUAL_ROUTING_POLICY in 2026/day10/shared/, 71.47 ms across 5 regions): HiDPI Canvas 2D IceExpanseCanvas and IceExpanseVisualizer reusing shared/viz/canvasTokens, verified against the 3-region official example (48384) and an independent multi-robot state-space BFS oracle across cyclic and blocking cases.",
+      "complexity": "O(K * H * W + K * M^2) time and O(H * W + K * M) space per region",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 71.47,
+      "attemptsCount": 1,
+      "learnings": [
+        "Swapping shelter targets when stepping along shortest paths moves whichever robot blocks a path next while strictly reducing total remaining distance by 1 per step, synthesizing an exact collision-free schedule matching the bipartite matching lower bound."
+      ],
+      "startedAt": "2026-12-10T05:16:26Z",
+      "verifiedAt": "2026-12-10T05:23:15Z"
+    },
+    {
+      "year": 2026,
+      "day": 10,
+      "part": 2,
+      "title": "Icy Expanse",
+      "puzzleUrl": "https://adventofcode.com/2026/day/10#part2",
+      "status": "solved",
+      "summary": "Broadcast simultaneous directional moves across each isolated ice-maze region so all robots occupy shelters at the same time, and multiply the minimum broadcast counts together.",
+      "algorithmSummary": "Zero-churn Part 2 policy (BROADCAST_ROUTING_POLICY in 2026/day10/part2/domain/) reusing IceExpanseSolver and IceExpanseVisualizer with zero edits to shared/ or part1/: extracts isolated component automata (subMaze.ts) and runs Bucket A* with exact backward-BFS pairwise pattern database heuristics (144.85 ms across all 5 regions including a 12-robot region), verified against the 3-region official example (11424) and an independent pure product-BFS oracle.",
+      "complexity": "O(N_i * N_j) pairwise PDB precomputation plus Bucket A* search per region",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 144.85,
+      "attemptsCount": 1,
+      "learnings": [
+        "Maximum over backward-BFS pairwise component distances gives a consistent admissible heuristic that solves 12-robot broadcast synchronization in hundreds of expansions while keeping all shared and Part 1 files untouched."
+      ],
+      "startedAt": "2026-12-10T05:23:15Z",
+      "verifiedAt": "2026-12-10T05:31:20Z"
     }
   ]
 }
