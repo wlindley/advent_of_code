@@ -386,6 +386,44 @@
       ],
       "startedAt": "2026-12-10T05:23:15Z",
       "verifiedAt": "2026-12-10T05:31:20Z"
+    },
+    {
+      "year": 2026,
+      "day": 11,
+      "part": 1,
+      "title": "Sprawling Warehouse",
+      "puzzleUrl": "https://adventofcode.com/2026/day/11",
+      "status": "solved",
+      "summary": "Simulate conditional accumulator add and reflect assembly instructions starting at item 2026 to compute the warehouse storage location ID.",
+      "algorithmSummary": "O(L) exact BigInt accumulator interpreter using total OP_APPLY and GUARD_TEST dispatch tables (WarehouseSolver + PART1_WAREHOUSE_POLICY in 2026/day11/shared/, 1.39 ms across 154 instructions): HiDPI Canvas 2D signed-log10 trajectory chart in WarehouseCanvas and WarehouseVisualizer reusing shared/viz/canvasTokens, verified on boundary equalities, the 12-line official example (3545), and 30 seeded random programs against a token-splitting reference interpreter.",
+      "complexity": "O(L) time and space for L assembly instructions",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 1.39,
+      "attemptsCount": 1,
+      "learnings": [
+        "Separating structural instruction parsing and total Record dispatch tables from WarehousePolicy enabled Part 2 to swap in exact backward preimage inversion with zero edits to shared/ or part1/."
+      ],
+      "startedAt": "2026-12-11T05:20:51Z",
+      "verifiedAt": "2026-12-11T05:25:09Z"
+    },
+    {
+      "year": 2026,
+      "day": 11,
+      "part": 2,
+      "title": "Sprawling Warehouse",
+      "puzzleUrl": "https://adventofcode.com/2026/day/11#part2",
+      "status": "solved",
+      "summary": "Count every initial integer location ID (including negatives) whose execution through the warehouse program yields final item number 2026.",
+      "algorithmSummary": "Zero-churn Part 2 policy (PREIMAGE_COUNT_POLICY in 2026/day11/part2/domain/) reusing WarehouseSolver and WarehouseVisualizer with zero edits to shared/ or part1/: propagates exact sorted disjoint closed BigInt intervals backward in linear O(M) per instruction with O(1) seam coalescing (196.10 ms across 132,448 resulting intervals), verified against the official 12-line example (40 IDs) and brute-force forward enumeration across 25 seeded random programs.",
+      "complexity": "O(L + sum(M_i)) time and O(max M_i) space across L instructions",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 196.1,
+      "attemptsCount": 1,
+      "learnings": [
+        "Because every guard condition partitions a sorted disjoint interval union into (-inf, threshold) and [threshold, +inf), inverting add in forward order and reflect in reverse order lets each backward step coalesce at a single seam in O(M) time without sorting."
+      ],
+      "startedAt": "2026-12-11T05:25:09Z",
+      "verifiedAt": "2026-12-11T05:28:24Z"
     }
   ]
 }
