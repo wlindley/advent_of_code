@@ -424,6 +424,44 @@
       ],
       "startedAt": "2026-12-11T05:25:09Z",
       "verifiedAt": "2026-12-11T05:28:24Z"
+    },
+    {
+      "year": 2026,
+      "day": 12,
+      "part": 1,
+      "title": "Unfathomable Workshop",
+      "puzzleUrl": "https://adventofcode.com/2026/day/12",
+      "status": "solved",
+      "summary": "Find the shortest step count from any leftmost-column space to any rightmost-column space after eight recursive room expansions and mundane doorway deployment.",
+      "algorithmSummary": "Hierarchical 4-portal shortest-path DP (WorkshopSolver + PART1_WORKSHOP_POLICY in 2026/day12/shared/, 324.34 ms across 36 19x19 room templates expanded to 6,131,066,257,801x6,131,066,257,801): precomputes exact mundane doorway BFS matrices, enforces center-portal isolation via DisjointSet, and inductively lifts pairwise BigInt distances via MinHeap Dijkstra, paired with a HiDPI WorkshopCanvas portal-route visualizer verified against explicit-grid BFS on expansions 0-2 and the official 8-expansion example (19,472,200).",
+      "complexity": "O(K * R * N^2 log N + R * M^2) across K expansions, R room types, N recursive and M mundane sizes",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 324.34,
+      "attemptsCount": 1,
+      "learnings": [
+        "Verifying that no non-center outer portal shares a DisjointSet component with any other outer portal proves inductively that compressing each expanded room to its four center doorways is exact while still permitting interior dead-end spurs from non-center boundary subrooms."
+      ],
+      "startedAt": "2026-12-12T05:30:06Z",
+      "verifiedAt": "2026-12-12T05:41:18Z"
+    },
+    {
+      "year": 2026,
+      "day": 12,
+      "part": 2,
+      "title": "Unfathomable Workshop",
+      "puzzleUrl": "https://adventofcode.com/2026/day/12#part2",
+      "status": "solved",
+      "summary": "Advent of Code 2026 finale star: once all 23 preceding stars across Days 1–12 are collected, deliver all supplies to the receiving department to earn the 24th and final star.",
+      "algorithmSummary": "Zero-churn Part 2 finale delegating directly to shared/core createFinaleSolver(24) and shared/viz FinaleCanopyVisualizer to verify all 23 prerequisite stars, illuminate the 24-star canopy, and submit the completion trigger (level=2, answer=0) live on adventofcode.com.",
+      "complexity": "O(1) verification, O(S) canopy animation",
+      "runtime": "main-thread",
+      "personalInputElapsedMs": 0.14,
+      "attemptsCount": 1,
+      "learnings": [
+        "Completed all 24 stars across Advent of Code 2026 (12 days x 2 parts) on the first submission attempt with zero edits to Day 12 shared or Part 1 modules."
+      ],
+      "startedAt": "2026-12-12T05:41:18Z",
+      "verifiedAt": "2026-12-12T05:41:27Z"
     }
   ]
 }
